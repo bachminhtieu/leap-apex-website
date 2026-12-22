@@ -89,12 +89,12 @@ def page(lang,kind,title,desc,img,wh,nav,body,form):
 '''
 # Each code in site/qr-*.svg holds the same link as its entry here
 CHAT=[('WhatsApp','whatsapp','https://wa.me/84981158990'),('WeChat','wechat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4')]
-def person(l,role):
+def person(l,role,bio=''):
     codes=''.join(f'<li><a href="{u}"><img src="qr-{f}.svg" width="96" height="96" loading="lazy" alt="{n} QR">{'微信' if l=='zh' and f=='wechat' else n}</a></li>' for n,f,u in (CHAT[::-1] if l=='zh' else CHAT))
-    return f'<div class="person direct"><div><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p><a href="mailto:{MAIL}">{MAIL}</a><ul class="chat">{codes}</ul></div></div>'
-def contact(l,h,p,b,sub,role):return f'''<section class="band contact" id="contact"><div class="wrap">
+    return f'<div class="person direct"><div><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p>{bio and f'<p class="bio">{bio}</p>'}<a href="mailto:{MAIL}">{MAIL}</a><ul class="chat">{codes}</ul></div></div>'
+def contact(l,h,p,b,sub,role,bio=''):return f'''<section class="band contact" id="contact"><div class="wrap">
   <div><h2>{h}</h2><p class="say">{p}</p><div class="acts"><a href="{m(sub)}">{b} ↗</a></div></div>
-  {person(l,role)}
+  {person(l,role,bio)}
 </div></section>'''
 COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
 
@@ -152,7 +152,7 @@ def home(l):
   <ol class="steps slim" aria-label="{T('From enquiry to release','从咨询到上线')}">{''.join(f'<li><h3>{a}</h3></li>' for a in steps)}</ol>
 </div></section>
 
-{contact(l,T('What are you looking for?','您在寻找什么？'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Digital rights enquiry','数字版权咨询'),T('Director, Rights &amp; Partnerships','版权与合作总监'))}'''
+{contact(l,T('What are you looking for?','您在寻找什么？'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Digital rights enquiry','数字版权咨询'),T('Director, Rights &amp; Partnerships','版权与合作总监'),T('MBA · Master’s in Publishing and Media · Doctoral researcher in Publishing Studies.<br>Works directly with rights holders and publishers in English, Chinese and Vietnamese.','MBA · 出版传媒硕士 · 出版学博士研究生。<br>以中文、英文和越南文直接与版权方及出版社沟通。'))}'''
     nav=T([('Collections','#collections',''),('Why us','#why',''),('Services','#services',''),('Interiors ↗',fit,''),('Get in touch','#contact','cta')],[('合集','#collections',''),('合作优势','#why',''),('服务','#services',''),('室内装修 ↗',fit,''),('联系我们','#contact','cta')])
     form=T(('Title, author or collection','Target territory and language','e.g. Vietnam · Vietnamese','Format',['To be discussed','Ebook','Audiobook','Web novel','Multiple formats'],'Tell us about your list, audience or timeline.'),('作品、作者或合集','目标地区与语言','例如：越南 · 越南文','格式',['待商议','电子书','有声书','网络小说','多种格式'],'请介绍您的书目、受众或时间安排。'))
     return page(l,'home',T('LEAP APEX | Asian Digital Rights & Vietnam Market Research','LEAP APEX 越极 | 亚洲数字版权与越南市场研究'),T('LEAP APEX LIMITED licenses ebook, audiobook and web novel rights across Asian and English-language markets, with Vietnam as its focus.','越极有限公司从事亚洲及英语市场的电子书、有声书与网络小说版权授权，以越南为核心市场。'),'book.jpg',(1536,1024),nav,body,form)
