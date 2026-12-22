@@ -242,4 +242,4 @@ h2{text-wrap:balance}
 /* Chat codes in the contact card */
 .chat{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:20px;margin:20px 0 0;padding:0}
 .person .chat a{display:block;margin:0;padding:0;color:#f1ece2;font-size:14px;font-weight:500;text-align:center}.chat img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:6px}
-.person .bio{color:#dcd6ca;margin-top:14px;max-width:46ch}
+.person .bio{color:#dcd6ca;margin-top:14px;max-width:54ch}
