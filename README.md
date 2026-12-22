@@ -1,0 +1,9 @@
+# LEAP APEX website
+
+Static site for leap-apex.com. Netlify publishes the `site/` folder.
+
+- `site/`: the pages. `index.html` and `interiors.html` are English; `zh.html` and `interiors-zh.html` are Chinese.
+- `site/stats.json`: the figures on the homepage. `titles` and `markets` count the titles with no confirmed Vietnamese edition; `asOf` is the month, as `YYYY-MM`. The monthly update replaces only this file.
+- `source/`: the text and styles the pages are built from. Edit these, not the HTML, then run `python3 source/build.py`.
+
+Reference photos (`site/ref-*.jpg`) are by Cheng Shi Song, from Pexels.
