@@ -250,3 +250,13 @@ p,li,dd,figcaption{text-wrap:pretty}
 .person a{margin-top:18px;padding:0}.edu{margin:18px 0 0;border-top:1px solid #33477a}.edu div{display:grid;grid-template-columns:13em 1fr;gap:16px;border-bottom:1px solid #33477a;padding:11px 0;line-height:1.45}
 .edu dt{color:var(--gold)}.edu dd{margin:0;color:#dcd6ca}
 @media(max-width:620px){.edu div{grid-template-columns:1fr;gap:2px}}
+/* Two businesses: shared entry page and the switch above each header */
+.switch{background:var(--night2);padding-inline:max(5vw,16px)}.switch .wrap{display:flex;gap:28px}.switch a{padding:9px 0 7px;font-size:13px;text-decoration:none;color:#b9c0d0;border-bottom:2px solid transparent}.switch a:hover{color:#fff}.switch [aria-current]{color:var(--gold);border-color:var(--gold)}
+.entry{background:#0e213a;color:#f1ece2;padding-block:clamp(36px,4vw,60px)}.entry h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1.1;letter-spacing:-.03em;margin:0}.entry h1 em{color:var(--gold)}.entry .lead{color:#c3cadb;margin:12px 0 0}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.half{display:flex;flex-direction:column;background:#142c4b;border-radius:6px;overflow:hidden;text-decoration:none;color:inherit}.half img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover}
+.half>div{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}.half h2{font-size:clamp(28px,2.6vw,38px);margin:0}.half p{margin:8px 0 14px;color:#dcd6ca;text-wrap:balance}.half ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 22px;padding:0;font-size:14px;color:var(--gold)}.half .btn{margin-top:auto;align-self:flex-start}
+.half:hover{background:#1a3658}.half:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:lang(zh-Hans) .entry h1{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif;letter-spacing:0;line-height:1.25}:lang(zh-Hans) .entry em{font-style:normal}
+@media(max-width:760px){.halves{grid-template-columns:1fr;gap:18px}.half>div{padding:20px}}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.where article{background:#f3eee6;border-radius:5px;padding:22px 24px}.where h3{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px}.where p{margin:0;text-wrap:balance}:lang(zh-Hans) .where h3{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif}
+@media(max-width:620px){.where{grid-template-columns:1fr;gap:14px}}

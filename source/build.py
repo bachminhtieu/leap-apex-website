@@ -1,4 +1,4 @@
-"""Builds the four pages, style.css and site.js in site/. Run: python3 source/build.py"""
+"""Builds the six pages, style.css and site.js in site/. Run: python3 source/build.py"""
 import html,json,shutil
 from pathlib import Path
 from urllib.parse import quote
@@ -12,7 +12,7 @@ STATS=json.loads((O/'stats.json').read_text(encoding='utf-8'))
 TITLES,MARKETS=STATS['titles'],STATS['markets']
 def page(lang,kind,title,desc,img,wh,nav,body,form):
     zh=lang=='zh'
-    f={'en':{'home':'index.html','fit':'interiors.html'},'zh':{'home':'zh.html','fit':'interiors-zh.html'}}
+    f={'en':{'entry':'index.html','home':'rights.html','fit':'interiors.html'},'zh':{'entry':'zh.html','home':'rights-zh.html','fit':'interiors-zh.html'}}
     url=lambda l:'https://leap-apex.com/'+('' if f[l][kind]=='index.html' else f[l][kind])
     other='en' if zh else 'zh'
     sw=f'<a class="lang" href="{f[other][kind]}" lang="{"en" if zh else "zh-Hans"}" hreflang="{"en" if zh else "zh-Hans"}">{"English" if zh else "中文"}</a>'
@@ -22,6 +22,7 @@ def page(lang,kind,title,desc,img,wh,nav,body,form):
 '''
     F=form
     T=(lambda a,b:b if zh else a)
+    tabs='' if kind=='entry' else f'<div class="switch"><div class="wrap" role="navigation" aria-label="{T("Services","业务")}">'+''.join(f'<a href="{f[lang][k]}"{" aria-current="+chr(34)+"page"+chr(34) if k==kind else ""}>{t}</a>' for k,t in (('home',T('Digital rights','数字版权')),('fit',T('Interiors','室内设计'))))+'</div></div>\n'
     links='\n      '.join(f'<a{" class="+chr(34)+c+chr(34) if c else ""} href="{h}">{t}</a>' for t,h,c in nav)
     return f'''<!DOCTYPE html>
 <html lang="{'zh-Hans' if zh else 'en'}">
@@ -49,9 +50,9 @@ def page(lang,kind,title,desc,img,wh,nav,body,form):
 </head>
 <body>
 
-<header>
+{tabs}<header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="LEAP APEX"><img class="lockup" src="logo.svg" alt="LEAP APEX" width="163" height="48"><small lang="zh-Hans">越极有限公司</small></a>
+    <a class="logo" href="{f[lang]['entry']}" aria-label="LEAP APEX"><img class="lockup" src="logo.svg" alt="LEAP APEX" width="163" height="48"><small lang="zh-Hans">越极有限公司</small></a>
     <nav id="links" aria-label="{T('Sections','页面导航')}">
       {links}
     </nav>
@@ -103,7 +104,6 @@ COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
 
 def home(l):
     T=lambda a,b:b if l=='zh' else a
-    fit=T('interiors.html','interiors-zh.html')
     cols=T([('Asian Mystery','Crime fiction from China, Japan and Korea'),('Chinese Web Novel','Serial fiction from leading platforms'),('Korean Healing Fiction','Warm, gentle bestsellers'),('Asian Horror Audio','Supernatural stories suited to audio'),('Asian Culture','History, poetry and ideas'),('Korean Learning','Language study and learning comics')],
       [('亚洲悬疑','中日韩推理与犯罪小说'),('中国网络小说','头部平台的连载作品'),('韩国治愈小说','温暖细腻的畅销之作'),('亚洲惊悚有声','适合有声改编的灵异故事'),('亚洲文化','历史、诗词与思想'),('韩语学习','语言教材与学习漫画')])
     tail=T(' — title list',' — 书单')
@@ -123,7 +123,7 @@ def home(l):
     steps=T(['Enquiry','Rights check','Offer','Production','Release'],['咨询','版权核查','报价','制作','上线'])
     body=f'''<section class="hero band" id="top"><div class="wrap">
   <div class="copy">
-    <p class="eyebrow">{T('Digital rights agency · Hong Kong &amp; Vietnam','数字版权代理 · 香港与越南')}</p>
+    <p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','香港与越南 · 面向全球')}</p>
     <h1>{T('Asian stories.','亚洲故事，')}<br><em>{T('New audiences.','遇见新读者。')}</em></h1>
     <p class="lead">{T('We license ebooks, audiobooks and web novels for publishers and platforms in Vietnam and beyond.','我们为越南及海外的出版社与平台，引进和授权电子书、有声书与网络小说。')}</p>
     <div class="btns"><a class="btn g" href="#collections">{T('Explore collections','浏览合集')} ↓</a><a class="btn o" href="{m(T('Submit your titles','提交作品'))}">{T('Offer your titles','提交作品')} ↗</a></div>
@@ -156,7 +156,7 @@ def home(l):
 </div></section>
 
 {contact(l,T('What are you looking for?','您在寻找什么？'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Digital rights enquiry','数字版权咨询'),T('Director, Rights &amp; Partnerships','版权与合作总监'),EDU[l])}'''
-    nav=T([('Collections','#collections',''),('Why us','#why',''),('Services','#services',''),('Interiors ↗',fit,''),('Get in touch','#contact','cta')],[('合集','#collections',''),('合作优势','#why',''),('服务','#services',''),('室内装修 ↗',fit,''),('联系我们','#contact','cta')])
+    nav=T([('Collections','#collections',''),('Why us','#why',''),('Services','#services',''),('Get in touch','#contact','cta')],[('合集','#collections',''),('合作优势','#why',''),('服务','#services',''),('联系我们','#contact','cta')])
     form=T(('Title, author or collection','Target territory and language','e.g. Vietnam · Vietnamese','Format',['To be discussed','Ebook','Audiobook','Web novel','Multiple formats'],'Tell us about your list, audience or timeline.'),('作品、作者或合集','目标地区与语言','例如：越南 · 越南文','格式',['待商议','电子书','有声书','网络小说','多种格式'],'请介绍您的书目、受众或时间安排。'))
     return page(l,'home',T('LEAP APEX | Asian Digital Rights & Vietnam Market Research','LEAP APEX 越极 | 亚洲数字版权与越南市场研究'),T('LEAP APEX LIMITED licenses ebook, audiobook and web novel rights across Asian and English-language markets, with Vietnam as its focus.','越极有限公司从事亚洲及英语市场的电子书、有声书与网络小说版权授权，以越南为核心市场。'),'book.jpg',(1536,1024),nav,body,form)
 
@@ -171,7 +171,6 @@ ICON={ # simple line icons, 48x48
 'hard':'<path d="M10 10h28v28H10zM17 24h14M17 21v6M31 21v6M15 15h.1M33 15h.1M15 33h.1M33 33h.1"/>'}
 def fit(l):
     T=lambda a,b:b if l=='zh' else a
-    hm=T('index.html','zh.html')
     scope=[('plan',*T(('Interior design','Layout, materials, lighting and drawings, before work starts'),('室内设计','施工前完成布局、材料、灯光与图纸'))),
      ('part',*T(('Partitions &amp; ceilings','Timber slats, glass partitions and ceiling coordination'),('隔断与天花','木格栅、玻璃隔断与天花协调'))),
      ('wall',*T(('Wall &amp; floor finishes','Tiling, stone and wall finishes'),('墙地面饰面','瓷砖、石材与墙面饰面'))),
@@ -198,11 +197,13 @@ def fit(l):
      ('ref-cafe.jpg',800,1200,'',T('Plant-filled café, Nanjing','南京绿植咖啡馆'))]
     steps=T([('Site survey','Site notes, access and measurements.'),('Design','Drawings, materials, lighting and services.'),('Scope &amp; estimate','Work items, budget and schedule.'),('Fit-out','Every change confirmed before work.'),('Handover','A walkthrough and a list of open items.')],
      [('现场勘测','记录尺寸、进场条件与现状。'),('设计','图纸、选材、灯光与水电空调。'),('范围与估价','施工项目、预算与工期。'),('施工','每项变更先确认后施工。'),('交付','共同验收，列明待完善事项。')])
-    faq=T([('Do you handle the whole renovation?','Yes. We design first, then carry out the full renovation. Electrical, plumbing and air conditioning are planned in the design, so they are not added late.'),('Can part of the space stay open during the work?','Tell us before the survey. We review which areas must keep operating and plan the schedule around them.'),('What if I change my mind during the work?','We confirm each change with you before going ahead.'),('Which languages do you work in?','English, Chinese and Vietnamese.'),('Do you also advise on development and construction?','Yes. A separate team advises investors, landowners, lenders and manufacturers in Vietnam, from feasibility study to delivery. Its core members previously held management roles at Country Garden (HKEX: 2007). Projects they worked on there were developed by Country Garden. They are not LEAP APEX contracts or an endorsement.')],
-     [('可以承接整体改造吗？','可以。我们先设计，再完成整体改造。水电与空调在设计阶段一并规划，避免后期追加。'),('施工期间能否保持部分区域运营？','请在勘测前告知。我们会确认需保持运营的区域，并据此安排工期。'),('施工中想改方案怎么办？','每项变更都会先与您确认，再施工。'),('可以用哪些语言沟通？','中文、英文与越南文。'),('是否提供开发与建设咨询？','提供。另设专门团队，为在越南的投资者、土地方、贷款机构与制造企业提供从可行性研究到交付的咨询。核心成员曾在碧桂园（HKEX: 2007）担任管理职务；其当时参与的项目由碧桂园开发，并非 LEAP APEX 的合同项目，也不代表碧桂园的认可。')])
+    faq=T([('Do you handle the whole renovation?','In Vietnam, yes. We design first, then carry out the full renovation. Elsewhere, we provide the design, bespoke furniture and construction advice. Electrical, plumbing and air conditioning are planned in the design, so they are not added late.'),('Can part of the space stay open during the work?','Tell us before the survey. We review which areas must keep operating and plan the schedule around them.'),('What if I change my mind during the work?','We confirm each change with you before going ahead.'),('Which languages do you work in?','English, Chinese and Vietnamese.'),('Do you also advise on development and construction?','Yes. A separate team advises investors, landowners, lenders and manufacturers in Vietnam and abroad, from feasibility study to delivery. Its core members previously held management roles at Country Garden (HKEX: 2007). Projects they worked on there were developed by Country Garden. They are not LEAP APEX contracts or an endorsement.')],
+     [('可以承接整体改造吗？','在越南可以：我们先设计，再完成整体改造。在其他地区，我们提供设计、定制家具与建设咨询。水电与空调在设计阶段一并规划，避免后期追加。'),('施工期间能否保持部分区域运营？','请在勘测前告知。我们会确认需保持运营的区域，并据此安排工期。'),('施工中想改方案怎么办？','每项变更都会先与您确认，再施工。'),('可以用哪些语言沟通？','中文、英文与越南文。'),('是否提供开发与建设咨询？','提供。另设专门团队，为越南及海外的投资者、土地方、贷款机构与制造企业提供从可行性研究到交付的咨询。核心成员曾在碧桂园（HKEX: 2007）担任管理职务；其当时参与的项目由碧桂园开发，并非 LEAP APEX 的合同项目，也不代表碧桂园的认可。')])
+    where=T([('In Vietnam','Design, full renovation, bespoke furniture and construction advice.'),('Worldwide','Design, bespoke furniture and construction advice.')],
+     [('在越南','设计、整体改造、定制家具与建设咨询。'),('面向全球','设计、定制家具与建设咨询。')])
     body=f'''<section class="band space" id="top"><div class="wrap">
-  <div><p class="eyebrow">LEAP APEX · {T('Vietnam','越南')}</p><h1>{T('Interior design','室内设计')}<br><em>{T('&amp; renovation.','与改造施工')}</em></h1>
-    <p class="lead">{T('Homes, offices, cafés and homestays in Vietnam. We design the space, then build it, from site survey to final walkthrough.','越南住宅、办公室、咖啡馆与民宿。先设计，后施工，从现场勘测到最终验收。')}</p>
+  <div><p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','香港与越南 · 面向全球')}</p><h1>{T('Interior design','室内设计')}<br><em>{T('&amp; renovation.','与改造施工')}</em></h1>
+    <p class="lead">{T('We design homes, offices, cafés and homestays worldwide. In Vietnam, we also build them, from site survey to final walkthrough.','面向全球，设计住宅、办公室、咖啡馆与民宿。在越南，我们还负责施工，从现场勘测到最终验收。')}</p>
     <div class="btns"><a class="btn" href="{m(T('Interior renovation brief','室内装修需求'))}">{T('Discuss a project','洽谈项目')} ↗</a><a class="btn o" href="#portfolio">{T('View concepts','查看概念方案')} ↓</a></div></div>
   <figure><img src="home.jpg" width="728" height="509" alt="{T('Sunlit apartment with custom timber shelving','阳光公寓与定制木质书架')}"><figcaption>{T('Living room concept','客厅概念')}</figcaption></figure>
 </div></section>
@@ -211,6 +212,7 @@ def fit(l):
   <h2>{T('What we design and build','设计与施工范围')}</h2>
   <p class="lead">{T('One package, planned from the first drawing.','从第一张图纸开始，整体规划，全案落地。')}</p>
   <div class="scope">{''.join(f'<article><svg viewBox="0 0 48 48" aria-hidden="true">{ICON[k]}</svg><h3>{a}</h3><p>{b}</p></article>' for k,a,b in scope)}</div>
+  <div class="where">{''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a,b in where)}</div>
 </div></section>
 
 <section class="band bespoke" id="bespoke"><div class="wrap">
@@ -245,12 +247,31 @@ def fit(l):
   <h2>{T('Common questions','常见问题')}</h2><div class="faq">{''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in faq)}</div>
 </div></section>
 
-{contact(l,T('Tell us about your space.','说说您的空间。'),T('Send the location, size and a few photos for a first estimate. We reply in English, Chinese or Vietnamese.','发送地点、面积与几张照片，即可获取初步估价。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Vietnam interior fit-out','越南室内装修'),T('Project enquiries · Vietnam','项目咨询 · 越南'))}'''
-    nav=T([('What we do','#scope',''),('Bespoke','#bespoke',''),('Concepts','#portfolio',''),('Process','#delivery',''),('Questions','#questions',''),('Digital rights ↗',hm,'fitlink'),('Contact','#contact','cta')],[('施工范围','#scope',''),('定制家具','#bespoke',''),('概念方案','#portfolio',''),('流程','#delivery',''),('常见问题','#questions',''),('数字版权 ↗',hm,'fitlink'),('联系我们','#contact','cta')])
-    form=T(('Project type and location','Approximate floor area','e.g. 150 m²','Scope',['To be discussed','Design and full renovation','Interior design only','Bespoke furniture','Foshan workshop visit','Other'],'Describe the space, budget and target date.'),('项目类型与地点','大致面积','例如：150 m²','范围',['待商议','设计与整体改造','仅室内设计','定制家具','佛山工厂参观','其他'],'请描述空间、预算与目标日期。'))
-    return page(l,'fit',T('Interior Design, Renovation & Fit-out in Vietnam | LEAP APEX','越南室内设计、改造与装修施工 | LEAP APEX 越极'),T('Interior design, renovation and fit-out for homes, offices, cafés and homestays in Vietnam, from site survey to handover.','越南住宅、办公室、咖啡馆与民宿的室内设计、改造与装修施工，从现场勘测到交付。'),'home.jpg',(728,509),nav,body,form)
+{contact(l,T('Tell us about your space.','说说您的空间。'),T('Send the location, size and a few photos for a first estimate. We reply in English, Chinese or Vietnamese.','发送地点、面积与几张照片，即可获取初步估价。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Interior design and fit-out','室内设计与装修'),T('Project enquiries','项目咨询'))}'''
+    nav=T([('What we do','#scope',''),('Bespoke','#bespoke',''),('Concepts','#portfolio',''),('Process','#delivery',''),('Questions','#questions',''),('Contact','#contact','cta')],[('施工范围','#scope',''),('定制家具','#bespoke',''),('概念方案','#portfolio',''),('流程','#delivery',''),('常见问题','#questions',''),('联系我们','#contact','cta')])
+    form=T(('Project type and location','Approximate floor area','e.g. 150 m²','Scope',['To be discussed','Design and full renovation','Interior design only','Bespoke furniture','Construction advice','Foshan workshop visit','Other'],'Describe the space, budget and target date.'),('项目类型与地点','大致面积','例如：150 m²','范围',['待商议','设计与整体改造','仅室内设计','定制家具','建设咨询','佛山工厂参观','其他'],'请描述空间、预算与目标日期。'))
+    return page(l,'fit',T('Interior Design Worldwide, Renovation in Vietnam | LEAP APEX','全球室内设计，越南改造施工 | LEAP APEX 越极'),T('Interior design, bespoke furniture and construction advice worldwide, with full renovation and fit-out in Vietnam.','面向全球提供室内设计、定制家具与建设咨询，在越南承接整体改造与装修施工。'),'home.jpg',(728,509),nav,body,form)
 
-for l,h,f in(('en','index','interiors'),('zh','zh','interiors-zh')):
+def entry(l):
+    T=lambda a,b:b if l=='zh' else a
+    halves=[(T('rights.html','rights-zh.html'),'book.jpg',(1536,1024),T('Digital rights','数字版权'),T('We license Asian ebooks, audiobooks and web novels to publishers and platforms in Vietnam and worldwide.','为越南及全球的出版社与平台授权亚洲电子书、有声书与网络小说。'),T(['Rights holders','Rights buyers','Market research'],['版权方','版权买方','市场研究']),T('Explore digital rights','了解数字版权')),
+      (T('interiors.html','interiors-zh.html'),'home.jpg',(728,509),T('Interiors','室内设计'),T('Design, bespoke furniture and construction advice worldwide. Full renovation in Vietnam.','设计、定制家具与建设咨询面向全球，整体改造立足越南。'),T(['Homes','Offices','Cafés','Homestays'],['住宅','办公室','咖啡馆','民宿']),T('Explore interiors','了解室内设计'))]
+    cards=''.join(f'''
+    <a class="half" href="{u}"><img src="{i}" width="{w}" height="{h}" alt=""><div><h2>{t}</h2><p>{d}</p><ul>{''.join(f'<li>{x}</li>' for x in tags)}</ul><b class="btn g">{b} →</b></div></a>''' for u,i,(w,h),t,d,tags,b in halves)
+    body=f'''<section class="band entry" id="top"><div class="wrap">
+  <h1>{T('Stories <em>and spaces.</em>','故事<em>与空间。</em>')}</h1>
+  <p class="lead">{T('Digital rights and interior design, in Vietnam and worldwide.','数字版权与室内设计，立足越南，面向全球。')}</p>
+  <div class="halves">{cards}
+  </div>
+</div></section>
+
+{contact(l,T('How can we help?','我们能为您做什么？'),T('Tell us about your title or your space. We reply in English, Chinese or Vietnamese.','说说您的作品或空间。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('General enquiry','综合咨询'),T('Digital rights · Interiors','数字版权 · 室内设计'))}'''
+    nav=T([('Digital rights','rights.html',''),('Interiors','interiors.html',''),('Contact','#contact','cta')],[('数字版权','rights-zh.html',''),('室内设计','interiors-zh.html',''),('联系我们','#contact','cta')])
+    form=T(('Title or project','Market or location','e.g. Vietnam','Service',['To be discussed','Digital rights','Market research','Interior design and renovation','Bespoke furniture','Construction advice'],'Tell us what you need and when.'),('作品或项目','市场或地点','例如：越南','业务',['待商议','数字版权','市场研究','室内设计与改造','定制家具','建设咨询'],'请说明您的需求与时间。'))
+    return page(l,'entry',T('LEAP APEX | Digital Rights & Interior Design Worldwide','LEAP APEX 越极 | 数字版权与室内设计，面向全球'),T('LEAP APEX LIMITED offers digital rights licensing and interior design for clients worldwide, with full renovation in Vietnam.','越极有限公司提供数字版权授权，以及面向全球客户的室内设计，并在越南承接整体改造施工。'),'book.jpg',(1536,1024),nav,body,form)
+
+for l,n,h,f in(('en','index','rights','interiors'),('zh','zh','rights-zh','interiors-zh')):
+    (O/(n+'.html')).write_text(entry(l),encoding='utf-8')
     (O/(h+'.html')).write_text(home(l),encoding='utf-8')
     (O/(f+'.html')).write_text(fit(l),encoding='utf-8')
 css=(SRC/'base.css').read_text(encoding='utf-8').strip()+'\n'+(SRC/'add.css').read_text(encoding='utf-8')
