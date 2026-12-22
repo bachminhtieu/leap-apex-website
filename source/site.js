@@ -44,8 +44,6 @@ if(photo){
 // Figures come from stats.json, refreshed after each monthly scan. The numbers in the HTML are the fallback.
 if($('[data-stat]'))fetch('stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   const pos=n=>Number.isInteger(n)&&n>0
-  if(!d||!pos(d.titles)||!pos(d.markets)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(d.asOf))return
-  const [y,m]=d.asOf.split('-').map(Number)
-  const v={titles:d.titles,markets:d.markets,asOf:zh?`${y}年${m}月`:new Date(y,m-1).toLocaleString('en-US',{month:'long',year:'numeric'})}
-  document.querySelectorAll('[data-stat]').forEach(e=>e.textContent=v[e.dataset.stat])
+  if(!d||!pos(d.titles)||!pos(d.markets))return
+  document.querySelectorAll('[data-stat]').forEach(e=>e.textContent=d[e.dataset.stat])
 }).catch(()=>{})

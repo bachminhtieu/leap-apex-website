@@ -10,8 +10,6 @@ def m(sub):return f'mailto:{MAIL}?subject={quote(sub)}'
 # Figures come from site/stats.json, which the monthly update replaces. This script only reads it.
 STATS=json.loads((O/'stats.json').read_text(encoding='utf-8'))
 TITLES,MARKETS=STATS['titles'],STATS['markets']
-YEAR,MONTH=map(int,STATS['asOf'].split('-'))
-MONTHS='January February March April May June July August September October November December'.split()
 def page(lang,kind,title,desc,img,wh,nav,body,form):
     zh=lang=='zh'
     f={'en':{'home':'index.html','fit':'interiors.html'},'zh':{'home':'zh.html','fit':'interiors-zh.html'}}
@@ -90,13 +88,13 @@ def page(lang,kind,title,desc,img,wh,nav,body,form):
 </html>
 '''
 # Each code in site/qr-*.svg holds the same link as its entry here
-CHAT=[('WhatsApp','whatsapp','https://wa.me/84981158990'),('Zalo','zalo','https://zalo.me/0981158990')]
-def person(role):
-    codes=''.join(f'<li><a href="{u}"><img src="qr-{f}.svg" width="96" height="96" loading="lazy" alt="{n} QR">{n}</a></li>' for n,f,u in CHAT)
+CHAT=[('WhatsApp','whatsapp','https://wa.me/84981158990'),('WeChat','wechat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4')]
+def person(l,role):
+    codes=''.join(f'<li><a href="{u}"><img src="qr-{f}.svg" width="96" height="96" loading="lazy" alt="{n} QR">{'微信' if l=='zh' and f=='wechat' else n}</a></li>' for n,f,u in (CHAT[::-1] if l=='zh' else CHAT))
     return f'<div class="person direct"><div><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p><a href="mailto:{MAIL}">{MAIL}</a><ul class="chat">{codes}</ul></div></div>'
-def contact(h,p,b,sub,role):return f'''<section class="band contact" id="contact"><div class="wrap">
+def contact(l,h,p,b,sub,role):return f'''<section class="band contact" id="contact"><div class="wrap">
   <div><h2>{h}</h2><p class="say">{p}</p><div class="acts"><a href="{m(sub)}">{b} ↗</a></div></div>
-  {person(role)}
+  {person(l,role)}
 </div></section>'''
 COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
 
@@ -120,7 +118,6 @@ def home(l):
       ('buyers',T('Rights buyers','版权买方'),T('Tell us the genre and format. Read a summary of each title, then get an offer.','告诉我们题材与格式，先看作品简介，再取得报价。'),T('Request rights','申请授权'),T('Request a summary','索取作品简介'),T('Request a summary','索取作品简介')),
       ('research',T('Market research','市场研究'),T('Vietnam market reports, title and list validation, and buyer mapping.','越南市场报告、书目评估与买家匹配。'),T('Request market research','申请市场研究'),'','')]
     steps=T(['Enquiry','Rights check','Offer','Production','Release'],['咨询','版权核查','报价','制作','上线'])
-    asof=T(f'{MONTHS[MONTH-1]} {YEAR}',f'{YEAR}年{MONTH}月')
     body=f'''<section class="hero band" id="top"><div class="wrap">
   <div class="copy">
     <p class="eyebrow">{T('Digital rights agency · Hong Kong &amp; Vietnam','数字版权代理 · 香港与越南')}</p>
@@ -131,10 +128,10 @@ def home(l):
   <div class="art"><img src="book.jpg" width="1536" height="1024" alt="{T('A golden river winds between moonlit mountains rising from an open book','翻开的书中，金色河流蜿蜒于月下群山之间')}"></div>
 </div></section>
 <div class="stats"><div class="wrap">
-  <div><b data-stat="titles">{TITLES}</b><span>{T('titles with no confirmed Vietnamese edition, '+d('asOf',asof),'部作品未确认有越南文版（'+d('asOf',asof)+'）')}</span></div>
+  <div><b data-stat="titles">{TITLES}</b><span>{T('titles on our watch list','部作品列入关注书单')}</span></div>
   <div><b data-stat="markets">{MARKETS}</b><span>{T('source markets tracked','个来源市场')}</span></div>
   <div><b>6</b><span>{T('collections to explore','个精选合集')}</span></div>
-  <div><b>{T('Hong Kong','香港')}</b><span>{T('registered company, working worldwide','注册公司，业务面向全球')}</span></div>
+  <div><b>{T('Worldwide','全球')}</b><span>{T('we work with partners around the world, in English, Chinese and Vietnamese','与世界各地伙伴合作，中、英、越三语沟通')}</span></div>
 </div></div>
 
 <section class="band shelfband" id="collections"><div class="wrap">
@@ -155,13 +152,8 @@ def home(l):
   <ol class="steps slim" aria-label="{T('From enquiry to release','从咨询到上线')}">{''.join(f'<li><h3>{a}</h3></li>' for a in steps)}</ol>
 </div></section>
 
-<section class="band feature" id="realestate"><div class="wrap">
-  <figure><img src="office.jpg" width="802" height="509" loading="lazy" alt="{T('Reception desk in stone with timber slats','石材前台与木格栅')}"><figcaption>{T('Reception concept','前台概念')}</figcaption></figure>
-  <div><p class="eyebrow">{T('LEAP APEX · Vietnam interiors','LEAP APEX · 越南室内')}</p><h2>{T('Interior design<br>&amp; renovation','室内设计<br>与改造施工')}</h2><p class="lead">{T('Homes, offices, cafés and homestays in Vietnam, designed and built from survey to handover.','越南住宅、办公室、咖啡馆与民宿，从勘测、设计到施工交付。')}</p><div class="btns"><a class="btn" href="{fit}">{T('See our design and renovation service','了解设计与装修服务')} ↗</a></div></div>
-</div></section>
-
-{contact(T('What are you looking for?','您在寻找什么？'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Digital rights enquiry','数字版权咨询'),T('Director, Rights &amp; Partnerships','版权与合作总监'))}'''
-    nav=T([('Collections','#collections',''),('Why us','#why',''),('Services','#services',''),('Interiors ↗',fit,'fitlink'),('Get in touch','#contact','cta')],[('合集','#collections',''),('合作优势','#why',''),('服务','#services',''),('室内装修 ↗',fit,'fitlink'),('联系我们','#contact','cta')])
+{contact(l,T('What are you looking for?','您在寻找什么？'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Digital rights enquiry','数字版权咨询'),T('Director, Rights &amp; Partnerships','版权与合作总监'))}'''
+    nav=T([('Collections','#collections',''),('Why us','#why',''),('Services','#services',''),('Interiors ↗',fit,''),('Get in touch','#contact','cta')],[('合集','#collections',''),('合作优势','#why',''),('服务','#services',''),('室内装修 ↗',fit,''),('联系我们','#contact','cta')])
     form=T(('Title, author or collection','Target territory and language','e.g. Vietnam · Vietnamese','Format',['To be discussed','Ebook','Audiobook','Web novel','Multiple formats'],'Tell us about your list, audience or timeline.'),('作品、作者或合集','目标地区与语言','例如：越南 · 越南文','格式',['待商议','电子书','有声书','网络小说','多种格式'],'请介绍您的书目、受众或时间安排。'))
     return page(l,'home',T('LEAP APEX | Asian Digital Rights & Vietnam Market Research','LEAP APEX 越极 | 亚洲数字版权与越南市场研究'),T('LEAP APEX LIMITED licenses ebook, audiobook and web novel rights across Asian and English-language markets, with Vietnam as its focus.','越极有限公司从事亚洲及英语市场的电子书、有声书与网络小说版权授权，以越南为核心市场。'),'book.jpg',(1536,1024),nav,body,form)
 
@@ -250,7 +242,7 @@ def fit(l):
   <h2>{T('Common questions','常见问题')}</h2><div class="faq">{''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in faq)}</div>
 </div></section>
 
-{contact(T('Tell us about your space.','说说您的空间。'),T('Send the location, size and a few photos for a first estimate. We reply in English, Chinese or Vietnamese.','发送地点、面积与几张照片，即可获取初步估价。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Vietnam interior fit-out','越南室内装修'),T('Project enquiries · Vietnam','项目咨询 · 越南'))}'''
+{contact(l,T('Tell us about your space.','说说您的空间。'),T('Send the location, size and a few photos for a first estimate. We reply in English, Chinese or Vietnamese.','发送地点、面积与几张照片，即可获取初步估价。我们以中文、英文或越南文回复。'),T('Start an enquiry','发起咨询'),T('Vietnam interior fit-out','越南室内装修'),T('Project enquiries · Vietnam','项目咨询 · 越南'))}'''
     nav=T([('What we do','#scope',''),('Bespoke','#bespoke',''),('Concepts','#portfolio',''),('Process','#delivery',''),('Questions','#questions',''),('Digital rights ↗',hm,'fitlink'),('Contact','#contact','cta')],[('施工范围','#scope',''),('定制家具','#bespoke',''),('概念方案','#portfolio',''),('流程','#delivery',''),('常见问题','#questions',''),('数字版权 ↗',hm,'fitlink'),('联系我们','#contact','cta')])
     form=T(('Project type and location','Approximate floor area','e.g. 150 m²','Scope',['To be discussed','Design and full renovation','Interior design only','Bespoke furniture','Foshan workshop visit','Other'],'Describe the space, budget and target date.'),('项目类型与地点','大致面积','例如：150 m²','范围',['待商议','设计与整体改造','仅室内设计','定制家具','佛山工厂参观','其他'],'请描述空间、预算与目标日期。'))
     return page(l,'fit',T('Interior Design, Renovation & Fit-out in Vietnam | LEAP APEX','越南室内设计、改造与装修施工 | LEAP APEX 越极'),T('Interior design, renovation and fit-out for homes, offices, cafés and homestays in Vietnam, from site survey to handover.','越南住宅、办公室、咖啡馆与民宿的室内设计、改造与装修施工，从现场勘测到交付。'),'home.jpg',(728,509),nav,body,form)
