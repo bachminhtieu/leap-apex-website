@@ -90,7 +90,7 @@ def page(lang,kind,title,desc,img,wh,nav,body,form):
 </html>
 '''
 # Each code in site/qr-*.svg holds the same link as its entry here
-CHAT=[('WhatsApp','whatsapp','https://wa.me/84981158990'),('Zalo','zalo','https://zalo.me/0981158990'),('Viber','viber','viber://chat?number=%2B84981158990'),('WeChat','wechat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4')]
+CHAT=[('WhatsApp','whatsapp','https://wa.me/84981158990'),('Zalo','zalo','https://zalo.me/0981158990')]
 def person(role):
     codes=''.join(f'<li><a href="{u}"><img src="qr-{f}.svg" width="96" height="96" loading="lazy" alt="{n} QR">{n}</a></li>' for n,f,u in CHAT)
     return f'<div class="person direct"><div><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p><a href="mailto:{MAIL}">{MAIL}</a><ul class="chat">{codes}</ul></div></div>'
