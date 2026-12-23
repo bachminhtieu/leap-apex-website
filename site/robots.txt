@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leap-apex.com/sitemap.xml

@@ -1,2 +1,19 @@
 [build]
   publish = "site"
+
+# Addresses used before the Chinese pages moved into /zh/
+[[redirects]]
+  from = "/rights-zh"
+  to = "/zh/rights"
+[[redirects]]
+  from = "/rights-zh.html"
+  to = "/zh/rights"
+[[redirects]]
+  from = "/interiors-zh"
+  to = "/zh/interiors"
+[[redirects]]
+  from = "/interiors-zh.html"
+  to = "/zh/interiors"
+[[redirects]]
+  from = "/zh.html"
+  to = "/zh/"

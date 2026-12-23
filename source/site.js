@@ -1,5 +1,5 @@
-const $=s=>document.querySelector(s),zh=document.documentElement.lang.startsWith('zh'),MAIL='jetty@leap-apex.com'
-const menu=$('.menu'),nav=$('#links'),dialog=$('#enquiry'),form=$('#request'),sub=$('#subject'),notice=$('#status'),fallback=$('#fallback'),hint=notice.textContent
+const $=s=>document.querySelector(s),MAIL='jetty@leap-apex.com',base=document.currentScript.src
+const menu=$('.menu'),nav=$('#links'),dialog=$('#enquiry'),form=$('#request'),sub=$('#subject'),notice=$('#status'),hint=notice.textContent,send=form.querySelector('[type=submit]')
 
 function toggle(on){menu.setAttribute('aria-expanded',on);nav.classList.toggle('open',on)}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
@@ -11,23 +11,25 @@ document.querySelectorAll('a[href^="mailto:"][href*="subject="]').forEach(a=>a.o
   if(!dialog.showModal)return
   e.preventDefault()
   const s=new URL(a.href).searchParams.get('subject')
-  if(sub.textContent!==s)form.reset()
-  sub.textContent=s;notice.textContent=hint;fallback.classList.remove('on')
+  if(sub.textContent!==s){form.reset();form.medium.selectedIndex=+a.dataset.pick||0}
+  sub.textContent=form.subject.value=s;notice.textContent=hint;send.disabled=false
   if(s.includes(' — '))form.elements.namedItem('title').value=s.split(' — ')[0]
   dialog.showModal()
 })
 $('#enquiry .close').onclick=()=>dialog.close()
 
-function draft(){
-  const d=new FormData(form),none=zh?'待商议':'To be discussed'
-  const rows=['title','market','medium'].map(n=>form.elements.namedItem(n).closest('label').querySelector('span').textContent+(zh?'：':': ')+(d.get(n)||none))
-  return [zh?'Jetty 您好：':'Hello Jetty,','',sub.textContent,...rows,'',d.get('message'),'',zh?'此致':'Best regards,'].join('\n')
+// Netlify stores each request. If sending fails, the visitor can send the same text by email.
+form.onsubmit=async e=>{
+  e.preventDefault();send.disabled=true;notice.textContent=form.dataset.sending
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+    if(!r.ok)throw r.status
+    notice.textContent=form.dataset.sent
+  }catch{notice.textContent=form.dataset.failed;send.disabled=false}
 }
-form.onsubmit=e=>{e.preventDefault();location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub.textContent)+'&body='+encodeURIComponent(draft())}
-$('#copy').onclick=async()=>{
-  const t=(zh?'收件人：':'To: ')+MAIL+(zh?'\n主题：':'\nSubject: ')+sub.textContent+'\n\n'+draft()
-  try{await navigator.clipboard.writeText(t);notice.textContent=zh?'草稿已复制，请粘贴到邮件应用。':'Draft copied. Paste it into your email app.'}
-  catch{fallback.value=t;fallback.classList.add('on');fallback.select();notice.textContent=zh?'请选择并复制下方草稿。':'Select and copy the draft below.'}
+$('#bymail').onclick=()=>{
+  const rows=[...form.querySelectorAll('label:not([hidden] label)')].map(l=>[l.querySelector('span').textContent,l.querySelector('input,select,textarea').value]).filter(r=>r[1])
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub.textContent)+'&body='+encodeURIComponent(rows.map(r=>r.join(': ')).join('\n'))
 }
 
 const photo=$('#photo')
@@ -42,7 +44,7 @@ if(photo){
 }
 
 // Figures come from stats.json, refreshed after each monthly scan. The numbers in the HTML are the fallback.
-if($('[data-stat]'))fetch('stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+if($('[data-stat]'))fetch(new URL('stats.json',base),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   const pos=n=>Number.isInteger(n)&&n>0
   if(!d||!pos(d.titles)||!pos(d.markets))return
   document.querySelectorAll('[data-stat]').forEach(e=>e.textContent=d[e.dataset.stat])
