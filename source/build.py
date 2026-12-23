@@ -11,11 +11,13 @@ svgs=open(SRC/'svgs.txt',encoding='utf-8').read().split('\n@@\n')
 e=lambda s:html.escape(s,quote=True)
 SITE='https://leap-apex.com/'
 MAIL='jetty@leap-apex.com'
-PHONE='+84935535696' # hotline; WhatsApp and Zalo use the number in CHAT
+PHONE={'home':'0981 158 990','fit':'0935 535 696'} # call numbers: digital rights, interiors. WhatsApp and Zalo use the number in CHAT
 LANGS=('en','vi','zh')
 CODE={'en':'en','vi':'vi','zh':'zh-Hans'}
 SLUG={'entry':'index','home':'rights','fit':'interiors'}
 def m(sub):return f'mailto:{MAIL}?subject={quote(sub)}'
+def tel(kind):return 'tel:+84'+PHONE[kind].replace(' ','')[1:]
+def shown(l,kind):return PHONE[kind] if l=='vi' else '+84 '+PHONE[kind][1:]
 def tr(l):return lambda en,zh,vi:{'en':en,'zh':zh,'vi':vi}[l]
 def path(l,kind):return ('' if l=='en' else l+'/')+SLUG[kind]+'.html'
 def url(l,kind):return SITE+path(l,kind).removesuffix('.html').removesuffix('index')
@@ -42,7 +44,7 @@ def page(l,kind,title,desc,img,wh,nav,body,form):
     alternates='\n'.join(f'<link rel="alternate" hreflang="{c}" href="{url(x,kind)}">' for c,x in [(CODE[x],x) for x in LANGS]+[('x-default','en')])
     tabs='' if kind=='entry' else f'<div class="switch"><div class="wrap" role="navigation" aria-label="{T("Services","业务","Dịch vụ")}">'+''.join(f'<a href="{link(k)}"{" aria-current="+chr(34)+"page"+chr(34) if k==kind else ""}>{t}</a>' for k,t in (('home',T('Digital rights','数字版权','Bản quyền số')),('fit',T('Interiors','室内设计','Nội thất'))))+'</div></div>\n'
     links='\n      '.join(f'<a{" class="+chr(34)+c+chr(34) if c else ""} href="{h}">{t}</a>' for t,h,c in nav)
-    dock='' if l!='vi' else f'''<div class="dock"><a href="tel:{PHONE}">Gọi ngay</a><a href="{CHAT['zalo'][1]}">Zalo</a><a href="#contact">Gửi yêu cầu</a></div>
+    dock='' if l!='vi' else f'''<div class="dock">{f'<a href="{tel("home")}">Gọi bản quyền</a><a href="{tel("fit")}">Gọi nội thất</a>' if kind=='entry' else f'<a href="{tel(kind)}">Gọi ngay</a><a href="{CHAT["zalo"][1]}">Zalo</a>'}<a href="#contact">Gửi yêu cầu</a></div>
 '''
     out=f'''<!DOCTYPE html>
 <html lang="{CODE[l]}">
@@ -116,13 +118,16 @@ def page(l,kind,title,desc,img,wh,nav,body,form):
 EDU={'en':[('MBA','University of Nice Sophia Antipolis, France'),('Master’s in Publishing and Media','Academy of Journalism and Communication, Vietnam'),('Doctoral researcher','Publishing Studies')],
      'zh':[('MBA','法国尼斯大学（Nice Sophia Antipolis）'),('出版传媒硕士','越南报刊与宣传学院'),('博士研究生','出版学')],
      'vi':[('MBA','Đại học Nice Sophia Antipolis, Pháp'),('Thạc sĩ Xuất bản và Truyền thông','Học viện Báo chí và Tuyên truyền'),('Nghiên cứu sinh','Ngành Xuất bản học')]}
-def contact(l,h,p,b,sub,role,edu=()):
-    T=tr(l);call=T('+84 935 535 696','+84 935 535 696','0935 535 696')
+def contact(l,kind,h,p,b,sub,role,edu=()):
+    T=tr(l)
+    button='' if kind=='entry' else f'<a href="{tel(kind)}">{T("Call","致电","Gọi")} {shown(l,kind)}</a>'
+    names={'home':T('Digital rights','数字版权','Bản quyền số'),'fit':T('Interiors','室内设计','Nội thất')}
+    calls=''.join(f'<a href="{tel(k)}"><span>{names[k]}</span> {shown(l,k)}</a>' for k in PHONE) if kind=='entry' else f'<a href="{tel(kind)}">Hotline {shown(l,kind)}</a>'
     codes=''.join(f'<li><a href="{CHAT[k][1]}"><img src="{root(l)}qr-{k}.svg" width="96" height="96" loading="lazy" alt="{CHAT[k][0]} QR">{"微信" if l=="zh" and k=="wechat" else CHAT[k][0]}</a></li>' for k in CHAT_ORDER[l])
     rows=edu and '<dl class="edu">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in edu)+'</dl>'
     return f'''<section class="band contact" id="contact"><div class="wrap">
-  <div><h2>{h}</h2><p class="say">{p}</p><div class="acts">{ask(sub,b)}<a href="tel:{PHONE}">{T('Call','致电','Gọi')} {call}</a></div></div>
-  <div class="person direct"><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p>{rows or ""}<div class="reach"><a href="tel:{PHONE}">Hotline {call}</a><a href="mailto:{MAIL}">{MAIL}</a></div><ul class="chat">{codes}</ul></div>
+  <div><h2>{h}</h2><p class="say">{p}</p><div class="acts">{ask(sub,b)}{button}</div></div>
+  <div class="person direct"><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p>{rows or ""}<div class="reach">{calls}<a href="mailto:{MAIL}">{MAIL}</a></div><ul class="chat">{codes}</ul></div>
 </div></section>'''
 items=lambda rows:''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a,b in rows)
 COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
@@ -210,7 +215,7 @@ def home(l):
   <div class="why">{items(why)}</div>
 </div></section>
 
-{contact(l,T('What are you looking for?','您在寻找什么？','Bạn đang tìm tác phẩm nào?'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。','Cho chúng tôi biết thể loại, định dạng và thời gian dự kiến phát hành.'),T('Send a request','提交需求','Gửi yêu cầu'),T('Digital rights enquiry','数字版权咨询','Yêu cầu bản quyền số'),T('Director, Rights &amp; Partnerships','版权与合作总监','Giám đốc Bản quyền &amp; Hợp tác'),EDU[l])}'''
+{contact(l,'home',T('What are you looking for?','您在寻找什么？','Bạn đang tìm tác phẩm nào?'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。','Cho chúng tôi biết thể loại, định dạng và thời gian dự kiến phát hành.'),T('Send a request','提交需求','Gửi yêu cầu'),T('Digital rights enquiry','数字版权咨询','Yêu cầu bản quyền số'),T('Director, Rights &amp; Partnerships','版权与合作总监','Giám đốc Bản quyền &amp; Hợp tác'),EDU[l])}'''
     nav=[(T('Collections','合集','Tuyển tập'),'#collections',''),(T('Services','服务','Dịch vụ'),'#services',''),(T('Protection','版权保护','Bảo vệ bản quyền'),'#protection',''),(T('Why us','合作优势','Vì sao chọn chúng tôi'),'#why',''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Title, author or collection','作品、作者或合集','Tác phẩm, tác giả hoặc thể loại'),T('Territory and language','目标地区与语言','Lãnh thổ và ngôn ngữ'),T('e.g. Vietnam · Vietnamese','例如：越南 · 越南文','Ví dụ: Việt Nam · tiếng Việt'),T('I would like to','我想','Nhu cầu'),
       T(['To be discussed','License titles','License audiobooks','License web novels','Offer titles for Vietnam','Take Vietnamese work abroad','Get a market report','Protect digital rights'],['待商议','引进作品','引进有声书','引进网络小说','向越南授权作品','将越南作品推向海外','获取市场报告','保护数字版权'],['Cần trao đổi thêm','Mua bản quyền tác phẩm','Mua bản quyền sách nói','Mua bản quyền tiểu thuyết mạng','Cấp quyền tác phẩm vào Việt Nam','Đưa tác phẩm Việt Nam ra quốc tế','Nhận báo cáo thị trường','Bảo vệ bản quyền số']),T('Tell us about your list, audience or timeline.','请介绍您的书目、受众或时间安排。','Danh mục, nhóm độc giả hoặc thời gian dự kiến.'))
@@ -312,7 +317,7 @@ def fit(l):
   <h2>{T('Common questions','常见问题','Câu hỏi thường gặp')}</h2><div class="faq">{''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in faq)}</div>
 </div></section>
 
-{contact(l,T('Tell us about your space.','说说您的空间。','Đăng ký khảo sát.'),T('Send the location, size and the style you have in mind. We reply in English, Chinese or Vietnamese.','请告知地点、面积与您期望的风格。我们以中文、英文或越南文回复。','Cho chúng tôi biết địa điểm, diện tích và phong cách bạn mong muốn. Bạn có thể gửi ảnh hiện trạng qua Zalo.'),T('Request a quote','索取报价','Yêu cầu báo giá'),survey,T('Project enquiries','项目咨询','Tư vấn công trình'))}'''
+{contact(l,'fit',T('Tell us about your space.','说说您的空间。','Đăng ký khảo sát.'),T('Send the location, size and the style you have in mind. We reply in English, Chinese or Vietnamese.','请告知地点、面积与您期望的风格。我们以中文、英文或越南文回复。','Cho chúng tôi biết địa điểm, diện tích và phong cách bạn mong muốn. Bạn có thể gửi ảnh hiện trạng qua Zalo.'),T('Request a quote','索取报价','Yêu cầu báo giá'),survey,T('Project enquiries','项目咨询','Tư vấn công trình'))}'''
     nav=[(T('Spaces','空间类型','Công trình'),'#spaces',''),(T('Services','服务','Gói dịch vụ'),'#packages',''),(T('Bespoke','定制家具','Đặt riêng'),'#bespoke',''),(T('Concepts','概念方案','Ý tưởng'),'#portfolio',''),(T('Process','流程','Quy trình'),'#delivery',''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Type of space and location','空间类型与地点','Loại công trình và địa điểm'),T('Approximate floor area','大致面积','Diện tích'),T('e.g. 150 m²','例如：150 m²','Ví dụ: 150 m²'),T('Service','服务','Gói dịch vụ'),
       T(['To be discussed','Survey and renovation advice','Interior design','Full renovation','Bespoke furniture and China sourcing','Foshan workshop visit','Construction advice'],['待商议','勘测与改造咨询','室内设计','整体改造施工','定制家具与中国采购','佛山工厂参观','建设咨询'],['Cần tư vấn thêm','Khảo sát và tư vấn cải tạo','Thiết kế nội thất','Thi công cải tạo trọn gói','Nội thất đặt riêng và nguồn hàng Trung Quốc','Tham quan xưởng Phật Sơn','Tư vấn xây dựng']),T('Describe the space, budget and target date.','请描述空间、预算与目标日期。','Hiện trạng, ngân sách dự kiến và thời gian mong muốn.'))
@@ -333,7 +338,7 @@ def entry(l):
   </div>
 </div></section>
 
-{contact(l,T('How can we help?','我们能为您做什么？','Bạn cần hỗ trợ gì?'),T('Tell us about your title or your space. We reply in English, Chinese or Vietnamese.','说说您的作品或空间。我们以中文、英文或越南文回复。','Kể cho chúng tôi về tác phẩm hoặc không gian của bạn.'),T('Send a request','提交需求','Gửi yêu cầu'),T('General enquiry','综合咨询','Yêu cầu tư vấn'),T('Digital rights · Interiors','数字版权 · 室内设计','Bản quyền số · Nội thất'))}'''
+{contact(l,'entry',T('How can we help?','我们能为您做什么？','Bạn cần hỗ trợ gì?'),T('Tell us about your title or your space. We reply in English, Chinese or Vietnamese.','说说您的作品或空间。我们以中文、英文或越南文回复。','Kể cho chúng tôi về tác phẩm hoặc không gian của bạn.'),T('Send a request','提交需求','Gửi yêu cầu'),T('General enquiry','综合咨询','Yêu cầu tư vấn'),T('Digital rights · Interiors','数字版权 · 室内设计','Bản quyền số · Nội thất'))}'''
     nav=[(rights,r+path(l,'home'),''),(inter,r+path(l,'fit'),''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Title or project','作品或项目','Tác phẩm hoặc công trình'),T('Market or location','市场或地点','Thị trường hoặc địa điểm'),T('e.g. Vietnam','例如：越南','Ví dụ: Hà Nội'),T('Service','业务','Dịch vụ'),
       T(['To be discussed','Digital rights','Market research','Interior design and fit-out','Bespoke furniture','Construction advice'],['待商议','数字版权','市场研究','室内设计与装修','定制家具','建设咨询'],['Cần tư vấn thêm','Bản quyền số','Nghiên cứu thị trường','Thiết kế và thi công nội thất','Nội thất đặt riêng','Tư vấn xây dựng']),T('Tell us what you need and when.','请说明您的需求与时间。','Bạn cần gì và khi nào cần.'))
