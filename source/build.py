@@ -18,7 +18,7 @@ SLUG={'entry':'index','home':'rights','fit':'interiors'}
 def m(sub):return f'mailto:{MAIL}?subject={quote(sub)}'
 def tr(l):return lambda en,zh,vi:{'en':en,'zh':zh,'vi':vi}[l]
 def path(l,kind):return ('' if l=='en' else l+'/')+SLUG[kind]+'.html'
-def url(l,kind):return SITE+path(l,kind).removesuffix('.html').removesuffix('index').removesuffix('/')
+def url(l,kind):return SITE+path(l,kind).removesuffix('.html').removesuffix('index')
 def root(l):return '' if l=='en' else '../'
 def ask(sub,text,cls='',pick=0,arrow='↗'):
     """A link that opens the enquiry form with this subject. pick preselects a line in the form's list."""
