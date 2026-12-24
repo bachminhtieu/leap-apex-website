@@ -1,16 +1,16 @@
 const ROOMS=[
-{id:'chairman',name:"The Chairman's Room",hook:'The tea is warm, the room is quiet.\nGreat matters deserve unhurried time.',deep:'#1a1411'},
-{id:'vault',name:"The Collector's Vault",hook:'Every piece you love, lit like it deserves.',deep:'#8c6f5e'},
-{id:'club',name:'The Private Club',hook:'The good wine is poured, old friends are here.\nTonight, no one checks the time.',deep:'#14231e'},
-{id:'museum',name:'The Family Museum',hook:'Yours today. The whole family’s story tomorrow.',deep:'#3d3326'},
-{id:'secret',name:'The Secret Room',hook:'Pull one book. A whole room opens.',deep:'#17131c'},
-{id:'artist',name:"The Artist's Retreat",hook:'For unfinished ideas, a place that waits for you to return.',deep:'#3c3a36'},
-{id:'cinema',name:'The Private Cinema',hook:'Lights down. Best seat in the house, every night.',deep:'#0d0d14'},
-{id:'sunday',name:'The Sunday House',hook:'No house feels as large as the one with everyone in it.',deep:'#5a3e26'},
-{id:'garage',name:"The Gentleman's Garage",hook:'Some cars hold you still, even when they are standing still.',deep:'#1b1d20'},
-{id:'grand',name:'The Grandparent Suite',hook:'Once, they gave you the best of everything.\nNow it is your turn to care for the small things.',deep:'#4e5a52'},
-{id:'little',name:'The Little World',hook:'A small room, wide enough for a whole childhood.',deep:'#3f6f8f'},
-{id:'signature',name:'The Signature Piece',hook:'Made once. Made yours.',deep:'#4a3626'},
+{id:'chairman',name:'The Chairman’s Room',hook:'Tea poured. Doors closed. Time to talk things through.',deep:'#1a1411'},
+{id:'vault',name:'The Collector’s Vault',hook:'Every piece you love, in its best light.',deep:'#8c6f5e'},
+{id:'club',name:'The Private Club',hook:'A few close friends. No last orders.',deep:'#14231e'},
+{id:'museum',name:'The Family Museum',hook:'One day, someone will ask who wore that watch.',deep:'#3d3326'},
+{id:'secret',name:'The Secret Room',hook:'Pull one book from the shelf. A whole room opens up.',deep:'#17131c'},
+{id:'artist',name:'The Artist’s Retreat',hook:'Leave a canvas unfinished. It’ll be waiting for you tomorrow.',deep:'#3c3a36'},
+{id:'cinema',name:'The Private Cinema',hook:'Lights down. The best seat in the house, every night.',deep:'#0d0d14'},
+{id:'sunday',name:'The Sunday House',hook:'A table with room for everyone, and always one more.',deep:'#5a3e26'},
+{id:'garage',name:'The Gentleman’s Garage',hook:'Some cars are worth admiring even when they’re standing still.',deep:'#1b1d20'},
+{id:'grand',name:'The Grandparents’ Suite',hook:'A chair at just the right height. A light within easy reach.',deep:'#4e5a52'},
+{id:'little',name:'The Little World',hook:'A room small enough for a child, big enough for a whole childhood.',deep:'#3f6f8f'},
+{id:'signature',name:'The Signature Piece',hook:'Designed around you, down to the last detail.',deep:'#4a3626'},
 {id:'library',name:'The Private Library',hook:'A thousand worlds. One room of your own.',deep:'#121c2e'}]
 {
 const BASE=document.currentScript.src
@@ -95,15 +95,16 @@ document.addEventListener('scroll',e=>{const s=e.target;if(!s.classList||!s.clas
 const initDots=()=>document.querySelectorAll('.dots').forEach(d=>d.firstElementChild.classList.add('on'))
 
 /* ---------- wishes ---------- */
+// name for tracking, photo, rooms, and the wording shown when it differs
 const WISH=[
- ['Time for myself','library',['library','secret','artist','signature']],
+ ['Time for myself','library',['library','secret','artist','signature'],'Time to myself'],
  ['Evenings with friends','club',['club','cinema','garage','chairman']],
- ['Moments with my family','sunday',['sunday','museum','grand','little']],
- ['Space for my passions','vault',['vault','artist','garage','library']],
- ['Something nobody else owns','signature',['signature','vault','museum']],
- ['A little more magic every day','secret',['secret','little','cinema']]]
+ ['Moments with my family','sunday',['sunday','museum','grand','little'],'Family gatherings'],
+ ['Space for my passions','vault',['vault','artist','garage','library'],'A favourite pursuit'],
+ ['Something nobody else owns','signature',['signature','vault','museum'],'Collecting rare pieces'],
+ ['A little more magic every day','secret',['secret','little','cinema'],'A little everyday magic']]
 const on=new Set()
-$('wishes').innerHTML=WISH.map((w,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><img src="${pic(w[1])}" alt="" loading="lazy"><span>${esc(t(w[0]))}</span></button>`).join('')
+$('wishes').innerHTML=WISH.map((w,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><img src="${pic(w[1])}" alt="" loading="lazy"><span>${esc(t(w[3]||w[0]))}</span></button>`).join('')
 $('wishes').onclick=e=>{const b=e.target.closest('button');if(!b)return
   const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i))
   const score={};[...on].forEach(i=>WISH[i][2].forEach((id,k)=>{score[id]=(score[id]||0)+10-k}))

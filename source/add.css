@@ -9,7 +9,7 @@
 .cols{grid-template-columns:repeat(6,1fr)}
 @media(max-width:1180px){.cols{grid-template-columns:repeat(3,1fr)}.cv span{font-size:clamp(21px,3vw,30px)}}
 @media(max-width:620px){.cols{grid-template-columns:1fr 1fr}.cv span{font-size:clamp(16px,4.7vw,25px)}}
-.cv{color:#fff}.cv.dark{color:#14213d}
+.cv{color:#fff;background:#10253e}
 .sleeve p{color:var(--ink)}.sleeve .ask{display:block;font-weight:500;text-decoration:underline}
 .toc{margin-top:28px}.rgrid2 .acts{margin-top:0}
 .scope{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:44px}
@@ -138,3 +138,9 @@ p:not(.eyebrow,.motive),.gift .lead,dd,figcaption{text-align:justify;text-wrap:p
 .why p,.say,.half p,.route p,.cols p,.scope p{max-width:none}
 .edu dd,.half p i{text-align:left}
 .scope p,.cols p,.steps p,.rowlist p,.txt p{text-wrap:wrap}
+/* Collection covers: the title sits in the plain lower third of the art */
+.cv{align-items:flex-start;padding:0 9%}.cv span{position:absolute;left:9%;right:7%;top:70%;padding:0;text-shadow:0 1px 8px #0008}.cv span:after{display:none}
+.flow{font:24px/1.2 var(--serif);color:var(--gold);margin-top:48px}.flow+.steps{margin-top:22px}
+@media(min-width:961px){.why.n3{grid-template-columns:repeat(3,1fr)}}
+.cv span{top:auto;bottom:0;height:32%;line-height:1.12;letter-spacing:-.01em}
+@media(min-width:1181px){.cv span,:lang(vi) .cv span,:lang(zh-Hans) .cv span{font-size:clamp(16px,1.42vw,21px)}}

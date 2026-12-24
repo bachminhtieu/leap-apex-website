@@ -7,7 +7,6 @@ import html,json,shutil
 from pathlib import Path
 from urllib.parse import quote
 SRC=Path(__file__).resolve().parent;O=SRC.parent/'site'
-svgs=open(SRC/'svgs.txt',encoding='utf-8').read().split('\n@@\n')
 e=lambda s:html.escape(s,quote=True)
 SITE='https://leap-apex.com/'
 MAIL='jetty@leap-apex.com'
@@ -134,27 +133,26 @@ def contact(l,kind,h,p,b,sub,role,edu=()):
   <div class="person direct"><h3>Jetty Nguyen <span lang="zh-Hans">· 小阮</span></h3><p>{role}</p>{rows or ""}<div class="reach">{calls}<a href="mailto:{MAIL}">{MAIL}</a></div><ul class="chat">{codes}</ul></div>
 </div></section>'''
 items=lambda rows:''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a,b in rows)
-COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
+COVER=['01-asian-mystery','02-chinese-web-fiction','03-korean-healing-fiction','04-asian-horror-audio','05-east-asian-culture','06-korean-language'] # site/covers, the same art in every language
 
 def home(l):
     T=tr(l);r=root(l)
-    cols=T([('Asian Mystery','The truth lies where no one has thought to look.'),('Chinese Web Novel','Worlds larger than one long night.'),('Korean Healing Fiction','Gentle pages for the days that feel unsettled.'),('Asian Horror Audio','Some stories need only be heard to send a chill.'),('Asian Culture','Layers of history, poetry and old ideas, page by page.'),('Korean Learning','Closer to a language, deeper into a culture.')],
+    cols=T([('Asian Mystery','The smallest detail can change everything.'),('Chinese Web Fiction','One more chapter, and suddenly it’s dawn.'),('Korean Healing Fiction','A quiet place to land after a long day.'),('Asian Horror Audiobooks','Some stories are best heard in the dark.'),('East Asian Culture','Centuries of history, poetry and thought, one page at a time.'),('Korean Language &amp; Learning','A new language opens a window onto everyday life in Korea.')],
       [('亚洲悬疑','真相，往往藏在最不起眼的地方。'),('中国网络小说','一念入书，转眼已是天明。'),('韩国治愈小说','总有一段文字，温柔地接住你的疲惫。'),('亚洲惊悚有声','夜越深，故事越近。'),('亚洲文化','翻开一页，走过千年。'),('韩语学习','多懂一种语言，多遇见一个世界。')],
       [('Trinh thám châu Á','Khi sự thật nằm ở nơi ít ai ngờ tới nhất.'),('Tiểu thuyết mạng Trung Quốc','Những thế giới rộng lớn hơn cả một đêm dài.'),('Văn học chữa lành Hàn Quốc','Những trang sách dịu dàng dành cho những ngày nhiều ngổn ngang.'),('Sách nói kinh dị châu Á','Có những câu chuyện, chỉ cần nghe thôi đã đủ rùng mình.'),('Văn hoá phương Đông','Lần theo những lớp trầm tích của lịch sử, thi ca và tư tưởng.'),('Tiếng Hàn và học liệu','Đến gần một ngôn ngữ, hiểu thêm một nền văn hoá.')])
     tail=T(' — title list',' — 书单',' — danh mục')
-    covers='\n'.join(f'''    <article><a class="sleeve" href="{m(n+tail)}"><div class="cv{' dark' if c in('#e6c2ce','#eaca8c') else ''}" style="--c:{c}">{s}<span>{n.replace("châu Á","châu&nbsp;Á")}</span></div><p>{d}</p><b class="ask">{T('Request shortlist','索取书单','Nhận danh mục')} ↗</b></a></article>''' for (n,d),c,s in zip(cols,COL,svgs))
+    covers='\n'.join(f'''    <article><a class="sleeve" href="{m(html.unescape(n)+tail)}"><div class="cv"><img src="{r}covers/{c}.webp" width="640" height="960" loading="lazy" alt=""><span>{n.replace("châu Á","châu&nbsp;Á")}</span></div><p>{d}</p><b class="ask">{T('Request a shortlist','索取书单','Nhận danh mục')} ↗</b></a></article>''' for (n,d),c in zip(cols,COVER))
     d=lambda k,v:f'<span data-stat="{k}">{v}</span>'
     # Who we serve: audience, need, action, line preselected in the form
-    pub=(T('Publishers','出版社','Nhà xuất bản'),T('International titles, chosen for your next digital list.','为您的下一份数字书单，甄选值得一读的国际作品。','Những tựa sách quốc tế được tuyển chọn cho danh mục xuất bản số tiếp theo của bạn.'),T('Get the title list','获取作品目录','Nhận danh mục tác phẩm'),1)
-    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Stories listeners stay with until the very last word.','让人舍不得按下暂停的好故事。','Những câu chuyện khiến người nghe muốn ở lại đến tận lời cuối cùng.'),T('Request the audiobook list','索取有声书目录','Yêu cầu danh mục audiobook'),2)
-    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('Fictional worlds that readers long to return to each day.','让读者日日惦念、夜夜追更的世界。','Những thế giới hư cấu mà độc giả mong được trở lại mỗi ngày.'),T('Explore web novels','了解网络小说','Khám phá Web Novel'),3)
-    own=(T('Vietnamese authors and rights holders','越南作者与 IP 持有方','Tác giả và chủ sở hữu bản quyền Việt Nam'),T('So that Vietnamese stories are read all around the world.','让用越南文写下的故事，被世界读到。','Để những câu chuyện viết bằng tiếng Việt được đón đọc ở nhiều nơi trên thế giới.'),T('Submit your work','提交作品','Gửi tác phẩm'),5)
-    par=(T('International partners','国际合作伙伴','Đối tác quốc tế'),T('We know Vietnamese readers, and walk with you from your first steps in the market.','懂越南读者，陪您走好进入市场的第一步。','Am hiểu độc giả Việt Nam, đồng hành cùng bạn từ những bước đầu tiên trên thị trường.'),T('Request a market report','索取市场报告','Yêu cầu báo cáo thị trường'),6)
+    pub=(T('Publishers','出版社','Nhà xuất bản'),T('Discover international titles for your digital list.','为您的下一份数字书单，甄选值得一读的国际作品。','Những tựa sách quốc tế được tuyển chọn cho danh mục xuất bản số tiếp theo của bạn.'),T('Request a title list','获取作品目录','Nhận danh mục tác phẩm'),1)
+    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Find stories that hold listeners to the very last line.','让人舍不得按下暂停的好故事。','Những câu chuyện khiến người nghe muốn ở lại đến tận lời cuối cùng.'),T('Request an audiobook list','索取有声书目录','Yêu cầu danh mục audiobook'),2)
+    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('Discover serials worth coming back to, chapter after chapter.','让读者日日惦念、夜夜追更的世界。','Những thế giới hư cấu mà độc giả mong được trở lại mỗi ngày.'),T('Explore web fiction','了解网络小说','Khám phá Web Novel'),3)
+    own=(T('Vietnamese authors and rights holders','越南作者与 IP 持有方','Tác giả và chủ sở hữu bản quyền Việt Nam'),T('Find new readers for your work abroad.','让用越南文写下的故事，被世界读到。','Để những câu chuyện viết bằng tiếng Việt được đón đọc ở nhiều nơi trên thế giới.'),T('Submit a title for international distribution','提交作品','Gửi tác phẩm'),5)
+    par=(T('International rights holders','国际合作伙伴','Đối tác quốc tế'),T('Find out where your titles could fit in Vietnam.','懂越南读者，陪您走好进入市场的第一步。','Am hiểu độc giả Việt Nam, đồng hành cùng bạn từ những bước đầu tiên trên thị trường.'),T('Submit a title for Vietnam','提交作品至越南市场','Gửi tác phẩm vào Việt Nam'),4)
     routes=[pub,aud,web,own,par] if l=='vi' else [par,pub,aud,web,own]
-    why=T([('Rights checked before the pitch','We look into existing editions and availability first, so your time goes to titles with a real chance.'),
-       ('Vietnam, read from the inside',f'We follow {d("markets",MARKETS)} source markets and know which local platform suits which story.'),
-       ('We earn when your work earns','No rights buyout. We license platforms, collect the income and pay you a share of what we actually receive.'),
-       ('Every term in black and white','Territory, formats, term and revenue share, all in the contract. No AI narration or training without your written consent.')],
+    why=T([('Rights checked before we pitch','We review existing editions and confirm permission before offering a title.'),
+       ('Local knowledge','We assess how each title fits the reading habits and distribution channels of its target market.'),
+       ('A shared interest in each release','Our share depends on the payments we receive from distribution partners.')],
       [('先查清版权，再谈合作','先核实已有版本与授权空间，让您的时间花在真正有机会的作品上。'),
        ('懂越南，更懂匹配',f'持续关注 {d("markets",MARKETS)} 个来源市场，为每个故事找到合适的越南平台。'),
        ('作品有收入，我们才有收入','我们不买断版权。我们授权平台、负责收款，再按实际收入与您分成。'),
@@ -163,29 +161,29 @@ def home(l):
        ('Hiểu tác phẩm trước khi chọn',f'Chúng tôi theo dõi {d("markets",MARKETS)} thị trường nguồn và gửi bạn bản tóm tắt tiếng Việt để cân nhắc.'),
        ('Một đầu mối, gọn mọi thủ tục','LEAP APEX làm việc với bên giữ quyền nước ngoài rồi cấp quyền lại cho bạn. Bạn chỉ cần lo cho độc giả của mình.'),
        ('Giấy trắng mực đen','Lãnh thổ, định dạng, thời hạn và cách chia doanh thu đều nằm trong hợp đồng. Không dùng AI đọc hay huấn luyện khi chưa có văn bản đồng ý.')])
-    doors=[(T('From the world to Vietnam','走进越南','Từ thế giới đến Việt Nam'),T('We look for international works that suit Vietnamese readers, sign exclusive digital distribution agreements and license them to local publishers and platforms. We collect the income and pay rights holders a share of actual receipts. Print rights are not included.','为越南读者寻找合适的国际作品，与版权方签订独家数字发行协议，再授权本地出版与平台伙伴。版权仍归原主，我们负责收款，并按实际收入分成。不含纸书版权。','Chúng tôi tìm kiếm những tác phẩm quốc tế phù hợp với độc giả Việt, ký thoả thuận phân phối số độc quyền và cấp phép khai thác cho các đối tác xuất bản, phát hành trong nước. Bên giữ quyền nhận phần chia theo doanh thu thực nhận. Không gồm sách giấy.'),
-        *[(T('Submit titles for Vietnam','提交作品至越南市场','Gửi tác phẩm vào Việt Nam'),4),(T('License titles for your platform','为您的平台申请授权','Đăng ký khai thác tác phẩm'),1)][::-1 if l=='vi' else 1]),
-      (T('From Vietnam to the world','走向世界','Từ Việt Nam ra thế giới'),T('Every Vietnamese work may find its readers in another language. With authors and rights holders, we look for the market, choose the partners and open the way to digital release abroad.','每一部越南作品，都可能在另一种语言里遇见知音。我们与作者及版权方一起寻找市场、选择伙伴，开拓海外数字发行。','Mỗi tác phẩm Việt đều có cơ hội tìm thấy độc giả ở một ngôn ngữ khác. Chúng tôi cùng tác giả và chủ sở hữu bản quyền tìm kiếm thị trường, lựa chọn đối tác và phát triển cơ hội phát hành số ở nước ngoài.'),
-        (T('Submit your work','提交作品','Gửi tác phẩm'),5),None),
-      (T('Market research','市场研究','Nghiên cứu thị trường'),T('Know the readers before you choose the book. Know the market before you decide to invest.','选作品之前，先懂读者。做投资之前，先懂市场。','Hiểu độc giả trước khi lựa chọn tác phẩm. Hiểu thị trường trước khi quyết định đầu tư.'),
-        (T('Request a market report','索取市场报告','Yêu cầu báo cáo thị trường'),6),None)]
-    steps=T(['Rights check','Agreement','Sublicensing','Collection','Revenue share'],['版权核查','签订协议','分授权','收款结算','收入分成'],['Kiểm tra quyền','Ký hợp đồng','Cấp quyền lại','Thu tiền, đối soát','Chia doanh thu'])
-    guard=T([('Rights scope check','Know exactly which formats, languages and territories your contract covers.'),('Term management','No missed dates: a reminder before every expiry and renewal.'),('Release monitoring','See where your title is on sale, on which platform and in which format.'),('Revenue reconciliation','Every sales statement checked against the terms you agreed.'),('Infringement response','We gather the evidence and work with you and the platform to act on it.')],
+    doors=[(T('Bringing international titles to Vietnam','走进越南','Từ thế giới đến Việt Nam'),T('You retain copyright. Under an exclusive digital distribution agreement, we sublicense agreed formats to local partners, collect payments and share the money we receive on the terms we agree with you. Print rights stay with you.','为越南读者寻找合适的国际作品，与版权方签订独家数字发行协议，再授权本地出版与平台伙伴。版权仍归原主，我们负责收款，并按实际收入分成。不含纸书版权。','Chúng tôi tìm kiếm những tác phẩm quốc tế phù hợp với độc giả Việt, ký thoả thuận phân phối số độc quyền và cấp phép khai thác cho các đối tác xuất bản, phát hành trong nước. Bên giữ quyền nhận phần chia theo doanh thu thực nhận. Không gồm sách giấy.'),
+        *[(T('Submit a title for Vietnam','提交作品至越南市场','Gửi tác phẩm vào Việt Nam'),4),(T('Ask about licensing a title','为您的平台申请授权','Đăng ký khai thác tác phẩm'),1)][::-1 if l=='vi' else 1]),
+      (T('Taking Vietnamese writing abroad','走向世界','Từ Việt Nam ra thế giới'),T('We identify promising markets and approach local publishers and platforms. Together, we agree on the territories, languages, formats and term for each exclusive licence.','每一部越南作品，都可能在另一种语言里遇见知音。我们与作者及版权方一起寻找市场、选择伙伴，开拓海外数字发行。','Mỗi tác phẩm Việt đều có cơ hội tìm thấy độc giả ở một ngôn ngữ khác. Chúng tôi cùng tác giả và chủ sở hữu bản quyền tìm kiếm thị trường, lựa chọn đối tác và phát triển cơ hội phát hành số ở nước ngoài.'),
+        (T('Submit a Vietnamese title','提交作品','Gửi tác phẩm'),5),None),
+      (T('Market insight','市场研究','Nghiên cứu thị trường'),T('We look at how people read and listen, which editions are already available and where a new edition could find an audience.','选作品之前，先懂读者。做投资之前，先懂市场。','Hiểu độc giả trước khi lựa chọn tác phẩm. Hiểu thị trường trước khi quyết định đầu tư.'),
+        (T('Discuss a title','聊聊一部作品','Trao đổi về một tác phẩm'),0),None)]
+    steps=T(['Check rights','Agree terms','Sublicense to partners','Collect and reconcile payments','Share proceeds'],['版权核查','签订协议','分授权','收款结算','收入分成'],['Kiểm tra quyền','Ký hợp đồng','Cấp quyền lại','Thu tiền, đối soát','Chia doanh thu'])
+    guard=T([('Scope of rights','Check the formats, languages and territories covered by each agreement.'),('Key dates','Track expiry dates and renewal windows.'),('Release tracking','Follow editions across platforms and formats.'),('Revenue checks','Compare sales statements with the agreed terms.'),('Suspected infringement','Document the issue and coordinate a response with the rights holder and platform.')],
       [('权利范围核查','看清合同究竟涵盖哪些格式、语言与地区。'),('期限管理','到期与续约之前提前提醒，不错过任何节点。'),('发行监测','作品在哪里销售、以何种格式上架，一目了然。'),('收益对账','每一份销售报表，都与约定条款逐项核对。'),('侵权处理','收集证据，与您和平台携手应对。')],
       [('Kiểm tra phạm vi quyền','Biết chính xác hợp đồng cho phép định dạng, ngôn ngữ và lãnh thổ nào.'),('Quản lý thời hạn','Không lỡ mốc nào: bạn được nhắc trước mỗi lần hết hạn hay gia hạn.'),('Theo dõi phát hành','Nắm rõ tác phẩm đang bán ở đâu, dưới định dạng nào.'),('Đối soát doanh thu','Từng báo cáo bán hàng đều được so với điều khoản đã ký.'),('Phối hợp xử lý vi phạm','Thu thập bằng chứng rồi cùng bạn và nền tảng xử lý đến nơi đến chốn.')])
     protect=T('Ask about rights protection','咨询版权保护','Tư vấn bảo vệ bản quyền')
     body=f'''<section class="hero band" id="top"><div class="wrap">
   <div class="copy">
     <p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','香港与越南 · 面向全球','Phân phối nội dung số')}</p>
-    <h1>{T('Asian stories.','文字无界，','Chuyện kể phương Đông.')}<br><em>{T('New audiences.','山海可越。','Độc giả muôn phương.')}</em></h1>
-    <p class="lead">{T('A good book always deserves more encounters. Through exclusive digital distribution agreements, LEAP APEX connects remarkable Asian works with readers in Vietnam and beyond, as ebooks, audiobooks and web novels.','每一部好作品，都值得拥有更辽阔的世界。我们通过独家数字发行与版权授权，让电子书、有声书与网络文学跨越语言与地域，在新的市场，遇见新的知音。','Một tác phẩm hay luôn xứng đáng có thêm những cuộc gặp gỡ. Qua các thoả thuận phân phối số độc quyền, LEAP APEX kết nối những tác phẩm đặc sắc của châu Á với độc giả Việt Nam và quốc tế qua sách điện tử, sách nói và tiểu thuyết mạng.')}</p>
-    <div class="btns">{ask(T('Title list','作品目录','Danh mục tác phẩm'),T('Get the title list','获取作品目录','Nhận danh mục tác phẩm'),'btn g',1)}{ask(T('Submit your titles','提交作品','Gửi tác phẩm'),T('Introduce your work','提交作品','Giới thiệu tác phẩm'),'btn o',4)}</div>
+    <h1>{T('Asian stories.','文字无界，','Chuyện kể phương Đông.')}<br><em>{T('New readers.','山海可越。','Độc giả muôn phương.')}</em></h1>
+    <p class="lead">{T('A good story deserves to travel. We work with rights holders to bring ebooks, audiobooks and web fiction to readers in Vietnam and beyond.','每一部好作品，都值得拥有更辽阔的世界。我们通过独家数字发行与版权授权，让电子书、有声书与网络文学跨越语言与地域，在新的市场，遇见新的知音。','Một tác phẩm hay luôn xứng đáng có thêm những cuộc gặp gỡ. Qua các thoả thuận phân phối số độc quyền, LEAP APEX kết nối những tác phẩm đặc sắc của châu Á với độc giả Việt Nam và quốc tế qua sách điện tử, sách nói và tiểu thuyết mạng.')}</p>
+    <div class="btns">{ask(T('Title list','作品目录','Danh mục tác phẩm'),T('Request a title list','获取作品目录','Nhận danh mục tác phẩm'),'btn g',1)}{ask(T('Submit your titles','提交作品','Gửi tác phẩm'),T('Submit a title','提交作品','Giới thiệu tác phẩm'),'btn o',4)}</div>
   </div>
   <div class="art"><img src="{r}book.jpg" width="1536" height="1024" alt="{T('A golden river winds between moonlit mountains rising from an open book','翻开的书中，金色河流蜿蜒于月下群山之间','Dòng sông vàng uốn lượn giữa núi non dưới trăng, hiện lên từ trang sách mở')}"></div>
 </div></section>
 
 <section class="band routes" id="who"><div class="wrap">
-  <h2>{T('What are you looking for?','您在寻找怎样的故事？','Bạn đang tìm kiếm điều gì?')}</h2>
+  <h2>{T('What brings you here?','您在寻找怎样的故事？','Bạn đang tìm kiếm điều gì?')}</h2>
   <div class="route">{''.join(f'<article><h3>{a}</h3><p>{b}</p>{ask(c,c,"",k)}</article>' for a,b,c,k in routes)}</div>
 </div></section>
 
@@ -197,26 +195,27 @@ def home(l):
 </div></div>
 
 <section class="band shelfband" id="collections"><div class="wrap">
-  <div class="head"><h2>{T('Every collection opens a world.','一书一世界，一阅一相逢。','Mỗi tuyển tập mở ra một thế giới.')}</h2><p class="lead">{T('Works we have chosen by genre and by what readers love. Your list comes with the rights status in the market you care about.','依题材与读者喜好精心甄选。书单将附上您所关注市场的版权状况。','Những tác phẩm chúng tôi tuyển chọn theo thể loại và thị hiếu độc giả. Danh mục gửi đến bạn sẽ kèm thông tin về tình trạng bản quyền tại thị trường quan tâm.')}</p></div>
+  <div class="head"><h2>{T('Six collections to explore','一书一世界，一阅一相逢。','Mỗi tuyển tập mở ra một thế giới.')}</h2><p class="lead">{T('Choose a collection and tell us your target market. We’ll check availability with the rights holders before offering any title for licensing.','依题材与读者喜好精心甄选。书单将附上您所关注市场的版权状况。','Những tác phẩm chúng tôi tuyển chọn theo thể loại và thị hiếu độc giả. Danh mục gửi đến bạn sẽ kèm thông tin về tình trạng bản quyền tại thị trường quan tâm.')}</p></div>
   <div class="cols">
 {covers}
   </div>
 </div></section>
 
 <section class="band how" id="services"><div class="wrap">
-  <h2>{T('For literature and knowledge to cross borders.','让好故事，遇见更远的读者。','Để văn chương và tri thức vượt qua biên giới.')}</h2>
+  <h2>{T('Good stories travel both ways','让好故事，遇见更远的读者。','Để văn chương và tri thức vượt qua biên giới.')}</h2>
   <div class="trio">{''.join(f'<article><h3>{h}</h3><p>{p}</p>{ask(a[0],a[0],"btn g",a[1])}'+(ask(b[0],b[0],'more',b[1]) if b else '')+'</article>' for h,p,a,b in doors)}</div>
-  <ol class="steps slim" aria-label="{T('How digital distribution works','数字发行流程','Quy trình phân phối số')}">{''.join(f'<li><h3>{a}</h3></li>' for a in steps)}</ol>
+  <h3 class="flow" id="flow">{T('How distribution works','数字发行流程','Quy trình phân phối số')}</h3>
+  <ol class="steps slim" aria-labelledby="flow">{''.join(f'<li><h3>{a}</h3></li>' for a in steps)}</ol>
 </div></section>
 
 <section class="band" id="protection"><div class="wrap qa">
-  <div><h2>{T('So every work can travel far, and stay protected.','守护每一份创作，尊重每一份心血。','Để mỗi tác phẩm đi xa mà vẫn được bảo vệ.')}</h2><p class="lead">{T('The creator’s interests are looked after throughout the life of the work, for rights holders and licensees alike.','从权利核查、发行监测，到收益对账与侵权处理，让创作走得更远，让权益有人守护。','Quyền lợi của người sáng tạo được gìn giữ trong suốt hành trình khai thác tác phẩm, từ xác minh phạm vi bản quyền đến phối hợp xử lý vi phạm.')}</p><div class="btns">{ask(protect,protect,'btn n',7)}</div></div>
+  <div><h2>{T('Digital rights, from release to renewal','守护每一份创作，尊重每一份心血。','Để mỗi tác phẩm đi xa mà vẫn được bảo vệ.')}</h2><p class="lead">{T('We help rights holders and licensees track where each title appears, how it earns and when its licence comes up for renewal.','从权利核查、发行监测，到收益对账与侵权处理，让创作走得更远，让权益有人守护。','Quyền lợi của người sáng tạo được gìn giữ trong suốt hành trình khai thác tác phẩm, từ xác minh phạm vi bản quyền đến phối hợp xử lý vi phạm.')}</p><div class="btns">{ask(protect,protect,'btn n',7)}</div></div>
   <div class="rowlist">{items(guard)}</div>
 </div></section>
 
 <section class="band shelfband" id="why"><div class="wrap">
-  <h2>{T('Why work with us','为什么与我们合作','Vì sao chọn LEAP APEX')}</h2>
-  <div class="why">{items(why)}</div>
+  <h2>{T('Why work with us?','为什么与我们合作','Vì sao chọn LEAP APEX')}</h2>
+  <div class="why n{len(why)}">{items(why)}</div>
 </div></section>
 
 {contact(l,'home',T('Tell us about the work you have in mind.','说说您心中的那部作品。','Kể chúng tôi nghe về tác phẩm bạn tâm đắc.'),T('A title, a territory, a format: a few lines are enough to start. We reply in English, Chinese or Vietnamese.','一部作品、一个地区、一种格式，几句话就能开始。我们以中文、英文或越南文回复。','Thể loại, định dạng, thời gian dự kiến: vài dòng là đủ để bắt đầu.'),T('Send a request','提交需求','Gửi yêu cầu'),T('Digital rights enquiry','数字版权咨询','Yêu cầu bản quyền số'),T('Director, Rights &amp; Partnerships','版权与合作总监','Giám đốc Bản quyền &amp; Hợp tác'),EDU[l])}'''
@@ -234,17 +233,17 @@ ICON={ # simple line icons, 48x48
 'house':'<path d="M6 23L24 7l18 16M11 19v22h26V19M20 41V28h8v13"/>'}
 def fit(l):
     T=tr(l);r=root(l)
-    kinds=[('office',T('Offices','办公室','Văn phòng'),T('Your identity, present in every hour of work.','让空间成为企业无声的名片。','Nơi bản sắc doanh nghiệp hiện diện trong từng trải nghiệm làm việc.')),
-     ('food',T('Restaurants &amp; cafés','餐厅与咖啡馆','Nhà hàng &amp; café'),T('Inviting enough to visit, easy enough to return to.','以味留客，以境留心。','Đủ cuốn hút để khách ghé thăm, đủ dễ chịu để họ muốn trở lại.')),
-     ('hotel',T('Hotels &amp; stays','酒店与民宿','Khách sạn &amp; lưu trú'),T('Cared for from the first step in the lobby to the closing of the door.','旅途有远方，落脚亦如归。','Một trải nghiệm được chăm chút từ khoảnh khắc bước vào sảnh đến khi khép cửa phòng.')),
-     ('shop',T('Showrooms &amp; retail','展厅与零售店','Showroom &amp; bán lẻ'),T('Light, material and display, all honouring the product.','让每一件作品，都有自己的主场。','Khi ánh sáng, vật liệu và cách trưng bày cùng tôn vinh giá trị sản phẩm.')),
-     ('learn',T('Education &amp; libraries','教育空间与图书馆','Giáo dục &amp; thư viện'),T('The quiet needed to focus, explore and grow.','留一方静谧，容万千思想。','Những khoảng lặng cần thiết để tập trung, khám phá và nuôi dưỡng tri thức.')),
-     ('house',T('Premium homes','高端住宅','Nhà ở cao cấp'),T('Shaped by each family’s rhythm, habits and taste.','一宅一境，一家一风景。','Được thiết kế theo nếp sinh hoạt, thói quen và gu thẩm mỹ của từng gia đình.'))]
+    kinds=[('office',T('Offices','办公室','Văn phòng'),T('A clear sense of identity, with room for focused work and conversation.','让空间成为企业无声的名片。','Nơi bản sắc doanh nghiệp hiện diện trong từng trải nghiệm làm việc.')),
+     ('food',T('Restaurants &amp; cafés','餐厅与咖啡馆','Nhà hàng &amp; café'),T('A welcoming atmosphere for guests and clear routes for staff.','以味留客，以境留心。','Đủ cuốn hút để khách ghé thăm, đủ dễ chịu để họ muốn trở lại.')),
+     ('hotel',T('Hotels &amp; serviced apartments','酒店与民宿','Khách sạn &amp; lưu trú'),T('A consistent experience from the first step into the lobby to the last light switched off at night.','旅途有远方，落脚亦如归。','Một trải nghiệm được chăm chút từ khoảnh khắc bước vào sảnh đến khi khép cửa phòng.')),
+     ('shop',T('Showrooms &amp; shops','展厅与零售店','Showroom &amp; bán lẻ'),T('Sightlines, lighting and displays that draw attention to the product.','让每一件作品，都有自己的主场。','Khi ánh sáng, vật liệu và cách trưng bày cùng tôn vinh giá trị sản phẩm.')),
+     ('learn',T('Schools &amp; libraries','教育空间与图书馆','Giáo dục &amp; thư viện'),T('Carefully balanced light and acoustics for reading, study and discussion.','留一方静谧，容万千思想。','Những khoảng lặng cần thiết để tập trung, khám phá và nuôi dưỡng tri thức.')),
+     ('house',T('Private homes','高端住宅','Nhà ở cao cấp'),T('Rooms shaped by the habits and routines of the people who live there.','一宅一境，一家一风景。','Được thiết kế theo nếp sinh hoạt, thói quen và gu thẩm mỹ của từng gia đình.'))]
     everywhere=T('Vietnam and worldwide','越南及全球','Việt Nam và quốc tế');local=T('Vietnam','越南','Tại Việt Nam')
-    packs=[(T('Survey &amp; renovation advice','勘测与改造咨询','Khảo sát &amp; tư vấn cải tạo'),T('We assess the space, find what holds it back and set priorities, so your budget works where it matters.','评估现状，找出症结，排定优先次序，让每一分预算用在关键处。','Đánh giá hiện trạng, nhận diện những hạn chế và xác định các hạng mục cần ưu tiên để sử dụng ngân sách hiệu quả.'),everywhere),
-     (T('Interior design','室内设计','Thiết kế nội thất'),T('Concept, planning, materials and lighting, completed as technical drawings coordinated with building services.','概念方案、空间布局、选材与灯光设计，并完成与机电系统协调一致的施工图纸。','Phát triển ý tưởng, tổ chức công năng, lựa chọn vật liệu, thiết kế ánh sáng và hoàn thiện hồ sơ kỹ thuật đồng bộ với hệ thống cơ điện.'),everywhere),
-     (T('Full renovation','整体改造施工','Thi công cải tạo trọn gói'),T('We build the approved design and manage schedule, quality and finishes through to handover.','按确认的设计施工，统筹工期、质量与饰面收口，直至交付。','Tổ chức thi công theo thiết kế đã phê duyệt, quản lý tiến độ, chất lượng và các hạng mục hoàn thiện đến khi bàn giao.'),local),
-     (T('Bespoke furniture &amp; international sourcing','定制家具与中国采购','Nội thất đặt riêng &amp; cung ứng vật liệu quốc tế'),T('Furniture and materials designed, made and selected directly with manufacturing partners in China.','与中国制造伙伴直接合作，设计、制作并甄选家具与材料。','Thiết kế, chế tác và tuyển chọn đồ nội thất, vật liệu trực tiếp từ các đối tác sản xuất tại Trung Quốc.'),everywhere)]
+    packs=[(T('Site surveys &amp; renovation advice','勘测与改造咨询','Khảo sát &amp; tư vấn cải tạo'),T('We assess the space and identify which improvements deserve priority.','评估现状，找出症结，排定优先次序，让每一分预算用在关键处。','Đánh giá hiện trạng, nhận diện những hạn chế và xác định các hạng mục cần ưu tiên để sử dụng ngân sách hiệu quả.'),everywhere),
+     (T('Interior design','室内设计','Thiết kế nội thất'),T('We develop layouts, 3D views, lighting plans, material palettes and technical drawings coordinated with building services.','概念方案、空间布局、选材与灯光设计，并完成与机电系统协调一致的施工图纸。','Phát triển ý tưởng, tổ chức công năng, lựa chọn vật liệu, thiết kế ánh sáng và hoàn thiện hồ sơ kỹ thuật đồng bộ với hệ thống cơ điện.'),everywhere),
+     (T('Turnkey renovation &amp; fit-out','整体改造施工','Thi công cải tạo trọn gói'),T('In Vietnam, we manage the work through to handover, including electrical, plumbing and air conditioning systems.','按确认的设计施工，统筹工期、质量与饰面收口，直至交付。','Tổ chức thi công theo thiết kế đã phê duyệt, quản lý tiến độ, chất lượng và các hạng mục hoàn thiện đến khi bàn giao.'),local),
+     (T('Bespoke furniture &amp; sourcing','定制家具与中国采购','Nội thất đặt riêng &amp; cung ứng vật liệu quốc tế'),T('We commission furniture to your specifications and source materials and furnishings from makers in China.','与中国制造伙伴直接合作，设计、制作并甄选家具与材料。','Thiết kế, chế tác và tuyển chọn đồ nội thất, vật liệu trực tiếp từ các đối tác sản xuất tại Trung Quốc.'),everywhere)]
     covers=T(['Partitions &amp; ceilings','Wall &amp; floor finishes','Built-in furniture','Lighting','Counters &amp; reception desks','Hardware &amp; finishing','Electrical &amp; plumbing','Air conditioning'],['隔断与天花','墙地面饰面','定制柜体','灯光','吧台与前台','五金与收口','水电','空调'],['Vách ngăn, trần','Hoàn thiện sàn, tường, ốp lát','Nội thất liền tường','Chiếu sáng','Quầy bar, quầy lễ tân','Phụ kiện kim khí, hoàn thiện','Điện, nước','Điều hoà'])
     pf=[('home.jpg',728,509,*T(('Living room concept','A sunlit living room','Built-in shelving, pale stone and full-height curtains frame an easy place to gather.','Residential fit-out enquiry'),('客厅概念','阳光客厅','嵌入式书架、浅色石材与落地窗帘，围合出从容相聚之所。','住宅装修咨询'),('Ý tưởng phòng khách','Phòng khách đón nắng','Kệ sách liền tường, bàn đá sáng màu và rèm kịch trần, gọn gàng mà vẫn ấm.','Tư vấn nội thất nhà ở')),['#4b2f20','#d9cdb9','#cbb594','#8a6a3c'],T(['Dark timber','Linen','Pale stone','Bronze'],['深色木材','亚麻','浅色石材','古铜'],['Gỗ sẫm','Vải lanh','Đá sáng','Đồng'])),
      ('office.jpg',802,509,*T(('Reception concept','A sculpted reception desk','A curved stone counter makes the first impression, and timber slats lead guests in.','Workplace fit-out enquiry'),('前台概念','雕塑感前台','弧形石材前台留下第一印象，木格栅引导宾客入内。','办公空间装修咨询'),('Ý tưởng sảnh lễ tân','Quầy lễ tân tạo khối','Quầy đá uốn cong tạo ấn tượng đầu tiên, lam gỗ dẫn lối vào phòng họp.','Tư vấn nội thất văn phòng')),['#6b4128','#c9b596','#b9c4c4','#8b8378'],T(['Timber slats','Carved stone','Glass','Polished floor'],['木格栅','雕刻石材','玻璃','抛光地面'],['Lam gỗ','Đá tạo khối','Kính','Sàn bóng'])),
@@ -255,7 +254,7 @@ def fit(l):
       <div class="sw">{''.join(f'<span><i style="background:{c}"></i>{n}</span>' for c,n in zip(cs,ns))}</div>
       <div class="tagline">{k}</div><h3>{t}</h3><p>{d}</p>
       {ask(sub,T('Design a space like this','打造类似空间','Thiết kế không gian tương tự'))}</article>''' for i,w,h,k,t,d,sub,cs,ns in pf)
-    bes=T([('Sketch with a designer','Find the proportion, the form and each detail that suits you.'),('Feel the materials','Touch the timber, the stone, the leather and the weave before you choose.'),('Visit the workshops','Come with us to Foshan, China, and watch the idea take shape.'),('Made and delivered','We follow production, finishing and shipping through to your site.')],
+    bes=T([('Refine the design',''),('Choose materials in person',''),('Visit the workshops in Foshan',''),('Arrange production and delivery','')],
      [('与设计师共绘草图','一起推敲比例、造型与每一处细节，直到恰好适合您。'),('触摸材质','木的纹理、石的温度、皮革与织物的触感，亲手感受，再做决定。'),('走访工坊','与我们同赴中国佛山，亲眼看着构想渐渐成形。'),('制作与交付','从生产、收口到运输，全程跟进，直至送达现场。')],
      [('Phác thảo cùng nhà thiết kế','Tìm ra tỷ lệ, kiểu dáng và từng chi tiết phù hợp với bạn.'),('Cảm nhận chất liệu','Chạm vào thớ gỗ, mặt đá, lớp da và từng sợi vải trước khi đưa ra lựa chọn.'),('Ghé thăm xưởng chế tác','Cùng chúng tôi đến Phật Sơn, Trung Quốc, tận mắt nhìn thấy ý tưởng dần thành hình.'),('Chế tác &amp; bàn giao','Theo sát quá trình sản xuất, hoàn thiện và vận chuyển đến công trình.')])
     refs=[('ref-lounge.jpg',1400,934,'wide',T('Hotel lounge, Hangzhou','杭州酒店休息厅','Sảnh khách sạn, Hàng Châu')),
@@ -271,32 +270,32 @@ def fit(l):
      [('LEAP APEX có làm trọn gói không?','Có, với công trình tại Việt Nam. Chúng tôi thiết kế trước rồi mới thi công toàn bộ. Điện, nước và điều hoà được tính ngay từ bản vẽ thiết kế để không phải bổ sung về sau.'),('Có thể vừa thi công vừa kinh doanh không?','Bạn hãy báo trước khi khảo sát. Chúng tôi xem khu vực nào cần tiếp tục hoạt động rồi sắp xếp tiến độ theo đó.'),('Đang thi công mà muốn đổi phương án thì sao?','Mọi thay đổi đều được bạn xác nhận trước khi làm tiếp.'),('Có tư vấn phát triển dự án và xây dựng không?','Có. Một nhóm riêng tư vấn cho nhà đầu tư, chủ đất, bên cho vay và nhà sản xuất tại Việt Nam và nước ngoài, từ nghiên cứu khả thi đến bàn giao. Các thành viên chủ chốt từng giữ vị trí quản lý tại Country Garden (HKEX: 2007). Những dự án họ tham gia khi đó do Country Garden phát triển, không phải hợp đồng của LEAP APEX và không phải sự bảo chứng của Country Garden.')])
     survey=T('Site survey request','预约现场勘测','Đăng ký khảo sát')
     body=f'''<section class="band space" id="top"><div class="wrap">
-  <div><p class="eyebrow">{T('Interior design &amp; fit-out · Worldwide','室内设计与装修施工 · 面向全球','Thiết kế &amp; thi công nội thất')}</p><h1>{T('Distinction in design.','以设计见品位，','Không gian đẹp')}<br><em>{T('Excellence in detail.','以细节见真章。','bắt đầu từ sự thấu hiểu.')}</em></h1>
-    <p class="lead">{T('An office that shows who you are. A restaurant guests want to return to. A home that fits the way your family lives.','好的空间，既有令人心动的美感，也经得起日复一日的使用。','Một văn phòng thể hiện bản sắc doanh nghiệp. Một nhà hàng khiến thực khách muốn quay lại. Một ngôi nhà vừa vặn với cách gia đình bạn sống.')}</p>
-    {para(T('High-end interior design, renovation advice and made-to-order furniture worldwide, with turnkey fit-out in Vietnam.','从商业空间到私人住宅，我们以专业把握尺度，以细节回应每一种生活与经营需求。高端室内设计、改造咨询与定制家具面向全球，在越南提供设计施工一体化服务。','Thiết kế nội thất cao cấp, tư vấn cải tạo và chế tác nội thất theo yêu cầu trên thị trường quốc tế, cùng dịch vụ thi công trọn gói tại Việt Nam.'))}
-    <div class="btns">{ask(survey,T('Book a site survey','预约勘测','Đặt lịch khảo sát'),'btn',1)}<a class="btn o" href="#packages">{T('Explore the services','查看服务','Khám phá dịch vụ')} ↓</a></div></div>
+  <div><p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','室内设计与装修施工 · 面向全球','Thiết kế &amp; thi công nội thất')}</p><h1>{T('Interior design','以设计见品位，','Không gian đẹp')}<br><em>{T('&amp; fit-out','以细节见真章。','bắt đầu từ sự thấu hiểu.')}</em></h1>
+    <p class="lead">{T('An office that feels like your company. A restaurant guests return to. A home that fits the way you live.','好的空间，既有令人心动的美感，也经得起日复一日的使用。','Một văn phòng thể hiện bản sắc doanh nghiệp. Một nhà hàng khiến thực khách muốn quay lại. Một ngôi nhà vừa vặn với cách gia đình bạn sống.')}</p>
+    {para(T('We offer interior design and bespoke furniture worldwide, with turnkey renovation and fit-out services in Vietnam.','从商业空间到私人住宅，我们以专业把握尺度，以细节回应每一种生活与经营需求。高端室内设计、改造咨询与定制家具面向全球，在越南提供设计施工一体化服务。','Thiết kế nội thất cao cấp, tư vấn cải tạo và chế tác nội thất theo yêu cầu trên thị trường quốc tế, cùng dịch vụ thi công trọn gói tại Việt Nam.'))}
+    <div class="btns">{ask(survey,T('Book a site survey','预约勘测','Đặt lịch khảo sát'),'btn',1)}<a class="btn o" href="#packages">{T('Explore services','查看服务','Khám phá dịch vụ')} ↓</a></div></div>
   <figure><img src="{r}home.jpg" width="728" height="509" alt="{T('Sunlit apartment with custom timber shelving','阳光公寓与定制木质书架','Căn hộ nhiều nắng với kệ gỗ đóng riêng')}"><figcaption>{T('Living room concept','客厅概念','Ý tưởng phòng khách')}</figcaption></figure>
 </div></section>
 
 <section class="band" id="spaces"><div class="wrap">
-  <h2>{T('Every space has its own way to stand apart.','方寸之间，见天地。','Mỗi không gian có một cách để trở nên khác biệt.')}</h2>
+  <h2>{T('Designed around the people who use each space','方寸之间，见天地。','Mỗi không gian có một cách để trở nên khác biệt.')}</h2>
   <div class="scope six">{''.join(f'<article><svg viewBox="0 0 48 48" aria-hidden="true">{ICON[k]}</svg><h3>{a}</h3><p>{b}</p></article>' for k,a,b in kinds)}</div>
 </div></section>
 
 <section class="band shelfband" id="packages"><div class="wrap">
-  <h2>{T('From the first line to the day of handover.','从第一笔草图，到交付那一天。','Từ nét phác đầu tiên đến ngày bàn giao.')}</h2>
-  <p class="lead">{T('Choose a single service, or place the whole journey in one pair of hands.','可单选一项，也可全程托付，由一个团队负责到底。','Bạn có thể lựa chọn từng hạng mục, hoặc giao trọn quá trình thực hiện cho một đầu mối duy nhất.')}</p>
+  <h2>{T('From first sketch to handover','从第一笔草图，到交付那一天。','Từ nét phác đầu tiên đến ngày bàn giao.')}</h2>
+  <p class="lead">{T('Choose individual services or work with one team throughout.','可单选一项，也可全程托付，由一个团队负责到底。','Bạn có thể lựa chọn từng hạng mục, hoặc giao trọn quá trình thực hiện cho một đầu mối duy nhất.')}</p>
   <div class="packs">{''.join(f'<article><i>0{n}</i><h3>{a}</h3><p>{b}</p><dl><dt>{T("Where","地区","Phạm vi")}</dt><dd>{w}</dd></dl>{ask(html.unescape(a),T("Request a quote","索取报价","Yêu cầu báo giá"),"",n)}</article>' for n,(a,b,w) in enumerate(packs,1))}</div>
   <div class="covers"><h3>{T('A full renovation can cover','整体改造可包含','Hạng mục thi công')}</h3><ul>{''.join(f'<li>{x}</li>' for x in covers)}</ul></div>
 </div></section>
 
 <section class="band bespoke" id="bespoke"><div class="wrap">
   <figure><img src="{r}bespoke.jpg" width="1500" height="1000" loading="lazy" alt="{T('Furniture sketches with timber, stone, leather and fabric samples','家具草图与木材、石材、皮革、布料样品','Bản phác đồ nội thất cùng mẫu gỗ, đá, da và vải')}"><figcaption>{T('Bespoke furniture concept','定制家具概念','Ý tưởng nội thất đặt riêng')}</figcaption></figure>
-  <div><h2>{T('Some pieces are only perfect when made for you.','器以载情，物以见人。','Có những món đồ chỉ thực sự hoàn hảo khi được làm riêng.')}</h2>
-    <p class="lead">{T('The proportion of a chair, the grain of a tabletop, the feel of a material under the hand. Every choice brings the piece closer to its room, and to you.','一木一纹，一器一心。从材质的选择到尺寸的推敲，从手感到细微的收口，每一处考量，都是为了让它恰好属于您。','Từ tỷ lệ của một chiếc ghế, đường vân trên mặt bàn đến cảm giác khi bàn tay chạm vào chất liệu. Mỗi lựa chọn đều góp phần tạo nên một món đồ vừa vặn với không gian và người sử dụng.')}</p>
-    <ol class="bes">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in bes)}</ol>
+  <div><h2>{T('Made to fit','器以载情，物以见人。','Có những món đồ chỉ thực sự hoàn hảo khi được làm riêng.')}</h2>
+    <p class="lead">{T('The curve of a chair back. The grain of a tabletop. The way a handle sits in your hand. We work through those details with you, from the first sketch to the workshop floor.','一木一纹，一器一心。从材质的选择到尺寸的推敲，从手感到细微的收口，每一处考量，都是为了让它恰好属于您。','Từ tỷ lệ của một chiếc ghế, đường vân trên mặt bàn đến cảm giác khi bàn tay chạm vào chất liệu. Mỗi lựa chọn đều góp phần tạo nên một món đồ vừa vặn với không gian và người sử dụng.')}</p>
+    <ol class="bes">{''.join(f'<li><h3>{a}</h3>{para(b,"")}</li>' for a,b in bes)}</ol>
     <p class="fine">{T('We quote travel, lead time and delivery for each order.','行程、制作周期与运输按每份订单单独报价。','Chuyến đi, thời gian sản xuất và vận chuyển được báo giá theo từng đơn.')}</p>
-    <div class="btns">{ask(T('Bespoke furniture','定制家具','Nội thất đặt riêng'),T('Start your design','开始设计','Bắt đầu thiết kế'),'btn g',4)}{ask(T('Foshan workshop visit','佛山工厂参观','Tham quan xưởng Phật Sơn'),T('Plan a workshop visit','预约参观工厂','Hẹn tham quan xưởng'),'btn o',5)}</div></div>
+    <div class="btns">{ask(T('Bespoke furniture','定制家具','Nội thất đặt riêng'),T('Start a design','开始设计','Bắt đầu thiết kế'),'btn g',4)}{ask(T('Foshan workshop visit','佛山工厂参观','Tham quan xưởng Phật Sơn'),T('Plan a workshop visit','预约参观工厂','Hẹn tham quan xưởng'),'btn o',5)}</div></div>
 </div></section>
 
 <section class="band portfolio shelfband" id="portfolio"><div class="wrap">
@@ -333,11 +332,11 @@ def fit(l):
 def private_band(l):
     """The way into the Private Collection from the shared home page and the interiors page."""
     T=tr(l);r=root(l);to=r+path(l,'private')
-    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T("The Collector's Vault",'藏珍阁','Phòng trân tàng')),('sunday',T('The Sunday House','团圆里','Nhà mình ngày Chủ nhật'))]
+    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T('The Collector’s Vault','藏珍阁','Phòng trân tàng')),('sunday',T('The Sunday House','团圆里','Nhà mình ngày Chủ nhật'))]
     return f'''<section class="band pcband" id="private"><div class="wrap">
-  <div><p class="eyebrow">{T('Private Collection','私享臻藏','Private Collection · Thế giới riêng')}</p><h2>{T('If a room could tell stories, what would you want it to say about you?','有些时光，值得用<wbr>一整个房间<wbr>来安放。','Nếu một căn phòng có thể kể chuyện, bạn muốn nó kể điều gì về mình?')}</h2>
-    <p class="lead">{T('Twelve spaces. One signature piece. And countless ways to make them part of your own world.','十二方天地，一件孤品。总有一处，恰好安放您的心之所爱。','Mười hai không gian. Một món nội thất độc bản. Và vô vàn cách để chúng trở thành một phần trong thế giới của riêng bạn.')}</p>
-    <div class="btns"><a class="btn g" href="{to}">{T('Step inside','走进一方天地','Bước vào thế giới riêng')} →</a></div></div>
+  <div><p class="eyebrow">{T('Private Collection','私享臻藏','Private Collection · Thế giới riêng')}</p><h2>{T('What would your room say about you?','有些时光，值得用<wbr>一整个房间<wbr>来安放。','Nếu một căn phòng có thể kể chuyện, bạn muốn nó kể điều gì về mình?')}</h2>
+    <p class="lead">{T('Twelve rooms and one signature piece. Each is a starting point for something of your own.','十二方天地，一件孤品。总有一处，恰好安放您的心之所爱。','Mười hai không gian. Một món nội thất độc bản. Và vô vàn cách để chúng trở thành một phần trong thế giới của riêng bạn.')}</p>
+    <div class="btns"><a class="btn g" href="{to}">{T('Explore the collection','走进一方天地','Bước vào thế giới riêng')} →</a></div></div>
   <div class="pcrow">{''.join(f'<a href="{to}#{i}"><img src="{r}rooms/{i}.jpg" width="1200" height="800" loading="lazy" alt=""><span>{n}</span></a>' for i,n in rooms)}</div>
 </div></section>'''
 
@@ -345,67 +344,67 @@ def private(l):
     """Rooms, choices and the saved collection are drawn by collection.js. Its text for vi and zh is in collection-<language>.js."""
     T=tr(l);r=root(l);talk=T('Talk to a designer','咨询设计师','Trò chuyện cùng nhà thiết kế');close=T('Close','关闭','Đóng')
     concept=T('Concept','概念','Ý tưởng')
-    see=T([('Cases for your bags','Every bag size, and room to grow'),('Beautiful light','Light that will not fade leather'),('A watch cabinet','How you wear them, and security'),('A dressing room','Your height, reach and daily routine')],
-      [('包袋展示柜','每个展格的尺寸，并预留增加空间'),('动人的灯光','不会使皮革褪色的光源'),('腕表柜','佩戴习惯与安防方案'),('衣帽间','身高尺度、动线与日常习惯')],
-      [('Tủ kính trưng bày túi','Kích thước từng khoang, chừa chỗ cho những chiếc sau này'),('Ánh sáng đẹp','Nguồn sáng không làm phai màu da'),('Tủ đồng hồ','Thói quen đeo và phương án an ninh'),('Phòng thay đồ','Chiều cao, tầm với và công năng sử dụng mỗi ngày')])
-    more=[(T('The Signature Piece','孤品家具','The Signature Piece · Độc bản'),T('Made once. Made yours.','为你而作，止此一件。','Có những điều đẹp đẽ chỉ cần tồn tại một lần.'),T('One design. One number of its own. Made for you, and only you.','一人，一物，一生所爱。只设计一次，附专属编号。','Một thiết kế duy nhất. Một số hiệu riêng. Được chế tác dành cho bạn, và chỉ bạn.'),T('Signature piece','孤品家具','Món nội thất độc bản'),T('Commission a piece','设计一件家具','Đặt làm một độc bản'),2),
-      (T('Bring it home','带回家','Bring it home'),T('Bring home a place you still miss','把念念不忘的地方，带回家','Mang một miền thương nhớ về nhà'),T('A room above a garden on a faraway trip. The chair by the window of an old hotel. Afternoon light in the house you grew up in. We pass through some places only once, yet the feeling stays for years.','也许是远行时推窗见园的那间房，老酒店窗边的那把椅子，或是儿时家中的一抹斜阳。有些地方只去过一次，那份感觉却陪了我们许多年。','Căn phòng nhìn ra khu vườn trong một chuyến đi xa. Chiếc ghế bên cửa sổ của một khách sạn cũ. Nắng chiều trong ngôi nhà thuở nhỏ. Có những nơi ta chỉ ghé qua một lần, nhưng cảm giác khi ở đó lại theo ta suốt nhiều năm.'),T('Bring it home','带回家','Mang về nhà'),T('Tell us about the place','说说那个地方','Kể chúng tôi nghe về nơi ấy'),1)]
-    gift=(T('What do you give someone who seems to have everything?','当一个人什么都不缺，我们还能送他什么？','Tặng gì cho một người dường như đã có tất cả?'),
-      T('Perhaps a place to do what they love. A library for someone who reads late into the night. A sunlit corner for your mother. A room where your father can take his time over tea. Or a fairytale world for your child.','送他一间书房，安放未读完的书。送她一座花园，收藏喜欢的四季。送父母一方安宁，送孩子一整个童话。或许，最珍贵的礼物，是你记得他曾经随口说过的一个愿望。','Có lẽ là một nơi để người ấy được làm điều mình yêu thích. Một thư phòng cho người vẫn thường đọc sách đến khuya. Một góc nhỏ ngập nắng cho mẹ. Một căn phòng để cha thong thả thưởng trà. Hay một thế giới cổ tích dành cho con.'),
-      T('Some gifts are opened in a moment.<br>Some are returned to every day.','有些礼物，拆开是一瞬间。<br>有些礼物，住进去是一辈子。','Có những món quà được mở ra trong một khoảnh khắc.<br>Có những món quà được trở về mỗi ngày.'))
-    steps=T([('Your identity','Discover your world','Your story, your people, the occasion.'),('Our imagination','Create the concept','Your story becomes a concept and a brief.'),('Your design','Design every detail','3D views, drawings, materials in your hand.'),('Brought to life','Select the makers','The right workshops. Visit them in Foshan.'),('Brought to life','Bring it to life','We oversee the making, down to the last detail.')],
+    see=T([('Cases for your bags','Every bag size, and room to grow.'),('Beautiful light','Lighting chosen to help limit fading.'),('A watch cabinet','How often you wear each watch and how you prefer to secure it.'),('A dressing room','Your height, reach and daily routine.')],
+      [('包袋展示柜','每个展格的尺寸，并预留增加空间'),('动人的灯光','有助减缓褪色的灯光选型'),('腕表柜','佩戴习惯与安防方案'),('衣帽间','身高尺度、动线与日常习惯')],
+      [('Tủ kính trưng bày túi','Kích thước từng khoang, chừa chỗ cho những chiếc sau này'),('Ánh sáng đẹp','Nguồn sáng được chọn để hạn chế phai màu'),('Tủ đồng hồ','Thói quen đeo và phương án an ninh'),('Phòng thay đồ','Chiều cao, tầm với và công năng sử dụng mỗi ngày')])
+    more=[(T('The Signature Piece','孤品家具','The Signature Piece · Độc bản'),T('Start with one piece','为你而作，止此一件。','Có những điều đẹp đẽ chỉ cần tồn tại một lần.'),T('A reading chair, a writing desk, a cabinet for a growing collection. Tell us what you’d like to make your own.','一人，一物，一生所爱。只设计一次，附专属编号。','Một thiết kế duy nhất. Một số hiệu riêng. Được chế tác dành cho bạn, và chỉ bạn.'),T('Signature piece','孤品家具','Món nội thất độc bản'),T('Design a piece','设计一件家具','Đặt làm một độc bản'),2),
+      (T('Bring it home','带回家','Bring it home'),T('A place that stayed with you','把念念不忘的地方，带回家','Mang một miền thương nhớ về nhà'),T('Perhaps it was the light in a hotel library or the view from a window seat. What would you bring home?','也许是远行时推窗见园的那间房，老酒店窗边的那把椅子，或是儿时家中的一抹斜阳。有些地方只去过一次，那份感觉却陪了我们许多年。','Căn phòng nhìn ra khu vườn trong một chuyến đi xa. Chiếc ghế bên cửa sổ của một khách sạn cũ. Nắng chiều trong ngôi nhà thuở nhỏ. Có những nơi ta chỉ ghé qua một lần, nhưng cảm giác khi ở đó lại theo ta suốt nhiều năm.'),T('Bring it home','带回家','Mang về nhà'),T('Tell us about that place','说说那个地方','Kể chúng tôi nghe về nơi ấy'),1)]
+    gift=(T('What do you give someone who has everything?','当一个人什么都不缺，我们还能送他什么？','Tặng gì cho một người dường như đã có tất cả?'),
+      T('Perhaps a place for the one thing they never have enough time for.','送他一间书房，安放未读完的书。送她一座花园，收藏喜欢的四季。送父母一方安宁，送孩子一整个童话。或许，最珍贵的礼物，是你记得他曾经随口说过的一个愿望。','Có lẽ là một nơi để người ấy được làm điều mình yêu thích. Một thư phòng cho người vẫn thường đọc sách đến khuya. Một góc nhỏ ngập nắng cho mẹ. Một căn phòng để cha thong thả thưởng trà. Hay một thế giới cổ tích dành cho con.'),
+      T('Some gifts are opened once.<br>Others are opened every morning.','有些礼物，拆开是一瞬间。<br>有些礼物，住进去是一辈子。','Có những món quà được mở ra trong một khoảnh khắc.<br>Có những món quà được trở về mỗi ngày.'))
+    steps=T([('','Tell us your story','Who is it for? What would make it personal?'),('','Explore the idea','We turn your story into a concept and a design brief.'),('','Refine the details','Review 3D views, drawings and material samples.'),('','Meet the makers','We select workshops for their craft. Visits to Foshan can be arranged.'),('','See it take shape','We oversee production and finishing.')],
       [('您的故事','走进您的世界','您的故事、您的家人、您的重要时刻。'),('我们的想象','概念方案','将故事转化为概念方案与设计任务书。'),('您的设计','深化设计','三维效果图、施工图，以及可亲手触摸的材料样板。'),('付诸实现','甄选工厂','按材料与工艺选择工厂，可前往佛山参观。'),('付诸实现','生产与落地','我们全程监造，从结构到收口细节逐一把关。')],
       [('Câu chuyện của bạn','Tìm hiểu thế giới của bạn','Câu chuyện, người thân và dịp đặc biệt.'),('Trí tưởng tượng của chúng tôi','Lên phương án ý tưởng','Câu chuyện thành phương án ý tưởng và nhiệm vụ thiết kế.'),('Thiết kế của bạn','Triển khai chi tiết','Phối cảnh 3D, bản vẽ kỹ thuật và mẫu vật liệu để bạn xem, chạm tận tay.'),('Thành hình','Chọn xưởng chế tác','Chọn xưởng theo vật liệu và kỹ thuật gia công. Bạn có thể đến thăm tại Phật Sơn.'),('Thành hình','Sản xuất và hoàn thiện','Chúng tôi giám sát gia công, từ kết cấu đến chi tiết hoàn thiện cuối cùng.')])
     body=f'''<section class="band pc-hero" id="top"><div class="wrap">
-  <div><p class="eyebrow">{T('The Art of Personal Living','私享臻藏 · 把心之所爱，安放于一方天地','Thế giới riêng · Nghệ thuật sống theo cách của mình')}</p>
-    <h1>{T('If a room could tell stories,<br><em>what would it say about you?</em>','一方天地，<br><em>独属于你。</em>','Nếu căn phòng có thể kể chuyện,<br><em>bạn muốn nó kể gì về mình?</em>')}</h1>
-    <p class="lead">{T('A passion that has followed you for years. A memory still whole. Or a small pleasure you never felt the need to explain. We give these things the space they deserve.','有些热爱，不必向世界解释。有些珍藏，只为取悦自己。有些时光，值得用一整个房间来安放。','Một niềm đam mê đã theo bạn nhiều năm. Một ký ức vẫn còn nguyên vẹn. Hay đơn giản là một thú vui nho nhỏ mà bạn chưa từng muốn giải thích với ai. Chúng tôi dành cho những điều ấy một không gian xứng đáng.')}</p>
+  <div><p class="eyebrow">{T('The art of living well','私享臻藏 · 把心之所爱，安放于一方天地','Thế giới riêng · Nghệ thuật sống theo cách của mình')}</p>
+    <h1>{T('What would your room<br><em>say about you?</em>','一方天地，<br><em>独属于你。</em>','Nếu căn phòng có thể kể chuyện,<br><em>bạn muốn nó kể gì về mình?</em>')}</h1>
+    <p class="lead">{T('The books you keep returning to. The records you play on Sundays. The little rituals that make a place yours. That’s where we begin.','有些热爱，不必向世界解释。有些珍藏，只为取悦自己。有些时光，值得用一整个房间来安放。','Một niềm đam mê đã theo bạn nhiều năm. Một ký ức vẫn còn nguyên vẹn. Hay đơn giản là một thú vui nho nhỏ mà bạn chưa từng muốn giải thích với ai. Chúng tôi dành cho những điều ấy một không gian xứng đáng.')}</p>
     <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','探索空间','Khám phá các không gian')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
   <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Hội quán riêng với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Hội quán riêng')} · {concept}</figcaption></figure>
 </div></section>
 
 <section class="band" id="wish"><div class="wrap">
-  <h2>{T('What would you love to have more of?','若生活能多出一方天地，您想留给什么？','Nếu có thể dành thêm một khoảng trong cuộc sống, bạn sẽ dành cho điều gì?')}</h2>
-  <p class="lead">{T('Choose one or more, and we will bring together the rooms that suit you.','选择一项或多项，我们为您推荐相配的空间。','Chọn một hoặc nhiều điều, chúng tôi sẽ gợi ý những không gian hợp với bạn.')}</p>
-  <div class="wishes" id="wishes" role="group" aria-label="{T('What you would love to have more of','您希望多一些什么','Điều bạn muốn có thêm')}"></div>
+  <h2>{T('What would you like more time for?','若生活能多出一方天地，您想留给什么？','Nếu có thể dành thêm một khoảng trong cuộc sống, bạn sẽ dành cho điều gì?')}</h2>
+  <p class="lead">{T('Choose as many as you like. We’ll suggest rooms that fit.','选择一项或多项，我们为您推荐相配的空间。','Chọn một hoặc nhiều điều, chúng tôi sẽ gợi ý những không gian hợp với bạn.')}</p>
+  <div class="wishes" id="wishes" role="group" aria-label="{T('What you would like more time for','您希望多一些什么','Điều bạn muốn có thêm')}"></div>
   <div class="foryou" id="foryou" hidden aria-live="polite">
     <h2>{T('Your private collection','为您推荐的空间','Những không gian dành cho bạn')}</h2>
     <p class="lead"><em>{T('Inspired by the moments you want more of.','灵感来自您向往的时刻。','Lấy cảm hứng từ những khoảnh khắc bạn mong có thêm.')}</em></p>
     <div class="gal" id="picks"></div>
-    <p><a href="#gallery" class="more">{T('Explore all thirteen collections','浏览全部空间','Xem tất cả không gian')} ↓</a></p>
+    <p><a href="#gallery" class="more">{T('Explore all twelve rooms and the signature piece','浏览全部空间','Xem tất cả không gian')} ↓</a></p>
   </div>
 </div></section>
 
 <section class="band" id="gallery" style="padding-top:0"><div class="wrap">
-  <h2>{T('Some rooms feel like home <em class="until">at first sight.</em>','有些房间，<em class="until">初见便如归。</em>','Có những căn phòng, <em class="until">vừa nhìn thấy đã muốn trở về.</em>')}</h2>
-  <p class="lead">{T('Twelve spaces and one signature piece, each born from a way of enjoying life. If one of them stirs something in you, we will create the version that is yours alone.','十二个房间，一件孤品，各有一番意境。若有一处让您心动，我们便与您一起，造出只属于您的那一版。','Mười hai không gian, một món nội thất độc bản. Mỗi thiết kế khởi nguồn từ một cách tận hưởng cuộc sống. Nếu có một nơi khiến lòng bạn khẽ rung động, chúng tôi sẽ cùng bạn tạo nên phiên bản của riêng bạn.')}</p>
+  <h2>{T('A room you didn’t know you wanted. <em class="until">Until now.</em>','有些房间，<em class="until">初见便如归。</em>','Có những căn phòng, <em class="until">vừa nhìn thấy đã muốn trở về.</em>')}</h2>
+  <p class="lead">{T('Twelve rooms and one signature piece. Choose what speaks to you and we’ll design your own version.','十二个房间，一件孤品，各有一番意境。若有一处让您心动，我们便与您一起，造出只属于您的那一版。','Mười hai không gian, một món nội thất độc bản. Mỗi thiết kế khởi nguồn từ một cách tận hưởng cuộc sống. Nếu có một nơi khiến lòng bạn khẽ rung động, chúng tôi sẽ cùng bạn tạo nên phiên bản của riêng bạn.')}</p>
   <div class="gal" id="gal"></div>
-  <p class="note">{T('All room images are design concepts, not completed projects.','所有房间图片均为概念方案，并非已竣工项目。','Hình ảnh các căn phòng là phương án ý tưởng, không phải công trình đã thi công.')}</p>
+  <p class="note">{T('All rooms shown are design concepts. They illustrate what we could create for you.','所有房间图片均为概念方案，并非已竣工项目。','Hình ảnh các căn phòng là phương án ý tưởng, không phải công trình đã thi công.')}</p>
 </div></section>
 
 <section class="band shelfband" id="thinking"><div class="wrap"><div class="think">
   <div><p class="motive">{T('The thinking behind the design','设计背后的思考','Suy nghĩ đằng sau thiết kế')}</p>
-    <h2>{T('We study how you live before we draw a line.','落笔之前，先了解您的生活。','Tìm hiểu cách bạn sống rồi mới đặt bút vẽ.')}</h2>
-    <p class="lead">{T('What you love, and what could work better. Then we write the brief your space deserves.','您喜爱什么，哪里还能更好。然后，为您的空间拟定设计任务书。','Điều bạn yêu thích, điều còn có thể tốt hơn. Từ đó chúng tôi lập nhiệm vụ thiết kế xứng với không gian của bạn.')}</p></div>
-  <div class="tbl"><p class="cap">{T('Example: The Collector’s Vault','示例：藏珍阁','Ví dụ: Phòng trân tàng')}</p>
+    <h2>{T('Before we draw a line, we listen.','落笔之前，先了解您的生活。','Tìm hiểu cách bạn sống rồi mới đặt bút vẽ.')}</h2>
+    <p class="lead">{T('Tell us what you love about your space and what gets in the way. We’ll turn those details into a design brief.','您喜爱什么，哪里还能更好。然后，为您的空间拟定设计任务书。','Điều bạn yêu thích, điều còn có thể tốt hơn. Từ đó chúng tôi lập nhiệm vụ thiết kế xứng với không gian của bạn.')}</p></div>
+  <div class="tbl"><p class="cap">{T('Inside the Collector’s Vault','示例：藏珍阁','Ví dụ: Phòng trân tàng')}</p>
     <table><thead><tr><th>{T('What you see','您看到的','Điều bạn thấy')}</th><th>{T('What we study and design','我们研究与设计的','Điều chúng tôi nghiên cứu và thiết kế')}</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in see)}</tbody></table></div>
 </div></div></section>
 
 <section class="band" id="gifts"><div class="wrap">
   <div class="gift"><img src="{r}rooms/grand-2.jpg" width="1200" height="800" loading="lazy" alt="">
-    <div><p class="motive">{T('Gifts','礼物','Quà tặng')}</p><h2>{gift[0]}</h2><p class="lead">{gift[1]}</p>{para(gift[2],'aside')}
-      <div class="btns">{ask(T('Bespoke gift','定制礼物','Quà tặng đặt riêng'),T('Design a gift','以爱为礼','Thiết kế một món quà'),'btn n',3)}</div></div></div>
+    <div><p class="motive">{T('A room as a gift','礼物','Quà tặng')}</p><h2>{gift[0]}</h2><p class="lead">{gift[1]}</p>{para(gift[2],'aside')}
+      <div class="btns">{ask(T('Bespoke gift','定制礼物','Quà tặng đặt riêng'),T('Plan a gift','以爱为礼','Thiết kế một món quà'),'btn n',3)}</div></div></div>
   <div class="pc-trio two">{''.join(f'<article><p class="motive">{a}</p><h3>{h}</h3><p>{q}</p>{ask(z,b,"",k)}</article>' for a,h,q,z,b,k in more)}</div>
 </div></section>
 
 <section class="band bespoke" id="journey"><div class="wrap">
   <figure><img src="{r}bespoke.jpg" width="1500" height="1000" loading="lazy" alt="{T('Furniture sketches with timber, stone, leather and fabric samples','家具草图与木材、石材、皮革、布料样品','Bản phác đồ nội thất cùng mẫu gỗ, đá, da và vải')}"><figcaption>{T('Bespoke furniture concept','定制家具概念','Ý tưởng nội thất đặt riêng')}</figcaption></figure>
-  <div><h2>{T('Inspired by you. Created by us. Uniquely yours.','源于您，成于我们，只属于您。','Cảm hứng từ bạn. Chúng tôi tạo nên. Chỉ riêng bạn có.')}</h2>
-    <ol class="bes">{''.join(f'<li><span class="pill">{a}</span><h3>{h}</h3><p>{p}</p></li>' for a,h,p in steps)}</ol>
+  <div><h2>{T('From your story to your space','源于您，成于我们，只属于您。','Cảm hứng từ bạn. Chúng tôi tạo nên. Chỉ riêng bạn có.')}</h2>
+    <ol class="bes">{''.join(f'<li>{f'<span class="pill">{a}</span>' if a else ''}<h3>{h}</h3><p>{p}</p></li>' for a,h,p in steps)}</ol>
     <div class="btns">{ask(T('Foshan workshop visit','佛山工厂参观','Tham quan xưởng Phật Sơn'),T('Plan a workshop visit','预约参观工厂','Hẹn tham quan xưởng'),'btn g',4)}</div></div>
 </div></section>
 
-{contact(l,'private',T('Which room stayed with you?','哪一方天地，让您心动？','Căn phòng nào khiến bạn muốn trở về?'),T('Tell us the room, where you live and what you love. We reply in English, Chinese or Vietnamese.','请告诉我们您喜欢的房间、所在城市与您的喜好。我们以中文、英文或越南文回复。','Cho chúng tôi biết căn phòng bạn thích, nơi bạn sống và điều bạn yêu.'),talk,talk,T('Private consultations','私人咨询','Tư vấn riêng'))}'''
+{contact(l,'private',T('Which room stayed with you?','哪一方天地，让您心动？','Căn phòng nào khiến bạn muốn trở về?'),T('Tell us which room caught your eye, where you live and what you’d change to make it yours.','请告诉我们您喜欢的房间、所在城市与您的喜好。我们以中文、英文或越南文回复。','Cho chúng tôi biết căn phòng bạn thích, nơi bạn sống và điều bạn yêu.'),talk,talk,T('Private consultations','私人咨询','Tư vấn riêng'))}'''
     dialogs=f'''
 <dialog class="mine-d" id="mine" aria-labelledby="mineh"><div class="mine-wrap">
 <div class="mine-img"><img id="mineimg" alt=""></div>
@@ -439,22 +438,22 @@ def private(l):
 
 def entry(l):
     T=tr(l);r=root(l)
-    rights=T('Digital Rights &amp; Publishing','数字版权与内容授权','Bản quyền &amp; phát hành số');inter=T('Interior Design &amp; Fit-out','室内设计与装修','Thiết kế &amp; thi công nội thất')
-    halves=[('home','book.jpg',(1536,1024),rights,T('<i>So that good stories can go further.</i>Through exclusive digital distribution agreements, we carry ebooks, audiobooks and web novels to new generations of readers, into Vietnam and out to the world.','<i>文字无界，山海可越。</i>通过独家数字发行，让电子书、有声书与网络文学走进越南，也走向世界。','<i>Để những câu chuyện hay được đi xa hơn.</i>Qua các thoả thuận phân phối số độc quyền, chúng tôi đưa sách điện tử, sách nói và tiểu thuyết mạng đến với những thế hệ độc giả mới, từ thế giới đến Việt Nam và từ Việt Nam ra thế giới.'),T(['International titles','Vietnamese titles','Market research'],['国际作品','越南作品','市场研究'],['Tác phẩm quốc tế','Tác phẩm Việt','Nghiên cứu thị trường']),T('Enter the world of rights','走进版权世界','Khám phá thế giới bản quyền')),
-      ('fit','home.jpg',(728,509),inter,T('<i>Spaces that carry the mark of their owner.</i>High-end interior design, made-to-order pieces and construction advice worldwide, with turnkey renovation in Vietnam.','<i>以设计见品位，以细节见真章。</i>高端室内设计、定制家具与建设咨询面向全球，在越南提供设计施工一体化服务。','<i>Không gian mang dấu ấn của người sở hữu.</i>Thiết kế nội thất cao cấp, chế tác theo yêu cầu và tư vấn xây dựng trên thị trường quốc tế, cùng thi công cải tạo trọn gói tại Việt Nam.'),T(['Offices','F&amp;B','Hotels','Retail','Homes'],['办公','餐饮','酒店','零售','住宅'],['Văn phòng','Ẩm thực','Khách sạn','Bán lẻ','Nhà ở']),T('Explore interiors','走进空间设计','Khám phá các giải pháp nội thất'))]
+    rights=T('Digital rights &amp; licensing','数字版权与内容授权','Bản quyền &amp; phát hành số');inter=T('Interior design &amp; fit-out','室内设计与装修','Thiết kế &amp; thi công nội thất')
+    halves=[('home','book.jpg',(1536,1024),rights,T('We bring international titles to Vietnam and Vietnamese writing to readers abroad through exclusive digital distribution agreements.','<i>文字无界，山海可越。</i>通过独家数字发行，让电子书、有声书与网络文学走进越南，也走向世界。','<i>Để những câu chuyện hay được đi xa hơn.</i>Qua các thoả thuận phân phối số độc quyền, chúng tôi đưa sách điện tử, sách nói và tiểu thuyết mạng đến với những thế hệ độc giả mới, từ thế giới đến Việt Nam và từ Việt Nam ra thế giới.'),T(['International titles','Vietnamese titles','Market insight'],['国际作品','越南作品','市场研究'],['Tác phẩm quốc tế','Tác phẩm Việt','Nghiên cứu thị trường']),T('Explore digital rights','走进版权世界','Khám phá thế giới bản quyền')),
+      ('fit','home.jpg',(728,509),inter,T('We design interiors and bespoke furniture worldwide. In Vietnam, we also manage renovations and fit-outs from survey to handover.','<i>以设计见品位，以细节见真章。</i>高端室内设计、定制家具与建设咨询面向全球，在越南提供设计施工一体化服务。','<i>Không gian mang dấu ấn của người sở hữu.</i>Thiết kế nội thất cao cấp, chế tác theo yêu cầu và tư vấn xây dựng trên thị trường quốc tế, cùng thi công cải tạo trọn gói tại Việt Nam.'),T(['Offices','F&amp;B','Hotels','Retail','Homes'],['办公','餐饮','酒店','零售','住宅'],['Văn phòng','Ẩm thực','Khách sạn','Bán lẻ','Nhà ở']),T('Explore interiors','走进空间设计','Khám phá các giải pháp nội thất'))]
     cards=''.join(f'''
     <a class="half" href="{r}{path(l,k)}"><img src="{r}{i}" width="{w}" height="{h}" alt=""><div><h2>{t}</h2><p>{d}</p><ul>{''.join(f'<li>{x}</li>' for x in tags)}</ul><b class="btn g">{b} →</b></div></a>''' for k,i,(w,h),t,d,tags,b in halves)
     body=f'''<section class="band entry" id="top"><div class="wrap">
   <p class="eyebrow">{T('Hong Kong · Hanoi · Ho Chi Minh City','越山海 · 见天地 · 归于心','Hong Kong · Hà Nội · TP. Hồ Chí Minh')}</p>
   <h1>{T('Stories that travel.<br><em>Spaces to come home to.</em>','书有远方，<br><em>心有归处。</em>','Những câu chuyện đi xa.<br><em>Những không gian để trở về.</em>')}</h1>
-  <p class="lead">{T('From pages that cross borders to rooms that carry your mark, LEAP APEX brings the world’s creativity closer to life in Vietnam.','好的作品，值得跨越山海；好的空间，能够安放心之所向。从数字版权到空间设计，越极让创意跨越国界，也让美好融入日常。','Từ những trang sách vượt qua biên giới đến những không gian mang dấu ấn riêng, LEAP APEX đưa sáng tạo quốc tế đến gần hơn với đời sống Việt Nam.')}</p>
+  <p class="lead">{T('Based in Hong Kong and Vietnam, we bring books to new readers and design spaces around the people who use them.','好的作品，值得跨越山海；好的空间，能够安放心之所向。从数字版权到空间设计，越极让创意跨越国界，也让美好融入日常。','Từ những trang sách vượt qua biên giới đến những không gian mang dấu ấn riêng, LEAP APEX đưa sáng tạo quốc tế đến gần hơn với đời sống Việt Nam.')}</p>
   <div class="halves">{cards}
   </div>
 </div></section>
 
 {private_band(l)}
 
-{contact(l,'entry',T('Every idea begins with a conversation.','每一个构想，都始于一次交谈。','Mọi ý tưởng đều bắt đầu từ một cuộc trò chuyện.'),T('Tell us about the work you treasure, or the space you keep picturing. We listen in English, Chinese and Vietnamese.','聊聊您珍视的作品，或心中描绘已久的空间。中文、英文、越南文，我们都听得懂。','Hãy kể chúng tôi nghe về tác phẩm bạn tâm đắc, hay không gian bạn vẫn hình dung trong tâm trí. Chúng tôi lắng nghe bằng tiếng Việt, tiếng Anh và tiếng Trung.'),T('Begin your story','讲讲您的故事','Bắt đầu câu chuyện của bạn'),T('General enquiry','综合咨询','Yêu cầu tư vấn'),T('Digital rights · Interiors','数字版权 · 室内设计','Bản quyền số · Nội thất'))}'''
+{contact(l,'entry',T('Tell us what you have in mind','每一个构想，都始于一次交谈。','Mọi ý tưởng đều bắt đầu từ một cuộc trò chuyện.'),T('A title you’d like to share? A space you’d like to change? Write to us in English, Chinese or Vietnamese.','聊聊您珍视的作品，或心中描绘已久的空间。中文、英文、越南文，我们都听得懂。','Hãy kể chúng tôi nghe về tác phẩm bạn tâm đắc, hay không gian bạn vẫn hình dung trong tâm trí. Chúng tôi lắng nghe bằng tiếng Việt, tiếng Anh và tiếng Trung.'),T('Get in touch','讲讲您的故事','Bắt đầu câu chuyện của bạn'),T('General enquiry','综合咨询','Yêu cầu tư vấn'),T('Digital rights · Interiors','数字版权 · 室内设计','Bản quyền số · Nội thất'))}'''
     nav=[(T('Digital rights','数字版权','Bản quyền số'),r+path(l,'home'),''),(T('Interiors','室内设计','Nội thất'),r+path(l,'fit'),''),(PRIVATE(T),r+path(l,'private'),''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Title or project','作品或项目','Tác phẩm hoặc công trình'),T('Market or location','市场或地点','Thị trường hoặc địa điểm'),T('e.g. Vietnam','例如：越南','Ví dụ: Hà Nội'),T('Service','业务','Dịch vụ'),
       T(['To be discussed','Digital rights','Market research','Interior design and fit-out','Bespoke furniture','Construction advice'],['待商议','数字版权','市场研究','室内设计与装修','定制家具','建设咨询'],['Cần tư vấn thêm','Bản quyền số','Nghiên cứu thị trường','Thiết kế và thi công nội thất','Nội thất đặt riêng','Tư vấn xây dựng']),T('Tell us what you need and when.','请说明您的需求与时间。','Bạn cần gì và khi nào cần.'))
