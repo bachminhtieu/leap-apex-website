@@ -1,16 +1,16 @@
 const ROOMS=[
-{id:'chairman',name:"The Chairman's Room",hook:'Close the door, pour the tea. The deal is already yours.',deep:'#1a1411'},
+{id:'chairman',name:"The Chairman's Room",hook:'The tea is warm, the room is quiet.\nGreat matters deserve unhurried time.',deep:'#1a1411'},
 {id:'vault',name:"The Collector's Vault",hook:'Every piece you love, lit like it deserves.',deep:'#8c6f5e'},
-{id:'club',name:'The Private Club',hook:'Your table, your friends, your rules.',deep:'#14231e'},
-{id:'museum',name:'The Family Museum',hook:'The story your grandchildren will ask about.',deep:'#3d3326'},
+{id:'club',name:'The Private Club',hook:'The good wine is poured, old friends are here.\nTonight, no one checks the time.',deep:'#14231e'},
+{id:'museum',name:'The Family Museum',hook:'Yours today. The whole family’s story tomorrow.',deep:'#3d3326'},
 {id:'secret',name:'The Secret Room',hook:'Pull one book. A whole room opens.',deep:'#17131c'},
-{id:'artist',name:"The Artist's Retreat",hook:'A room that waits for you to make something.',deep:'#3c3a36'},
+{id:'artist',name:"The Artist's Retreat",hook:'For unfinished ideas, a place that waits for you to return.',deep:'#3c3a36'},
 {id:'cinema',name:'The Private Cinema',hook:'Lights down. Best seat in the house, every night.',deep:'#0d0d14'},
-{id:'sunday',name:'The Sunday House',hook:'Where everyone comes home on Sunday.',deep:'#5a3e26'},
-{id:'garage',name:"The Gentleman's Garage",hook:'Park it like a work of art.',deep:'#1b1d20'},
-{id:'grand',name:'The Grandparent Suite',hook:'Thank them with a room that makes every day easier.',deep:'#4e5a52'},
-{id:'little',name:'The Little World',hook:'A world they will remember long after they grow up.',deep:'#3f6f8f'},
-{id:'signature',name:'The Signature Piece',hook:'Designed once. Yours alone. Numbered.',deep:'#4a3626'},
+{id:'sunday',name:'The Sunday House',hook:'No house feels as large as the one with everyone in it.',deep:'#5a3e26'},
+{id:'garage',name:"The Gentleman's Garage",hook:'Some cars hold you still, even when they are standing still.',deep:'#1b1d20'},
+{id:'grand',name:'The Grandparent Suite',hook:'Once, they gave you the best of everything.\nNow it is your turn to care for the small things.',deep:'#4e5a52'},
+{id:'little',name:'The Little World',hook:'A small room, wide enough for a whole childhood.',deep:'#3f6f8f'},
+{id:'signature',name:'The Signature Piece',hook:'Made once. Made yours.',deep:'#4a3626'},
 {id:'library',name:'The Private Library',hook:'A thousand worlds. One room of your own.',deep:'#121c2e'}]
 {
 const BASE=document.currentScript.src

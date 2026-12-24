@@ -148,3 +148,8 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid #bc9b63}
 @media(max-width:620px){:lang(vi) .mybar{bottom:66px}}
 .room .mine{margin-top:auto}.room .hook{margin-bottom:8px}
 .mine-f .close{width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}
+.room .hook{white-space:pre-line}
+.gift{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.gift img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.gift h2{margin-top:8px}
+.aside{font:italic 21px/1.45 var(--serif);color:#855c37;margin-top:20px}
+.pc-trio.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px}.pc-trio.two p:not(.motive){color:var(--soft)}
+@media(max-width:860px){.gift,.pc-trio.two{grid-template-columns:minmax(0,1fr)}}
