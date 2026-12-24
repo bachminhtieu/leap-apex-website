@@ -114,5 +114,5 @@ p,li,dd,figcaption{text-wrap:pretty}
 /* Vietnamese phones: call, Zalo and request always in reach */
 .dock{display:none}@media(max-width:620px){.dock{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;z-index:4;background:#091a30;border-top:1px solid #33477a}.dock a{padding:14px 4px;text-align:center;text-decoration:none;font-weight:600;font-size:15px;color:#f1ece2}.dock a:last-child{background:var(--gold);color:var(--night)}}
 .entry h1 em{white-space:nowrap}.half p{margin-bottom:0}.half ul{margin-top:auto;padding-top:14px}.half .btn{margin-top:0}
-@media(min-width:861px){.trio p{min-height:6.6em}}
+@media(min-width:861px){.trio p{min-height:8.2em}:lang(zh-Hans) .trio p{min-height:5.4em}}
 .reach span{color:#b9c2d6;font-weight:400;margin-right:4px}
