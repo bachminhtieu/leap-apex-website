@@ -137,54 +137,54 @@ COL=['#a3382b','#165757','#e6c2ce','#211f38','#eaca8c','#24598f']
 
 def home(l):
     T=tr(l);r=root(l)
-    cols=T([('Asian Mystery','Crime fiction from China, Japan and Korea'),('Chinese Web Novel','Serial fiction from leading platforms'),('Korean Healing Fiction','Warm, gentle bestsellers'),('Asian Horror Audio','Supernatural stories suited to audio'),('Asian Culture','History, poetry and ideas'),('Korean Learning','Language study and learning comics')],
-      [('亚洲悬疑','中日韩推理与犯罪小说'),('中国网络小说','头部平台的连载作品'),('韩国治愈小说','温暖细腻的畅销之作'),('亚洲惊悚有声','适合有声改编的灵异故事'),('亚洲文化','历史、诗词与思想'),('韩语学习','语言教材与学习漫画')],
-      [('Trinh thám châu Á','Truyện phá án Trung Quốc, Nhật Bản, Hàn Quốc'),('Tiểu thuyết mạng Trung Quốc','Truyện dài kỳ từ các nền tảng lớn'),('Truyện chữa lành Hàn Quốc','Những cuốn bán chạy ấm áp, dịu dàng'),('Kinh dị châu Á bản audio','Chuyện ma mị, hợp để nghe'),('Văn hoá châu Á','Lịch sử, thơ ca và tư tưởng'),('Học tiếng Hàn','Sách học tiếng và truyện tranh học tập')])
+    cols=T([('Asian Mystery','Crimes, clues and endings you won’t see coming'),('Chinese Web Novel','Serials that keep readers up past midnight'),('Korean Healing Fiction','Quiet, warm stories for tired hearts'),('Asian Horror Audio','Ghost stories best heard in the dark'),('Asian Culture','History, poetry and ideas, beautifully told'),('Korean Learning','Language study and comics that make it stick')],
+      [('亚洲悬疑','步步设局，结局出人意料'),('中国网络小说','一章接一章，追到停不下来'),('韩国治愈小说','写给疲惫心灵的温柔故事'),('亚洲惊悚有声','关了灯，更值得一听'),('亚洲文化','把历史、诗词与思想讲得动人'),('韩语学习','语言教材与学习漫画，越学越有趣')],
+      [('Trinh thám châu Á','Án mạng, manh mối và cái kết khó đoán'),('Tiểu thuyết mạng Trung Quốc','Truyện dài kỳ khiến độc giả thức khuya'),('Truyện chữa lành Hàn Quốc','Những trang sách ấm áp cho ngày mỏi mệt'),('Kinh dị châu Á bản audio','Chuyện ma mị, càng tắt đèn càng hay'),('Văn hoá châu Á','Lịch sử, thơ ca và tư tưởng, kể thật cuốn hút'),('Học tiếng Hàn','Sách học tiếng và truyện tranh, học mà không chán')])
     tail=T(' — title list',' — 书单',' — danh mục')
     covers='\n'.join(f'''    <article><a class="sleeve" href="{m(n+tail)}"><div class="cv{' dark' if c in('#e6c2ce','#eaca8c') else ''}" style="--c:{c}">{s}<span>{n.replace("châu Á","châu&nbsp;Á")}</span></div><p>{d}</p><b class="ask">{T('Request shortlist','索取书单','Nhận danh mục')} ↗</b></a></article>''' for (n,d),c,s in zip(cols,COL,svgs))
     d=lambda k,v:f'<span data-stat="{k}">{v}</span>'
     # Who we serve: audience, need, action, line preselected in the form
-    pub=(T('Publishers','出版社','Nhà xuất bản'),T('Find international titles for digital release.','寻找适合数字出版的国际作品。','Tìm tác phẩm quốc tế để phát hành bản điện tử.'),T('Get the title list','获取作品目录','Nhận danh mục tác phẩm'),1)
-    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Find stories that work in audio.','寻找适合有声化的内容。','Tìm nội dung phù hợp để thu âm.'),T('Request the audiobook list','索取有声书目录','Yêu cầu danh mục audiobook'),2)
-    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('Find IP and long-running serials.','寻找 IP 与长篇连载。','Tìm IP và truyện dài kỳ.'),T('Explore web novels','了解网络小说','Khám phá Web Novel'),3)
-    own=(T('Vietnamese authors and IP owners','越南作者与 IP 持有方','Tác giả, đơn vị sở hữu IP Việt Nam'),T('Take your work to readers abroad.','让作品走向海外读者。','Đưa tác phẩm ra quốc tế.'),T('Submit your work','提交作品','Gửi tác phẩm'),5)
-    par=(T('International partners','国际合作伙伴','Đối tác nước ngoài'),T('Enter the Vietnamese market.','进入越南市场。','Thâm nhập thị trường Việt Nam.'),T('Request a market report','索取市场报告','Yêu cầu báo cáo thị trường'),6)
+    pub=(T('Publishers','出版社','Nhà xuất bản'),T('Fresh international titles for your digital list.','为数字书单添上值得期待的国际作品。','Làm mới danh mục điện tử bằng những tác phẩm quốc tế đáng đọc.'),T('Get the title list','获取作品目录','Nhận danh mục tác phẩm'),1)
+    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Stories that hold listeners to the last minute.','让人一听就入戏的好故事。','Những câu chuyện càng nghe càng cuốn.'),T('Request the audiobook list','索取有声书目录','Yêu cầu danh mục audiobook'),2)
+    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('IP and long serials that bring readers back every day.','让读者天天追更的 IP 与长篇连载。','IP và truyện dài kỳ khiến độc giả ngày nào cũng quay lại.'),T('Explore web novels','了解网络小说','Khám phá Web Novel'),3)
+    own=(T('Vietnamese authors and IP owners','越南作者与 IP 持有方','Tác giả, đơn vị sở hữu IP Việt Nam'),T('Let the world read your story.','让世界读到您的故事。','Để thế giới đọc được câu chuyện của bạn.'),T('Submit your work','提交作品','Gửi tác phẩm'),5)
+    par=(T('International partners','国际合作伙伴','Đối tác nước ngoài'),T('A local partner to open the door to Vietnam.','一位本地伙伴，助您打开越南市场。','Một đối tác bản địa giúp bạn mở cửa thị trường Việt Nam.'),T('Request a market report','索取市场报告','Yêu cầu báo cáo thị trường'),6)
     routes=[pub,aud,web,own,par] if l=='vi' else [par,pub,aud,web,own]
-    why=T([('Rights checked first','We confirm existing editions and availability before we offer a title.'),
-       ('Vietnam from the inside',f'We track {d("markets",MARKETS)} source markets and match titles to platforms in Vietnam.'),
-       ('Paid from real sales','No rights buyout. We collect from platforms and pay you a share of what we receive.'),
-       ('Clear terms in writing','Territory, formats, term and revenue share. No AI narration or training without your written consent.')],
-      [('先核查，再推介','推介前，先确认已有版本与可授权情况。'),
-       ('深耕越南市场',f'跟踪 {d("markets",MARKETS)} 个来源市场，为作品匹配越南平台。'),
-       ('按实际收入分成','我们不买断版权。我们向平台收款，按实际收入向版权方分成。'),
-       ('条款清晰，书面为准','地区、格式、期限与收入分成逐项列明。未经书面同意，不得用于 AI 朗读或训练。')],
-      [('Kiểm tra bản quyền trước','Chúng tôi xác minh ấn bản đã có và khả năng cấp quyền rồi mới giới thiệu tác phẩm.'),
-       ('Đọc trước tóm tắt',f'Theo dõi {d("markets",MARKETS)} thị trường nguồn. Bạn nhận bản tóm tắt tiếng Việt để cân nhắc trước khi chọn tác phẩm.'),
-       ('Một đầu mối cấp quyền','LEAP APEX ký hợp đồng phân phối với bên giữ quyền nước ngoài, rồi cấp quyền lại cho bạn. Bạn không phải thương lượng với từng bên.'),
-       ('Điều khoản rõ ràng bằng văn bản','Lãnh thổ, định dạng, thời hạn và cách chia doanh thu. Không dùng AI đọc hoặc huấn luyện khi chưa có văn bản đồng ý.')])
-    doors=[(T('Inbound rights','进入越南','Inbound Rights'),T('International titles into Vietnam. We sign an exclusive digital distribution agreement, license local platforms, collect the income and pay you a share of actual receipts. Print rights are not included.','国际作品进入越南。我们签订独家数字发行协议，授权本地平台，负责收款，并按实际收入向版权方分成。不含纸书版权。','Tác phẩm quốc tế vào Việt Nam. Chúng tôi ký hợp đồng phân phối số độc quyền, cấp quyền lại cho nền tảng trong nước, thu tiền và chia cho bên giữ quyền theo doanh thu thực nhận. Không gồm sách giấy.'),
+    why=T([('Rights checked before the pitch','We look into existing editions and availability first, so your time goes to titles with a real chance.'),
+       ('Vietnam, read from the inside',f'We follow {d("markets",MARKETS)} source markets and know which local platform suits which story.'),
+       ('We earn when your title earns','No rights buyout. We license platforms, collect the income and pay you a share of what we actually receive.'),
+       ('Every term in black and white','Territory, formats, term and revenue share, all in the contract. No AI narration or training without your written consent.')],
+      [('先查清版权，再谈合作','先核实已有版本与授权空间，让您的时间花在真正有机会的作品上。'),
+       ('懂越南，更懂匹配',f'持续关注 {d("markets",MARKETS)} 个来源市场，为每个故事找到合适的越南平台。'),
+       ('作品有收入，我们才有收入','我们不买断版权。我们授权平台、负责收款，再按实际收入与您分成。'),
+       ('条款清楚，落笔为凭','地区、格式、期限与收入分成，逐项写进合同。未经书面同意，绝不用于 AI 朗读或训练。')],
+      [('Rõ bản quyền rồi mới giới thiệu','Chúng tôi xác minh ấn bản đã có và khả năng cấp quyền từ đầu, để bạn dành thời gian cho những tác phẩm thật sự có cơ hội.'),
+       ('Hiểu tác phẩm trước khi chọn',f'Chúng tôi theo dõi {d("markets",MARKETS)} thị trường nguồn và gửi bạn bản tóm tắt tiếng Việt để cân nhắc.'),
+       ('Một đầu mối, gọn mọi thủ tục','LEAP APEX làm việc với bên giữ quyền nước ngoài rồi cấp quyền lại cho bạn. Bạn chỉ cần lo cho độc giả của mình.'),
+       ('Giấy trắng mực đen','Lãnh thổ, định dạng, thời hạn và cách chia doanh thu đều nằm trong hợp đồng. Không dùng AI đọc hay huấn luyện khi chưa có văn bản đồng ý.')])
+    doors=[(T('Into Vietnam','走进越南','Đưa thế giới về Việt Nam'),T('You keep the rights, we open the market. Under one exclusive digital distribution agreement, we license local platforms, collect the income and pay you a share of actual receipts. Print rights are not included.','版权仍归您，市场由我们开拓。签订一份独家数字发行协议，我们授权本地平台、负责收款，并按实际收入向您分成。不含纸书版权。','Tác phẩm quốc tế đến tay độc giả Việt qua một hợp đồng phân phối số độc quyền. Chúng tôi cấp quyền cho nền tảng trong nước, thu tiền và chia cho bên giữ quyền theo doanh thu thực nhận. Không gồm sách giấy.'),
         *[(T('Submit titles for Vietnam','提交作品至越南市场','Gửi tác phẩm vào Việt Nam'),4),(T('License titles for your platform','为您的平台申请授权','Đăng ký khai thác tác phẩm'),1)][::-1 if l=='vi' else 1]),
-      (T('Outbound rights','走向海外','Outbound Rights'),T('Vietnamese stories, global audiences. The same model in reverse: exclusive digital distribution abroad, one territory at a time, with income shared from actual receipts.','越南故事，全球读者。采用同样的模式：按地区签订独家数字发行协议，并按实际收入分成。','Vietnamese Stories, Global Audiences. Cùng mô hình theo chiều ngược lại: phân phối số độc quyền ở nước ngoài theo từng lãnh thổ, chia doanh thu thực nhận.'),
+      (T('Out to the world','走向世界','Đưa chuyện Việt ra thế giới'),T('Vietnamese stories, global audiences. We open one territory at a time under the same exclusive digital distribution model, and share income from actual receipts.','越南故事，全球读者。我们沿用独家数字发行模式，逐个地区打开海外市场，并按实际收入分成。','Chuyện Việt, độc giả toàn cầu. Vẫn là phân phối số độc quyền, chúng tôi mở từng thị trường một và chia theo doanh thu thực nhận.'),
         (T('Submit your work','提交作品','Gửi tác phẩm'),5),None),
-      (T('Market research','市场研究','Nghiên cứu thị trường'),T('Vietnam market reports, title and list validation, and platform mapping.','越南市场报告、书目评估与平台匹配。','Báo cáo thị trường Việt Nam, thẩm định tác phẩm và danh mục, tìm nền tảng phù hợp.'),
+      (T('Market research','市场研究','Nghiên cứu thị trường'),T('See the market before you decide: reading and listening trends, the right platforms and a first view of your title.','先看清市场，再做决定：越南读者的阅读与收听趋势、合适的平台，以及作品的初步评估。','Nhìn rõ thị trường rồi hãy quyết định: xu hướng đọc và nghe, nền tảng phù hợp và đánh giá ban đầu cho tác phẩm.'),
         (T('Request a market report','索取市场报告','Yêu cầu báo cáo thị trường'),6),None)]
     steps=T(['Rights check','Agreement','Sublicensing','Collection','Revenue share'],['版权核查','签订协议','分授权','收款结算','收入分成'],['Kiểm tra quyền','Ký hợp đồng','Cấp quyền lại','Thu tiền, đối soát','Chia doanh thu'])
-    guard=T([('Rights scope check','Which formats, languages and territories your contract covers.'),('Term management','Expiry and renewal dates, with a reminder before each one.'),('Release monitoring','What is on sale, on which platform and in which format.'),('Revenue reconciliation','Sales statements compared with the agreed terms.'),('Infringement response','Evidence gathered and action coordinated with you and the platform.')],
-      [('权利范围核查','确认合同涵盖的格式、语言与地区。'),('期限管理','记录到期与续约日期，并提前提醒。'),('发行监测','跟踪作品在哪些平台、以何种格式销售。'),('收益对账','将销售报表与约定条款逐项核对。'),('侵权处理','收集证据，与您和平台协调处理。')],
-      [('Kiểm tra phạm vi quyền','Hợp đồng cho phép định dạng, ngôn ngữ và lãnh thổ nào.'),('Quản lý thời hạn','Theo dõi ngày hết hạn và gia hạn, nhắc bạn trước mỗi mốc.'),('Theo dõi phát hành','Tác phẩm đang bán ở nền tảng nào, dưới định dạng nào.'),('Đối soát doanh thu','So báo cáo bán hàng với điều khoản đã ký.'),('Phối hợp xử lý vi phạm','Thu thập bằng chứng, cùng bạn và nền tảng xử lý.')])
+    guard=T([('Rights scope check','Know exactly which formats, languages and territories your contract covers.'),('Term management','No missed dates: a reminder before every expiry and renewal.'),('Release monitoring','See where your title is on sale, on which platform and in which format.'),('Revenue reconciliation','Every sales statement checked against the terms you agreed.'),('Infringement response','We gather the evidence and work with you and the platform to act on it.')],
+      [('权利范围核查','看清合同究竟涵盖哪些格式、语言与地区。'),('期限管理','到期与续约之前提前提醒，不错过任何节点。'),('发行监测','作品在哪里销售、以何种格式上架，一目了然。'),('收益对账','每一份销售报表，都与约定条款逐项核对。'),('侵权处理','收集证据，与您和平台携手应对。')],
+      [('Kiểm tra phạm vi quyền','Biết chính xác hợp đồng cho phép định dạng, ngôn ngữ và lãnh thổ nào.'),('Quản lý thời hạn','Không lỡ mốc nào: bạn được nhắc trước mỗi lần hết hạn hay gia hạn.'),('Theo dõi phát hành','Nắm rõ tác phẩm đang bán ở đâu, dưới định dạng nào.'),('Đối soát doanh thu','Từng báo cáo bán hàng đều được so với điều khoản đã ký.'),('Phối hợp xử lý vi phạm','Thu thập bằng chứng rồi cùng bạn và nền tảng xử lý đến nơi đến chốn.')])
     protect=T('Ask about rights protection','咨询版权保护','Tư vấn bảo vệ bản quyền')
     body=f'''<section class="hero band" id="top"><div class="wrap">
   <div class="copy">
     <p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','香港与越南 · 面向全球','Phân phối nội dung số')}</p>
     <h1>{T('Asian stories.','亚洲故事，','Chuyện hay châu Á,')}<br><em>{T('New audiences.','遇见新读者。','tìm độc giả mới.')}</em></h1>
-    <p class="lead">{T('We sign exclusive digital distribution agreements with rights holders, then license ebooks, audiobooks and web novels to platforms in Vietnam and beyond.','我们与版权方签订独家数字发行协议，再将电子书、有声书与网络小说授权给越南及海外平台。','Chúng tôi ký hợp đồng phân phối số độc quyền với bên giữ quyền quốc tế, rồi đưa sách điện tử, sách nói và tiểu thuyết mạng đến các nền tảng nội dung số tại Việt Nam.')}</p>
+    <p class="lead">{T('A good story deserves to travel. Through exclusive digital distribution agreements with rights holders, we bring ebooks, audiobooks and web novels to platforms in Vietnam and beyond.','好故事，值得走得更远。我们与版权方签订独家数字发行协议，让电子书、有声书与网络小说走进越南及海外平台。','Câu chuyện hay xứng đáng được đi xa hơn. Qua hợp đồng phân phối số độc quyền với bên giữ quyền quốc tế, chúng tôi đưa sách điện tử, sách nói và tiểu thuyết mạng đến các nền tảng tại Việt Nam.')}</p>
     <div class="btns">{ask(T('Title list','作品目录','Danh mục tác phẩm'),T('Get the title list','获取作品目录','Nhận danh mục tác phẩm'),'btn g',1)}{ask(T('Submit your titles','提交作品','Gửi tác phẩm'),T('Offer your titles','提交作品','Gửi tác phẩm'),'btn o',4)}</div>
   </div>
   <div class="art"><img src="{r}book.jpg" width="1536" height="1024" alt="{T('A golden river winds between moonlit mountains rising from an open book','翻开的书中，金色河流蜿蜒于月下群山之间','Dòng sông vàng uốn lượn giữa núi non dưới trăng, hiện lên từ trang sách mở')}"></div>
 </div></section>
 
 <section class="band routes" id="who"><div class="wrap">
-  <h2>{T('What do you need?','您需要什么？','Bạn đang cần gì?')}</h2>
+  <h2>{T('Where does your next story begin?','下一个好故事，从哪里开始？','Câu chuyện tiếp theo của bạn bắt đầu từ đâu?')}</h2>
   <div class="route">{''.join(f'<article><h3>{a}</h3><p>{b}</p>{ask(c,c,"",k)}</article>' for a,b,c,k in routes)}</div>
 </div></section>
 
@@ -192,24 +192,24 @@ def home(l):
   <div><b data-stat="titles">{TITLES}</b><span>{T('titles on our watch list','部作品列入关注书单','tác phẩm trong danh sách theo dõi')}</span></div>
   <div><b data-stat="markets">{MARKETS}</b><span>{T('source markets tracked','个来源市场','thị trường nguồn')}</span></div>
   <div><b>6</b><span>{T('collections to explore','个精选合集','tuyển tập để lựa chọn')}</span></div>
-  <div><b>{T('Worldwide','全球','Toàn cầu')}</b><span>{T('we work with partners around the world, in English, Chinese and Vietnamese','与世界各地伙伴合作，中、英、越三语沟通','làm việc với đối tác khắp nơi bằng tiếng Việt, Anh và Trung')}</span></div>
+  <div><b>{T('Worldwide','全球','Toàn cầu')}</b><span>{T('partners everywhere, in English, Chinese and Vietnamese','携手各地伙伴，中、英、越三语沟通','đồng hành cùng đối tác khắp nơi bằng tiếng Việt, Anh và Trung')}</span></div>
 </div></div>
 
 <section class="band shelfband" id="collections"><div class="wrap">
-  <div class="head"><h2>{T('Explore the collections','精选合集','Các tuyển tập')}</h2><p class="lead">{T('Pick one and we will send a shortlist with rights checked for your market.','选择一个合集，我们将按您的市场核查版权，并发送书单。','Chọn một tuyển tập, chúng tôi gửi danh mục đã kiểm tra bản quyền tại Việt Nam.')}</p></div>
+  <div class="head"><h2>{T('Six collections to get lost in','六个合集，总有一个让您入迷','Sáu tuyển tập, biết đâu có cuốn bạn đang tìm')}</h2><p class="lead">{T('Pick the one that speaks to you. We will send a shortlist with rights checked for your market.','选一个打动您的合集，我们会送上书单，并附上您所在市场的版权核查结果。','Chọn tuyển tập bạn thích, chúng tôi gửi danh mục kèm kết quả kiểm tra bản quyền tại Việt Nam.')}</p></div>
   <div class="cols">
 {covers}
   </div>
 </div></section>
 
 <section class="band how" id="services"><div class="wrap">
-  <h2>{T('Rights in both directions','版权双向流通','Bản quyền hai chiều')}</h2>
+  <h2>{T('Good stories travel both ways','好故事，双向而行','Chuyện hay đi cả hai chiều')}</h2>
   <div class="trio">{''.join(f'<article><h3>{h}</h3><p>{p}</p>{ask(a[0],a[0],"btn g",a[1])}'+(ask(b[0],b[0],'more',b[1]) if b else '')+'</article>' for h,p,a,b in doors)}</div>
   <ol class="steps slim" aria-label="{T('How digital distribution works','数字发行流程','Quy trình phân phối số')}">{''.join(f'<li><h3>{a}</h3></li>' for a in steps)}</ol>
 </div></section>
 
 <section class="band" id="protection"><div class="wrap qa">
-  <div><h2>{T('Digital rights protection','数字版权保护','Bảo vệ bản quyền số')}</h2><p class="lead">{T('For rights holders and licensees. Choose the services you need.','面向版权方与被授权方，按需选择服务。','Dành cho bên giữ quyền và bên được cấp quyền. Chọn đúng phần bạn cần.')}</p><div class="btns">{ask(protect,protect,'btn n',7)}</div></div>
+  <div><h2>{T('Digital rights protection, from release to renewal','数字版权保护，从上线到续约','Bảo vệ bản quyền số, từ phát hành đến gia hạn')}</h2><p class="lead">{T('You look after the stories, we look after the rights. For rights holders and licensees alike.','您专注好故事，版权交给我们守护。版权方与被授权方均可选用。','Bạn chăm chút câu chuyện, chúng tôi trông giữ bản quyền. Dành cho cả bên giữ quyền và bên được cấp quyền.')}</p><div class="btns">{ask(protect,protect,'btn n',7)}</div></div>
   <div class="rowlist">{items(guard)}</div>
 </div></section>
 
@@ -218,7 +218,7 @@ def home(l):
   <div class="why">{items(why)}</div>
 </div></section>
 
-{contact(l,'home',T('What are you looking for?','您在寻找什么？','Bạn đang tìm tác phẩm nào?'),T('Tell us the title, territory, language and format. We reply in English, Chinese or Vietnamese.','请告知作品、地区、语言与格式。我们以中文、英文或越南文回复。','Cho chúng tôi biết thể loại, định dạng và thời gian dự kiến phát hành.'),T('Send a request','提交需求','Gửi yêu cầu'),T('Digital rights enquiry','数字版权咨询','Yêu cầu bản quyền số'),T('Director, Rights &amp; Partnerships','版权与合作总监','Giám đốc Bản quyền &amp; Hợp tác'),EDU[l])}'''
+{contact(l,'home',T('Tell us the story you are looking for.','说说您在寻找的故事。','Kể chúng tôi nghe câu chuyện bạn đang tìm.'),T('A title, a territory, a format: a few lines are enough to start. We reply in English, Chinese or Vietnamese.','一部作品、一个地区、一种格式，几句话就能开始。我们以中文、英文或越南文回复。','Thể loại, định dạng, thời gian dự kiến: vài dòng là đủ để bắt đầu.'),T('Send a request','提交需求','Gửi yêu cầu'),T('Digital rights enquiry','数字版权咨询','Yêu cầu bản quyền số'),T('Director, Rights &amp; Partnerships','版权与合作总监','Giám đốc Bản quyền &amp; Hợp tác'),EDU[l])}'''
     nav=[(T('Collections','合集','Tuyển tập'),'#collections',''),(T('Services','服务','Dịch vụ'),'#services',''),(T('Protection','版权保护','Bảo vệ bản quyền'),'#protection',''),(T('Why us','合作优势','Vì sao chọn chúng tôi'),'#why',''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Title, author or collection','作品、作者或合集','Tác phẩm, tác giả hoặc thể loại'),T('Territory and language','目标地区与语言','Lãnh thổ và ngôn ngữ'),T('e.g. Vietnam · Vietnamese','例如：越南 · 越南文','Ví dụ: Việt Nam · tiếng Việt'),T('I would like to','我想','Nhu cầu'),
       T(['To be discussed','License ebooks for my platform','License audiobooks for my platform','License web novels for my platform','Distribute my titles in Vietnam','Distribute Vietnamese work abroad','Get a market report','Protect digital rights'],['待商议','为平台申请电子书授权','为平台申请有声书授权','为平台申请网络小说授权','在越南发行我的作品','在海外发行越南作品','获取市场报告','保护数字版权'],['Cần trao đổi thêm','Khai thác sách điện tử','Khai thác sách nói','Khai thác tiểu thuyết mạng','Phân phối tác phẩm của tôi tại Việt Nam','Phân phối tác phẩm Việt Nam ra quốc tế','Nhận báo cáo thị trường','Bảo vệ bản quyền số']),T('Tell us about your list, audience or timeline.','请介绍您的书目、受众或时间安排。','Danh mục, nhóm độc giả hoặc thời gian dự kiến.'))
@@ -433,7 +433,7 @@ def private(l):
 def entry(l):
     T=tr(l);r=root(l)
     rights=T('Digital Rights &amp; Content Licensing','数字版权与内容授权','Bản quyền số');inter=T('Interior Design &amp; Fit-out','室内设计与装修','Thiết kế &amp; thi công nội thất')
-    halves=[('home','book.jpg',(1536,1024),rights,T('Exclusive digital distribution of ebooks, audiobooks and web novels, licensed to platforms in Vietnam and worldwide.','电子书、有声书与网络小说的独家数字发行，授权越南及全球平台。','Phân phối số độc quyền sách điện tử, sách nói và tiểu thuyết mạng quốc tế, cấp quyền cho các đơn vị xuất bản và nền tảng nội dung số tại Việt Nam.'),T(['Inbound rights','Outbound rights','Market research'],['进入越南','走向海外','市场研究'],['Bản quyền vào Việt Nam','Bản quyền ra quốc tế','Nghiên cứu thị trường']),T('Explore digital rights','了解数字版权','Xem bản quyền số')),
+    halves=[('home','book.jpg',(1536,1024),rights,T('Exclusive digital distribution that carries ebooks, audiobooks and web novels to new readers, in Vietnam and worldwide.','独家数字发行，让电子书、有声书与网络小说遇见越南及全球的新读者。','Phân phối số độc quyền, đưa sách điện tử, sách nói và tiểu thuyết mạng quốc tế đến các nhà xuất bản và nền tảng tại Việt Nam.'),T(['Into Vietnam','Out to the world','Market research'],['走进越南','走向世界','市场研究'],['Bản quyền vào Việt Nam','Bản quyền ra thế giới','Nghiên cứu thị trường']),T('Explore digital rights','了解数字版权','Xem bản quyền số')),
       ('fit','home.jpg',(728,509),inter,T('High-end interiors, bespoke furniture and construction advice worldwide. Turnkey fit-out in Vietnam.','高端室内设计、定制家具与建设咨询面向全球，越南提供设计施工一体化服务。','Không gian cao cấp được thiết kế và thi công trọn gói, cùng nội thất đặt riêng và vật liệu tuyển chọn từ đối tác trong nước và quốc tế.'),T(['Offices','F&amp;B','Hotels','Retail','Homes'],['办公','餐饮','酒店','零售','住宅'],['Văn phòng','F&amp;B','Khách sạn','Cửa hàng','Nhà ở']),T('Explore interiors','了解室内设计','Xem nội thất'))]
     cards=''.join(f'''
     <a class="half" href="{r}{path(l,k)}"><img src="{r}{i}" width="{w}" height="{h}" alt=""><div><h2>{t}</h2><p>{d}</p><ul>{''.join(f'<li>{x}</li>' for x in tags)}</ul><b class="btn g">{b} →</b></div></a>''' for k,i,(w,h),t,d,tags,b in halves)
