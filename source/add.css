@@ -66,10 +66,10 @@ h2{text-wrap:balance}
 .person .chat a{display:block;margin:0;padding:0;color:#f1ece2;font-size:14px;font-weight:500;text-align:center}.chat img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:6px}
 /* Alignment */
 p,li,dd,figcaption{text-wrap:pretty}
-.stats span,.cols p,.why p,.scope p,.trio p,.steps p,.contact .say{text-wrap:balance}
+.stats span,.cols p,.why p,.scope p,.trio p,.steps p,.contact .say{text-wrap:pretty}
 .logo .lockup,footer img,.scope svg{margin-left:-5px}
 .cols article,.gallery article{display:flex;flex-direction:column;height:100%}.sleeve{display:flex;flex-direction:column;flex:1}.sleeve .ask{margin-top:auto;align-self:flex-start}
-.portfolio .gallery{margin:44px 0 0;gap:52px 30px}.portfolio .gallery article a{margin-top:auto;padding-top:14px;align-self:flex-start}.portfolio article p{max-width:none;text-wrap:balance}
+.portfolio .gallery{margin:44px 0 0;gap:52px 30px}.portfolio .gallery article a{margin-top:auto;padding-top:14px;align-self:flex-start}.portfolio article p{max-width:none;text-wrap:pretty}
 @media(min-width:961px){.gallery article:last-child:nth-child(odd){grid-column:1/-1}.gallery article:last-child:nth-child(odd) .tile img{aspect-ratio:2.1}}
 .contact .wrap{align-items:start}.contact h2{margin-top:-.12em}
 .person a{margin-top:18px;padding:0}.edu{margin:18px 0 0;border-top:1px solid #33477a}.edu div{display:grid;grid-template-columns:13em 1fr;gap:16px;border-bottom:1px solid #33477a;padding:11px 0;line-height:1.45}
@@ -79,7 +79,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 .switch{background:var(--night2);padding-inline:max(5vw,16px)}.switch .wrap{display:flex;gap:28px}.switch a{padding:9px 0 7px;font-size:13px;text-decoration:none;color:#b9c0d0;border-bottom:2px solid transparent}.switch a:hover{color:#fff}.switch [aria-current]{color:var(--gold);border-color:var(--gold)}
 .entry{background:#0e213a;color:#f1ece2;padding-block:clamp(36px,4vw,60px)}.entry h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1.1;letter-spacing:-.03em;margin:0}.entry h1 em{color:var(--gold)}.entry .lead{color:#c3cadb;margin:12px 0 0}
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.half{display:flex;flex-direction:column;background:#142c4b;border-radius:6px;overflow:hidden;text-decoration:none;color:inherit}.half img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover}
-.half>div{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}.half h2{font-size:clamp(28px,2.6vw,38px);margin:0}.half p{margin:8px 0 14px;color:#dcd6ca;text-wrap:balance}.half ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 22px;padding:0;font-size:14px;color:var(--gold)}.half .btn{margin-top:auto;align-self:flex-start}
+.half>div{display:flex;flex-direction:column;flex:1;padding:26px 28px 28px}.half h2{font-size:clamp(28px,2.6vw,38px);margin:0}.half p{margin:8px 0 14px;color:#dcd6ca;text-wrap:pretty}.half ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 22px;padding:0;font-size:14px;color:var(--gold)}.half .btn{margin-top:auto;align-self:flex-start}
 .half:hover{background:#1a3658}.half:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 :lang(zh-Hans) .entry h1{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,serif;letter-spacing:0;line-height:1.25}:lang(zh-Hans) .entry em{font-style:normal}
 @media(max-width:760px){.halves{grid-template-columns:1fr;gap:18px}.half>div{padding:20px}}
@@ -94,7 +94,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 .entry .eyebrow{color:var(--gold)}
 /* Rights: who we serve, protection */
 .route{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:40px}.route article{display:flex;flex-direction:column;border-top:2px solid #bc9b63;padding-top:18px}
-.route h3{font:20px/1.25 var(--serif)}.route p{color:var(--soft);margin:8px 0 18px;font-size:15px;text-wrap:balance}
+.route h3{font:20px/1.25 var(--serif)}.route p{color:var(--soft);margin:8px 0 18px;font-size:15px;text-wrap:pretty}
 .route a,.packs a{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:600;color:#704817;text-underline-offset:5px}
 @media(max-width:1100px){.route{grid-template-columns:repeat(3,1fr);gap:32px 24px}}@media(max-width:700px){.route{grid-template-columns:1fr;gap:20px}.route p{margin-bottom:10px}}
 .btn.n{background:#16293b;color:#fff}
@@ -127,7 +127,14 @@ p,li,dd,figcaption{text-wrap:pretty}
 .half p i{display:block;font:italic 20px/1.35 var(--serif);color:var(--gold);margin-bottom:8px}:lang(zh-Hans) .half p i{font-style:normal}
 /* Headlines: no word left alone on a line; Chinese breaks at punctuation */
 h1,h2,h3{text-wrap:balance}
-:lang(vi) .hero h1,:lang(vi) .space h1{font-size:clamp(33px,3.5vw,52px);line-height:1.18}
+:lang(vi) .hero h1,:lang(vi) .space h1{font-size:clamp(32px,3.05vw,50px);line-height:1.18}
 :lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) .wish span{word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:480px){:lang(vi) .entry h1{font-size:33px}}
 h1 br+em{display:block}:lang(zh-Hans) .aside{font-style:normal}
+/* Body text is justified and fills its column, so blocks line up on both sides */
+p:not(.eyebrow,.motive),.gift .lead,dd,figcaption{text-align:justify;text-wrap:pretty}
+:lang(en) p{hyphens:auto;hyphenate-limit-chars:7 3 3}
+:lang(zh-Hans) p{text-justify:inter-character}
+.why p,.say,.half p,.route p,.cols p,.scope p{max-width:none}
+.edu dd,.half p i{text-align:left}
+.scope p,.cols p,.steps p,.rowlist p,.txt p{text-wrap:wrap}
