@@ -1,4 +1,4 @@
-"""Builds the nine pages, style.css, site.js, sitemap.xml and robots.txt in site/. Run: python3 source/build.py
+"""Builds the twelve pages, the styles and scripts, sitemap.xml and robots.txt in site/. Run: python3 source/build.py
 
 Every text is written as T(English, Chinese, Vietnamese). The Vietnamese pages are written for
 customers in Vietnam, so they are not always a translation of the English.
@@ -14,10 +14,11 @@ MAIL='jetty@leap-apex.com'
 PHONE={'home':'0981 158 990','fit':'0935 535 696'} # call numbers: digital rights, interiors. WhatsApp and Zalo use the number in CHAT
 LANGS=('en','vi','zh')
 CODE={'en':'en','vi':'vi','zh':'zh-Hans'}
-SLUG={'entry':'index','home':'rights','fit':'interiors'}
+SLUG={'entry':'index','home':'rights','fit':'interiors','private':'private-collection'}
 def m(sub):return f'mailto:{MAIL}?subject={quote(sub)}'
-def tel(kind):return 'tel:+84'+PHONE[kind].replace(' ','')[1:]
-def shown(l,kind):return PHONE[kind] if l=='vi' else '+84 '+PHONE[kind][1:]
+def number(kind):return PHONE['fit' if kind=='private' else kind]
+def tel(kind):return 'tel:+84'+number(kind).replace(' ','')[1:]
+def shown(l,kind):return number(kind) if l=='vi' else '+84 '+number(kind)[1:]
 def tr(l):return lambda en,zh,vi:{'en':en,'zh':zh,'vi':vi}[l]
 def path(l,kind):return ('' if l=='en' else l+'/')+SLUG[kind]+'.html'
 def url(l,kind):return SITE+path(l,kind).removesuffix('.html').removesuffix('index')
@@ -32,8 +33,9 @@ TITLES,MARKETS=STATS['titles'],STATS['markets']
 CHAT={'whatsapp':('WhatsApp','https://wa.me/84981158990'),'wechat':('WeChat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4'),'zalo':('Zalo','https://zalo.me/0981158990')}
 CHAT_ORDER={'en':('whatsapp','wechat','zalo'),'zh':('wechat','whatsapp','zalo'),'vi':('zalo','whatsapp','wechat')}
 
-def page(l,kind,title,desc,img,wh,nav,body,form):
-    T=tr(l);r=root(l);F=form
+PRIVATE=lambda T:T('Private Collection','私藏系列','Private Collection')
+def page(l,kind,title,desc,img,wh,nav,body,form,fields='',dialogs='',scripts=''):
+    T=tr(l);r=root(l);F=form;name='private-collection' if kind=='private' else 'enquiry'
     link=lambda k,lang=l:r+path(lang,k)
     langs=''.join(f'<a href="{link(kind,x)}" lang="{CODE[x]}" hreflang="{CODE[x]}"{" aria-current="+chr(34)+"true"+chr(34) if x==l else ""}>{t}</a>' for x,t in (('en','EN'),('vi','VI'),('zh','中文')))
     fonts={'en':'family=Inter:wght@400;500;600','vi':'family=Gelasio:ital@0;1&family=Inter:wght@400;500;600'}.get(l)
@@ -42,7 +44,7 @@ def page(l,kind,title,desc,img,wh,nav,body,form):
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
 '''
     alternates='\n'.join(f'<link rel="alternate" hreflang="{c}" href="{url(x,kind)}">' for c,x in [(CODE[x],x) for x in LANGS]+[('x-default','en')])
-    tabs='' if kind=='entry' else f'<div class="switch"><div class="wrap" role="navigation" aria-label="{T("Services","业务","Dịch vụ")}">'+''.join(f'<a href="{link(k)}"{" aria-current="+chr(34)+"page"+chr(34) if k==kind else ""}>{t}</a>' for k,t in (('home',T('Digital rights','数字版权','Bản quyền số')),('fit',T('Interiors','室内设计','Nội thất'))))+'</div></div>\n'
+    tabs='' if kind=='entry' else f'<div class="switch"><div class="wrap" role="navigation" aria-label="{T("Services","业务","Dịch vụ")}">'+''.join(f'<a href="{link(k)}"{" aria-current="+chr(34)+"page"+chr(34) if k==kind else ""}>{t}</a>' for k,t in (('home',T('Digital rights','数字版权','Bản quyền số')),('fit',T('Interiors','室内设计','Nội thất')),('private',PRIVATE(T))))+'</div></div>\n'
     links='\n      '.join(f'<a{" class="+chr(34)+c+chr(34) if c else ""} href="{h}">{t}</a>' for t,h,c in nav)
     dock='' if l!='vi' else f'''<div class="dock">{f'<a href="{tel("home")}">Gọi bản quyền</a><a href="{tel("fit")}">Gọi nội thất</a>' if kind=='entry' else f'<a href="{tel(kind)}">Gọi ngay</a><a href="{CHAT["zalo"][1]}">Zalo</a>'}<a href="#contact">Gửi yêu cầu</a></div>
 '''
@@ -66,7 +68,8 @@ def page(l,kind,title,desc,img,wh,nav,body,form):
 <meta property="og:image:height" content="{wh[1]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{r}favicon.svg">
-{fonts}<link rel="stylesheet" href="{r}style.css">
+{fonts}<link rel="stylesheet" href="{r}style.css">{f"""
+<link rel="stylesheet" href="{r}collection.css">""" if kind=='private' else ''}
 </head>
 <body>
 
@@ -94,22 +97,22 @@ def page(l,kind,title,desc,img,wh,nav,body,form):
 </footer>
 
 {dock}<dialog class="sheet" aria-labelledby="subject" id="enquiry">
-<form id="request" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="website" data-sending="{T('Sending…','正在发送…','Đang gửi…')}" data-sent="{T('Thank you. We have your request and will reply to the contact you gave.','谢谢！我们已收到您的需求，将通过您留下的联系方式回复。','Cảm ơn bạn. Chúng tôi đã nhận được yêu cầu và sẽ trả lời qua thông tin liên hệ bạn để lại.')}" data-failed="{T('The form could not be sent. Please use the email button below.','发送失败，请使用下方的邮件按钮。','Chưa gửi được. Bạn vui lòng dùng nút gửi email bên dưới.')}"><button type="button" class="close" aria-label="{T('Close','关闭','Đóng')}">×</button>
+<form id="request" name="{name}" method="POST" data-netlify="true" netlify-honeypot="website" data-sending="{T('Sending…','正在发送…','Đang gửi…')}" data-sent="{T('Thank you. We have your request and will reply to the contact you gave.','谢谢！我们已收到您的需求，将通过您留下的联系方式回复。','Cảm ơn bạn. Chúng tôi đã nhận được yêu cầu và sẽ trả lời qua thông tin liên hệ bạn để lại.')}" data-failed="{T('The form could not be sent. Please use the email button below.','发送失败，请使用下方的邮件按钮。','Chưa gửi được. Bạn vui lòng dùng nút gửi email bên dưới.')}"><button type="button" class="close" aria-label="{T('Close','关闭','Đóng')}">×</button>
 <p class="eyebrow">LEAP APEX · {T('Enquiry','咨询','Yêu cầu')}</p><h2 id="subject"></h2>
-<input type="hidden" name="form-name" value="enquiry"><input type="hidden" name="subject"><input type="hidden" name="language" value="{l}">
+<input type="hidden" name="form-name" value="{name}"><input type="hidden" name="subject"><input type="hidden" name="language" value="{l}">
 <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <div class="fields">
 <label><span>{T('Your name','您的姓名','Họ tên')}</span><input name="name" autocomplete="name" maxlength="100" required></label>
 <label><span>{T('Email or phone','邮箱或电话','Số điện thoại / Zalo hoặc email')}</span><input name="contact" maxlength="120" required></label>
-<label><span>{F[0]}</span><input name="title" maxlength="120"></label>
+{fields or f'<label><span>{F[0]}</span><input name="title" maxlength="120"></label>'}
 <label><span>{F[1]}</span><input name="market" placeholder="{F[2]}" maxlength="100"></label>
 </div>
-<label><span>{F[3]}</span><select name="medium">{''.join(f'<option>{o}</option>' for o in F[4])}</select></label>
+<label{' hidden' if kind=='private' else ''}><span>{F[3]}</span><select name="medium">{''.join(f'<option>{o}</option>' for o in F[4])}</select></label>
 <label><span>{T('Message','留言','Nội dung')}</span><textarea name="message" maxlength="1500" rows="3" placeholder="{F[5]}"></textarea></label>
 <button type="submit">{T('Send request','发送需求','Gửi yêu cầu')}</button> <button class="secondary" type="button" id="bymail">{T('Send by email instead','改用邮件发送','Gửi bằng email')} ↗</button>
 <small role="status" id="status">{T('We use these details only to answer your request.','您的信息仅用于回复本次咨询。','Thông tin này chỉ dùng để trả lời yêu cầu của bạn.')}</small></form></dialog>
-{'<dialog id="photo"><button type="button" aria-label="'+T('Close image','关闭图片','Đóng ảnh')+'">×</button><p></p><div></div></dialog>' if kind=='fit' else ''}
-<script src="{r}site.js"></script>
+{'<dialog id="photo"><button type="button" aria-label="'+T('Close image','关闭图片','Đóng ảnh')+'">×</button><p></p><div></div></dialog>' if kind=='fit' else ''}{dialogs}
+{scripts}<script src="{r}site.js"></script>
 </body>
 </html>
 '''
@@ -270,7 +273,7 @@ def fit(l):
   <div><p class="eyebrow">{T('Hong Kong &amp; Vietnam · Worldwide','香港与越南 · 面向全球','LEAP APEX Interiors')}</p><h1>{T('Interior design','室内设计','Thiết kế, thi công')}<br><em>{T('&amp; fit-out.','与装修施工','cải tạo nội thất.')}</em></h1>
     <p class="lead">{T('We design high-end workplaces, venues and homes worldwide. In Vietnam, we also renovate and build them, from site survey to final walkthrough.','面向全球，设计高端办公、商业与居住空间。在越南，我们还负责改造施工，从现场勘测到最终验收。','Thiết kế và thi công trọn gói không gian cao cấp cho doanh nghiệp, nhà hàng, khách sạn và nhà ở, từ khảo sát đến nghiệm thu.')}</p>
     <div class="btns">{ask(survey,T('Book a site survey','预约勘测','Đăng ký khảo sát'),'btn',1)}<a class="btn o" href="#packages">{T('See the services','查看服务','Xem gói dịch vụ')} ↓</a></div></div>
-  <figure><img src="{r}home.jpg" width="728" height="509" alt="{T('Sunlit apartment with custom timber shelving','阳光公寓与定制木质书架','Căn hộ nhiều nắng với kệ gỗ đóng riêng')}"><figcaption>{T('Living room concept','客厅概念','Ý tưởng phòng khách')}</figcaption></figure>
+  <figure><img src="{r}rooms/chairman-2.jpg" width="1200" height="800" alt="{T('Walnut reception room with a long table and a lit wine wall','胡桃木会客厅，配长桌与灯光酒墙','Phòng tiếp khách gỗ óc chó với bàn dài và tường rượu có đèn')}"><figcaption>{T('Reception room concept','会客厅概念','Ý tưởng phòng tiếp khách')}</figcaption></figure>
 </div></section>
 
 <section class="band" id="spaces"><div class="wrap">
@@ -301,6 +304,8 @@ def fit(l):
   </div>
 </div></section>
 
+{private_band(l)}
+
 <section class="band refs" id="references"><div class="wrap">
   <h2>{T('The mood we work towards','我们追求的空间氛围','Tinh thần không gian chúng tôi hướng tới')}</h2>
   <p class="lead">{T('Reference interiors in China with the same warm timber and soft light.','中国实景参考：同样温润的木色与柔和光线。','Ảnh tham khảo tại Trung Quốc, cùng tông gỗ ấm và ánh sáng dịu.')}</p>
@@ -321,13 +326,115 @@ def fit(l):
     nav=[(T('Spaces','空间类型','Công trình'),'#spaces',''),(T('Services','服务','Gói dịch vụ'),'#packages',''),(T('Bespoke','定制家具','Đặt riêng'),'#bespoke',''),(T('Concepts','概念方案','Ý tưởng'),'#portfolio',''),(T('Process','流程','Quy trình'),'#delivery',''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Type of space and location','空间类型与地点','Loại công trình và địa điểm'),T('Approximate floor area','大致面积','Diện tích'),T('e.g. 150 m²','例如：150 m²','Ví dụ: 150 m²'),T('Service','服务','Gói dịch vụ'),
       T(['To be discussed','Survey and renovation advice','Interior design','Full renovation','Bespoke furniture and China sourcing','Foshan workshop visit','Construction advice'],['待商议','勘测与改造咨询','室内设计','整体改造施工','定制家具与中国采购','佛山工厂参观','建设咨询'],['Cần tư vấn thêm','Khảo sát và tư vấn cải tạo','Thiết kế nội thất','Thi công cải tạo trọn gói','Nội thất đặt riêng và nguồn hàng Trung Quốc','Tham quan xưởng Phật Sơn','Tư vấn xây dựng']),T('Describe the space, budget and target date.','请描述空间、预算与目标日期。','Hiện trạng, ngân sách dự kiến và thời gian mong muốn.'))
-    page(l,'fit',T('Interior Design Worldwide, Renovation in Vietnam | LEAP APEX','全球室内设计，越南改造施工 | LEAP APEX 越极','Thiết kế & thi công cải tạo nội thất trọn gói | LEAP APEX'),T('Interior design, bespoke furniture and construction advice worldwide, with full renovation and fit-out in Vietnam.','面向全球提供室内设计、定制家具与建设咨询，在越南承接整体改造与装修施工。','Khảo sát, thiết kế và thi công cải tạo nội thất trọn gói cho văn phòng, nhà hàng, café, khách sạn, showroom và nhà ở. Nội thất đặt riêng tại Phật Sơn.'),'home.jpg',(728,509),nav,body,form)
+    page(l,'fit',T('Interior Design Worldwide, Renovation in Vietnam | LEAP APEX','全球室内设计，越南改造施工 | LEAP APEX 越极','Thiết kế & thi công cải tạo nội thất trọn gói | LEAP APEX'),T('Interior design, bespoke furniture and construction advice worldwide, with full renovation and fit-out in Vietnam.','面向全球提供室内设计、定制家具与建设咨询，在越南承接整体改造与装修施工。','Khảo sát, thiết kế và thi công cải tạo nội thất trọn gói cho văn phòng, nhà hàng, café, khách sạn, showroom và nhà ở. Nội thất đặt riêng tại Phật Sơn.'),'rooms/chairman-2.jpg',(1200,800),nav,body,form)
+
+def private_band(l):
+    """The way into the Private Collection from the shared home page and the interiors page."""
+    T=tr(l);r=root(l);to=r+path(l,'private')
+    rooms=[('library',T('The Private Library','私人书房','Thư phòng')),('vault',T("The Collector's Vault",'珍藏室','Phòng sưu tầm')),('sunday',T('The Sunday House','周日之家','Ngôi nhà ngày Chủ nhật'))]
+    return f'''<section class="band pcband" id="private"><div class="wrap">
+  <div><p class="eyebrow">{T('Private Collection','私藏系列','Private Collection')}</p><h2>{T('What if a room could tell your story?','如果房间会讲述您的故事？','Nếu căn phòng kể được câu chuyện của bạn?')}</h2>
+    <p class="lead">{T('Twelve rooms and one signature piece, each made personal to you.','十二个房间，一件孤品家具，皆可为您专属定制。','Mười hai căn phòng và một món đồ độc bản, tất cả đều có thể làm riêng cho bạn.')}</p>
+    <div class="btns"><a class="btn g" href="{to}">{T('Explore the collection','浏览私藏系列','Khám phá bộ sưu tập')} →</a></div></div>
+  <div class="pcrow">{''.join(f'<a href="{to}#{i}"><img src="{r}rooms/{i}.jpg" width="1200" height="800" loading="lazy" alt=""><span>{n}</span></a>' for i,n in rooms)}</div>
+</div></section>'''
+
+def private(l):
+    """Rooms, choices and the saved collection are drawn by collection.js. Its text for vi and zh is in collection-<language>.js."""
+    T=tr(l);r=root(l);talk=T('Talk to a designer','咨询设计师','Trò chuyện với nhà thiết kế');close=T('Close','关闭','Đóng')
+    concept=T('Concept','概念','Ý tưởng')
+    see=T([('Cases for your bags','Every bag size, and room to grow'),('Beautiful light','Light that will not fade leather'),('A watch cabinet','How you wear them, and security'),('A dressing room','Your height, reach and daily routine')],
+      [('陈列包袋的展柜','每只包的尺寸，以及日后添置的余地'),('动人的灯光','不会使皮革褪色的光源'),('腕表柜','您的佩戴习惯与安全需求'),('更衣室','您的身高、动线与日常习惯')],
+      [('Tủ trưng bày túi xách','Kích thước từng chiếc túi và chỗ cho những chiếc sau này'),('Ánh sáng đẹp','Loại ánh sáng không làm phai màu da'),('Tủ đồng hồ','Thói quen đeo và mức độ an toàn'),('Phòng thay đồ','Chiều cao, tầm với và nếp sinh hoạt mỗi ngày')])
+    trio=[(T('Gifts','礼物','Quà tặng'),T('A room as a gift','以房间为礼','Tặng một căn phòng'),T('What would you give someone who already has everything?','送什么给一个什么都不缺的人？','Tặng gì cho người đã có tất cả?'),T('Bespoke gift','定制礼物','Quà tặng đặt riêng'),T('Plan a gift','筹备礼物','Chuẩn bị món quà'),3),
+      (T('Signature pieces','孤品家具','Món đồ độc bản'),T('Start with one piece','从一件家具开始','Bắt đầu từ một món đồ'),T('Designed once, for you, with its own number.','只为您设计一次，附专属编号。','Chỉ thiết kế một lần, cho bạn, có số hiệu riêng.'),T('Signature piece','孤品家具','Món đồ độc bản'),T('Design a piece','设计一件家具','Thiết kế một món đồ'),2),
+      (T('Bring it home','带回家','Mang về nhà'),T('A place you loved','难忘的地方','Một nơi bạn từng yêu'),T('Some places stay with you. What if you could bring that feeling home?','有些地方让人念念不忘。何不把那份感觉带回家？','Có những nơi ở lại mãi trong lòng. Nếu mang được cảm giác ấy về nhà thì sao?'),T('Bring it home','带回家','Mang về nhà'),T('Tell us about the place','说说那个地方','Kể cho chúng tôi về nơi ấy'),1)]
+    steps=T([('Your identity','Discover your world','Your story, your people, the occasion.'),('Our imagination','Create the concept','Your story becomes a concept and a brief.'),('Your design','Design every detail','3D views, drawings, materials in your hand.'),('Brought to life','Select the makers','The right workshops. Visit them in Foshan.'),('Brought to life','Bring it to life','We oversee the making, down to the last detail.')],
+      [('您的故事','走进您的世界','您的故事、您的家人、您的重要时刻。'),('我们的想象','形成概念','将故事化为设计概念与任务书。'),('您的设计','推敲每处细节','三维效果、图纸，以及可亲手触摸的材料。'),('付诸实现','甄选工坊','选择合适的工坊，可前往佛山参观。'),('付诸实现','成就作品','我们全程监督制作，直至最后一处细节。')],
+      [('Câu chuyện của bạn','Tìm hiểu thế giới của bạn','Câu chuyện, người thân và dịp đặc biệt.'),('Trí tưởng tượng của chúng tôi','Dựng ý tưởng','Câu chuyện thành ý tưởng và bản đề bài thiết kế.'),('Thiết kế của bạn','Chăm chút từng chi tiết','Phối cảnh 3D, bản vẽ, vật liệu cầm tận tay.'),('Thành hình','Chọn xưởng chế tác','Đúng xưởng, đúng tay nghề. Bạn có thể đến thăm tại Phật Sơn.'),('Thành hình','Hoàn thiện tác phẩm','Chúng tôi giám sát quá trình chế tác đến chi tiết cuối cùng.')])
+    body=f'''<section class="band pc-hero" id="top"><div class="wrap">
+  <div><p class="eyebrow">{T('The Art of Personal Living','私享生活的艺术','Nghệ thuật sống riêng')}</p>
+    <h1>{T('What if a room<br><em>could tell your story?</em>','如果房间<br><em>会讲述您的故事？</em>','Nếu căn phòng<br><em>kể được câu chuyện của bạn?</em>')}</h1>
+    <p class="lead">{T('Your passions. Your memories. Your little indulgences. We turn them into spaces and pieces that could only belong to you.','您的热爱，您的回忆，您的小小嗜好。我们将其化为只属于您的空间与家具。','Đam mê, ký ức và những sở thích nho nhỏ. Chúng tôi biến tất cả thành không gian và món đồ chỉ có thể là của bạn.')}</p>
+    <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','浏览系列','Khám phá bộ sưu tập')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
+  <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Câu lạc bộ riêng với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Câu lạc bộ riêng')} · {concept}</figcaption></figure>
+</div></section>
+
+<section class="band" id="wish"><div class="wrap">
+  <h2>{T('What would you love to have more of?','您希望生活中多一些什么？','Bạn muốn có thêm điều gì?')}</h2>
+  <p class="lead">{T('Pick one or more. We will put together a collection for you.','选择一项或多项，我们为您搭配专属系列。','Chọn một hoặc nhiều mục, chúng tôi gợi ý bộ sưu tập hợp với bạn.')}</p>
+  <div class="wishes" id="wishes" role="group" aria-label="{T('What you would love to have more of','您希望多一些什么','Điều bạn muốn có thêm')}"></div>
+  <div class="foryou" id="foryou" hidden aria-live="polite">
+    <h2>{T('Your private collection','您的私藏系列','Bộ sưu tập gợi ý cho bạn')}</h2>
+    <p class="lead"><em>{T('Inspired by the moments you want more of.','灵感来自您向往的时刻。','Lấy cảm hứng từ những khoảnh khắc bạn mong có thêm.')}</em></p>
+    <div class="gal" id="picks"></div>
+    <p><a href="#gallery" class="more">{T('Explore all thirteen collections','浏览全部十三个系列','Xem cả mười ba bộ sưu tập')} ↓</a></p>
+  </div>
+</div></section>
+
+<section class="band" id="gallery" style="padding-top:0"><div class="wrap">
+  <h2>{T('A room you never knew you wanted. <em class="until">Until now.</em>','从未想过的房间，<em class="until">直到此刻。</em>','Căn phòng bạn chưa từng nghĩ mình muốn. <em class="until">Cho đến lúc này.</em>')}</h2>
+  <p class="lead">{T('Thirteen collections, each with its own mood. Fall for one, and we create your version.','十三个系列，各有情调。看中哪一个，我们便为您打造专属版本。','Mười ba bộ sưu tập, mỗi bộ một sắc thái. Bạn phải lòng căn nào, chúng tôi làm phiên bản của riêng bạn.')}</p>
+  <div class="gal" id="gal"></div>
+  <p class="note">{T('All room images are design concepts, not completed projects.','所有房间图片均为设计概念，并非已完工项目。','Hình ảnh các căn phòng là ý tưởng thiết kế, không phải công trình đã hoàn thành.')}</p>
+</div></section>
+
+<section class="band shelfband" id="thinking"><div class="wrap"><div class="think">
+  <div><p class="motive">{T('The thinking behind the design','设计背后的思考','Suy nghĩ đằng sau thiết kế')}</p>
+    <h2>{T('We study how you live before we draw a line.','落笔之前，先了解您的生活。','Tìm hiểu cách bạn sống rồi mới đặt bút vẽ.')}</h2>
+    <p class="lead">{T('What you love, and what could work better. Then we write the brief your space deserves.','您喜爱什么，哪里还能更好。然后，为您的空间写下应有的设计任务书。','Điều bạn yêu thích, điều còn có thể tốt hơn. Từ đó chúng tôi viết đề bài xứng với không gian của bạn.')}</p></div>
+  <div class="tbl"><p class="cap">{T("Example: The Collector's Vault",'示例：珍藏室','Ví dụ: Phòng sưu tầm')}</p>
+    <table><thead><tr><th>{T('What you see','您看到的','Điều bạn thấy')}</th><th>{T('What we study and design','我们研究与设计的','Điều chúng tôi nghiên cứu và thiết kế')}</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in see)}</tbody></table></div>
+</div></div></section>
+
+<section class="band" id="gifts"><div class="wrap"><div class="pc-trio">
+  {''.join(f'<article><p class="motive">{a}</p><h3>{h}</h3><blockquote>{q}</blockquote>{ask(s,b,"",k)}</article>' for a,h,q,s,b,k in trio)}
+</div></div></section>
+
+<section class="band bespoke" id="journey"><div class="wrap">
+  <figure><img src="{r}bespoke.jpg" width="1500" height="1000" loading="lazy" alt="{T('Furniture sketches with timber, stone, leather and fabric samples','家具草图与木材、石材、皮革、布料样品','Bản phác đồ nội thất cùng mẫu gỗ, đá, da và vải')}"><figcaption>{T('Bespoke furniture concept','定制家具概念','Ý tưởng nội thất đặt riêng')}</figcaption></figure>
+  <div><h2>{T('Inspired by you. Created by us. Uniquely yours.','源于您，成于我们，只属于您。','Cảm hứng từ bạn. Chúng tôi tạo nên. Chỉ riêng bạn có.')}</h2>
+    <ol class="bes">{''.join(f'<li><span class="pill">{a}</span><h3>{h}</h3><p>{p}</p></li>' for a,h,p in steps)}</ol>
+    <div class="btns">{ask(T('Foshan workshop visit','佛山工厂参观','Tham quan xưởng Phật Sơn'),T('Plan a workshop visit','预约参观工厂','Hẹn tham quan xưởng'),'btn g',4)}</div></div>
+</div></section>
+
+{contact(l,'private',T('Which room did you fall for?','哪个房间让您心动？','Bạn phải lòng căn phòng nào?'),T('Tell us the room, where you live and what you love. We reply in English, Chinese or Vietnamese.','请告诉我们您喜欢的房间、所在城市与您的喜好。我们以中文、英文或越南文回复。','Cho chúng tôi biết căn phòng bạn thích, nơi bạn sống và điều bạn yêu.'),talk,talk,T('Private consultations','私人咨询','Tư vấn riêng'))}'''
+    dialogs=f'''
+<dialog class="mine-d" id="mine" aria-labelledby="mineh"><div class="mine-wrap">
+<div class="mine-img"><img id="mineimg" alt=""></div>
+<form id="mineform" class="mine-f"><button type="button" class="close" aria-label="{close}">×</button>
+<p class="eyebrow" id="minestep"></p><h2 id="mineh"></h2><p class="mine-sub"><em>{T("Let's make it unmistakably yours.",'让它带上您的印记。','Cùng biến nơi này thành của riêng bạn.')}</em></p>
+<fieldset class="step" data-s="1"><legend id="whoq"></legend><div class="opts" data-q="for"></div></fieldset>
+<fieldset class="step" data-s="2"><div id="scopebox"><p class="sublegend">{T('How much would you like us to create?','希望我们打造到什么程度？','Bạn muốn chúng tôi thực hiện đến đâu?')}</p><div class="opts" data-q="scope"></div></div>
+<div id="piecebox" hidden><p class="sublegend">{T('Which piece?','哪一件？','Món đồ nào?')}</p><div class="opts" data-q="piece"></div></div>
+<p class="sublegend" id="changeq">{T('What would make it yours?','哪些细节让它专属于您？','Chi tiết nào sẽ làm nên dấu ấn riêng?')}</p><div class="opts" data-q="change" data-multi="1"></div></fieldset>
+<fieldset class="step" data-s="3"><legend>{T('Choose your atmosphere','选择您喜欢的氛围','Chọn phong cách bạn thích')}</legend><div class="opts" data-q="style"></div></fieldset>
+<div class="step" data-s="4"><div class="dcard" id="dcard"></div>
+<details class="spec"><summary>{T('Your choices','您的选择','Những gì bạn đã chọn')}</summary><ul class="summary" id="summary"></ul></details>
+<p class="cta-row"><button type="button" id="savemine" class="ghost"></button></p></div>
+<div class="navrow"><button type="button" id="back" class="ghost">{T('Back','上一步','Quay lại')}</button><button type="button" id="next">{T('Next','下一步','Tiếp theo')}</button><button type="submit" id="finish">{T('Bring this idea to life','让构想成真','Biến ý tưởng thành thật')} →</button></div>
+<a id="minego" hidden href="{m(T('Make it mine','为我定制','Làm riêng cho tôi'))}" data-pick="1">→</a>
+</form></div></dialog>
+<dialog class="lb" id="lb" aria-label="{concept}"><button type="button" class="close" aria-label="{close}">×</button><img id="lbimg" alt=""><p id="lbcap"></p><button type="button" class="lbn" id="lbprev" aria-label="{T('Previous image','上一张','Ảnh trước')}">‹</button><button type="button" class="lbn" id="lbnext" aria-label="{T('Next image','下一张','Ảnh sau')}">›</button></dialog>
+<button type="button" class="mybar" id="mybar" hidden>♡ {T('My collection','我的私藏','Bộ sưu tập của tôi')} <b id="mycount">0</b></button>
+<dialog class="sheet" id="my" aria-labelledby="myh"><button type="button" class="close" aria-label="{close}">×</button>
+<p class="eyebrow">{PRIVATE(T)}</p><h2 id="myh">{T('Your collection','您的私藏','Bộ sưu tập của bạn')}</h2><div id="mylist" class="mylist"></div>
+<p class="mine-sub" id="mytag"></p>
+<p class="cta-row"><button type="button" id="myshare" class="ghost">{T('Share with someone','分享给他人','Chia sẻ')}</button><button type="button" id="myask">{T('Request a private consultation','预约私人咨询','Đặt lịch tư vấn riêng')}</button></p><small id="mystatus" role="status"></small>
+</dialog>'''
+    fields=''.join(f'<input type="hidden" name="{n}">' for n in 'title lead_ref collection_id design_style scope utm_source utm_campaign utm_content ad_market first_source first_campaign first_content'.split())
+    scripts=(f'<script src="{r}collection-{l}.js"></script>\n' if l!='en' else '')+f'<script src="{r}collection.js"></script>\n'
+    nav=[(T('The rooms','房间','Các căn phòng'),'#wish',''),(T('Our thinking','设计思考','Cách nghĩ'),'#thinking',''),(T('Gifts','礼物','Quà tặng'),'#gifts',''),(T('Design journey','设计历程','Hành trình'),'#journey',''),(T('Talk to a designer','咨询设计师','Gặp nhà thiết kế'),'#contact','cta')]
+    # The order of the hidden service list is MEDIUM in collection.js
+    form=('',T('Where is the project? City or province','项目所在城市或省份','Công trình ở đâu? Tỉnh hoặc thành phố'),T('e.g. Singapore','例如：上海','Ví dụ: Thủ Đức, TP. Hồ Chí Minh'),T('Service','服务','Dịch vụ'),
+      T(['Talk to a designer','Private space','Signature piece','Bespoke gift','Foshan workshop visit'],['咨询设计师','私人空间','孤品家具','定制礼物','佛山工厂参观'],['Trò chuyện với nhà thiết kế','Không gian riêng','Món đồ độc bản','Quà tặng đặt riêng','Tham quan xưởng Phật Sơn']),T('Tell us about the room, the piece or the place you have in mind, and your date.','说说您心中的房间、家具或地方，以及期望的时间。','Kể về căn phòng, món đồ hoặc nơi bạn đang nghĩ tới, và thời gian mong muốn.'))
+    page(l,'private',T('Private Collection | LEAP APEX','私藏系列 | LEAP APEX 越极','Private Collection: không gian và nội thất đặt riêng | LEAP APEX'),T('LEAP APEX Private Collection: rooms created around who you are, fully designed, then brought to life with trusted makers.','LEAP APEX 私藏系列：以您为灵感的房间与家具，从设计到制作，由可信赖的工坊完成。','Private Collection của LEAP APEX: những căn phòng, món đồ và quà tặng thiết kế theo câu chuyện của bạn, do các xưởng uy tín chế tác.'),'rooms/hero.jpg',(1536,1024),nav,body,form,fields,dialogs,scripts)
 
 def entry(l):
     T=tr(l);r=root(l)
     rights=T('Digital Rights &amp; Content Licensing','数字版权与内容授权','Bản quyền số');inter=T('Interior Design &amp; Fit-out','室内设计与装修','Thiết kế &amp; thi công nội thất')
     halves=[('home','book.jpg',(1536,1024),rights,T('Exclusive digital distribution of ebooks, audiobooks and web novels, licensed to platforms in Vietnam and worldwide.','电子书、有声书与网络小说的独家数字发行，授权越南及全球平台。','Phân phối số độc quyền sách điện tử, sách nói và tiểu thuyết mạng quốc tế, cấp quyền cho các đơn vị xuất bản và nền tảng nội dung số tại Việt Nam.'),T(['Inbound rights','Outbound rights','Market research'],['进入越南','走向海外','市场研究'],['Bản quyền vào Việt Nam','Bản quyền ra quốc tế','Nghiên cứu thị trường']),T('Explore digital rights','了解数字版权','Xem bản quyền số')),
-      ('fit','home.jpg',(728,509),inter,T('Design, bespoke furniture and construction advice worldwide. Full renovation in Vietnam.','设计、定制家具与建设咨询面向全球，整体改造立足越南。','Cải tạo không gian, thiết kế và thi công trọn gói, cung cấp nội thất đặt riêng cùng giải pháp vật liệu từ mạng lưới đối tác trong nước và quốc tế.'),T(['Offices','F&amp;B','Hotels','Retail','Homes'],['办公','餐饮','酒店','零售','住宅'],['Văn phòng','F&amp;B','Khách sạn','Cửa hàng','Nhà ở']),T('Explore interiors','了解室内设计','Xem nội thất'))]
+      ('fit','rooms/chairman-2.jpg',(1200,800),inter,T('Design, bespoke furniture and construction advice worldwide. Full renovation in Vietnam.','设计、定制家具与建设咨询面向全球，整体改造立足越南。','Cải tạo không gian, thiết kế và thi công trọn gói, cung cấp nội thất đặt riêng cùng giải pháp vật liệu từ mạng lưới đối tác trong nước và quốc tế.'),T(['Offices','F&amp;B','Hotels','Retail','Homes'],['办公','餐饮','酒店','零售','住宅'],['Văn phòng','F&amp;B','Khách sạn','Cửa hàng','Nhà ở']),T('Explore interiors','了解室内设计','Xem nội thất'))]
     cards=''.join(f'''
     <a class="half" href="{r}{path(l,k)}"><img src="{r}{i}" width="{w}" height="{h}" alt=""><div><h2>{t}</h2><p>{d}</p><ul>{''.join(f'<li>{x}</li>' for x in tags)}</ul><b class="btn g">{b} →</b></div></a>''' for k,i,(w,h),t,d,tags,b in halves)
     body=f'''<section class="band entry" id="top"><div class="wrap">
@@ -338,15 +445,17 @@ def entry(l):
   </div>
 </div></section>
 
+{private_band(l)}
+
 {contact(l,'entry',T('How can we help?','我们能为您做什么？','Bạn cần hỗ trợ gì?'),T('Tell us about your title or your space. We reply in English, Chinese or Vietnamese.','说说您的作品或空间。我们以中文、英文或越南文回复。','Kể cho chúng tôi về tác phẩm hoặc không gian của bạn.'),T('Send a request','提交需求','Gửi yêu cầu'),T('General enquiry','综合咨询','Yêu cầu tư vấn'),T('Digital rights · Interiors','数字版权 · 室内设计','Bản quyền số · Nội thất'))}'''
-    nav=[(rights,r+path(l,'home'),''),(inter,r+path(l,'fit'),''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
+    nav=[(T('Digital rights','数字版权','Bản quyền số'),r+path(l,'home'),''),(T('Interiors','室内设计','Nội thất'),r+path(l,'fit'),''),(PRIVATE(T),r+path(l,'private'),''),(T('Get in touch','联系我们','Liên hệ'),'#contact','cta')]
     form=(T('Title or project','作品或项目','Tác phẩm hoặc công trình'),T('Market or location','市场或地点','Thị trường hoặc địa điểm'),T('e.g. Vietnam','例如：越南','Ví dụ: Hà Nội'),T('Service','业务','Dịch vụ'),
       T(['To be discussed','Digital rights','Market research','Interior design and fit-out','Bespoke furniture','Construction advice'],['待商议','数字版权','市场研究','室内设计与装修','定制家具','建设咨询'],['Cần tư vấn thêm','Bản quyền số','Nghiên cứu thị trường','Thiết kế và thi công nội thất','Nội thất đặt riêng','Tư vấn xây dựng']),T('Tell us what you need and when.','请说明您的需求与时间。','Bạn cần gì và khi nào cần.'))
     page(l,'entry',T('LEAP APEX | Digital Rights & Interior Design Worldwide','LEAP APEX 越极 | 数字版权与室内设计，面向全球','LEAP APEX | Bản quyền số, thiết kế & thi công nội thất'),T('LEAP APEX LIMITED connects global creativity with local expertise in Vietnam: digital rights licensing, interior design and fit-out.','越极有限公司连接全球创意与越南本地执行力，提供数字版权授权、室内设计与装修施工。','Kết nối nguồn lực sáng tạo quốc tế với thị trường Việt Nam: bản quyền nội dung số, thiết kế và thi công nội thất.'),'book.jpg',(1536,1024),nav,body,form)
 
-for l in LANGS:entry(l);home(l);fit(l)
+for l in LANGS:entry(l);home(l);fit(l);private(l)
 css=(SRC/'base.css').read_text(encoding='utf-8').strip()+'\n'+(SRC/'add.css').read_text(encoding='utf-8')
 (O/'style.css').write_text(css,encoding='utf-8')
-shutil.copy(SRC/'site.js',O)
+for f in ('site.js','collection.css','collection.js','collection-vi.js','collection-zh.js'):shutil.copy(SRC/f,O)
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 (O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url(l,k)}</loc></url>\n' for k in SLUG for l in LANGS)+'</urlset>\n')
