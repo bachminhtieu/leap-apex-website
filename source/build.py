@@ -33,7 +33,7 @@ TITLES,MARKETS=STATS['titles'],STATS['markets']
 CHAT={'whatsapp':('WhatsApp','https://wa.me/84981158990'),'wechat':('WeChat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4'),'zalo':('Zalo','https://zalo.me/0981158990')}
 CHAT_ORDER={'en':('whatsapp','wechat','zalo'),'zh':('wechat','whatsapp','zalo'),'vi':('zalo','whatsapp','wechat')}
 
-PRIVATE=lambda T:T('Private Collection','私享臻藏','Private Collection')
+PRIVATE=lambda T:T('Private Collection','私享臻藏','Thế giới riêng')
 def page(l,kind,title,desc,img,wh,nav,body,form,fields='',dialogs='',scripts=''):
     T=tr(l);r=root(l);F=form;name='private-collection' if kind=='private' else 'enquiry'
     link=lambda k,lang=l:r+path(lang,k)
@@ -125,7 +125,7 @@ def contact(l,kind,h,p,b,sub,role,edu=()):
     T=tr(l)
     button='' if kind=='entry' else f'<a href="{tel(kind)}">{T("Call","致电","Gọi")} {shown(l,kind)}</a>'
     names={'home':T('Digital rights','数字版权','Bản quyền số'),'fit':T('Interiors','室内设计','Nội thất')}
-    calls=''.join(f'<a href="{tel(k)}"><span>{names[k]}</span> {shown(l,k)}</a>' for k in PHONE) if kind=='entry' else f'<a href="{tel(kind)}">Hotline {shown(l,kind)}</a>'
+    calls=''.join(f'<a href="{tel(k)}"><span>{names[k]}</span> {shown(l,k)}</a>' for k in PHONE) if kind=='entry' else f'<a href="{tel(kind)}">{T("Hotline","Hotline","Điện thoại")} {shown(l,kind)}</a>'
     codes=''.join(f'<li><a href="{CHAT[k][1]}"><img src="{root(l)}qr-{k}.svg" width="96" height="96" loading="lazy" alt="{CHAT[k][0]} QR">{"微信" if l=="zh" and k=="wechat" else CHAT[k][0]}</a></li>' for k in CHAT_ORDER[l])
     rows=edu and '<dl class="edu">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in edu)+'</dl>'
     return f'''<section class="band contact" id="contact"><div class="wrap">
@@ -145,8 +145,8 @@ def home(l):
     d=lambda k,v:f'<span data-stat="{k}">{v}</span>'
     # Who we serve: audience, need, action, line preselected in the form
     pub=(T('Publishers','出版社','Nhà xuất bản'),T('Discover international titles for your digital list.','为您的下一份数字书单，甄选值得一读的国际作品。','Những tựa sách quốc tế được tuyển chọn cho danh mục xuất bản số tiếp theo của bạn.'),T('Request a title list','获取作品目录','Nhận danh mục tác phẩm'),1)
-    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Find stories that hold listeners to the very last line.','让人舍不得按下暂停的好故事。','Những câu chuyện khiến người nghe muốn ở lại đến tận lời cuối cùng.'),T('Request an audiobook list','索取有声书目录','Yêu cầu danh mục audiobook'),2)
-    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('Discover serials worth coming back to, chapter after chapter.','让读者日日惦念、夜夜追更的世界。','Những thế giới hư cấu mà độc giả mong được trở lại mỗi ngày.'),T('Explore web fiction','了解网络小说','Khám phá Web Novel'),3)
+    aud=(T('Audiobook platforms','有声书平台','Nền tảng sách nói'),T('Find stories that hold listeners to the very last line.','让人舍不得按下暂停的好故事。','Những câu chuyện khiến người nghe muốn ở lại đến tận lời cuối cùng.'),T('Request an audiobook list','索取有声书目录','Nhận danh mục sách nói'),2)
+    web=(T('Reading platforms','阅读平台','Nền tảng đọc truyện'),T('Discover serials worth coming back to, chapter after chapter.','让读者日日惦念、夜夜追更的世界。','Những thế giới hư cấu mà độc giả mong được trở lại mỗi ngày.'),T('Explore web fiction','了解网络小说','Khám phá tiểu thuyết mạng'),3)
     own=(T('Vietnamese authors and rights holders','越南作者与 IP 持有方','Tác giả và chủ sở hữu bản quyền Việt Nam'),T('Find new readers for your work abroad.','让用越南文写下的故事，被世界读到。','Để những câu chuyện viết bằng tiếng Việt được đón đọc ở nhiều nơi trên thế giới.'),T('Submit a title for international distribution','提交作品','Gửi tác phẩm'),5)
     par=(T('International rights holders','国际合作伙伴','Đối tác quốc tế'),T('Find out where your titles could fit in Vietnam.','懂越南读者，陪您走好进入市场的第一步。','Am hiểu độc giả Việt Nam, đồng hành cùng bạn từ những bước đầu tiên trên thị trường.'),T('Submit a title for Vietnam','提交作品至越南市场','Gửi tác phẩm vào Việt Nam'),4)
     routes=[pub,aud,web,own,par] if l=='vi' else [par,pub,aud,web,own]
@@ -332,9 +332,9 @@ def fit(l):
 def private_band(l):
     """The way into the Private Collection from the shared home page and the interiors page."""
     T=tr(l);r=root(l);to=r+path(l,'private')
-    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T('The Collector’s Vault','藏珍阁','Phòng trân tàng')),('sunday',T('The Sunday House','团圆里','Nhà mình ngày Chủ nhật'))]
+    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T('The Collector’s Vault','藏珍阁','Phòng sưu tầm')),('sunday',T('The Sunday House','团圆里','Gian bếp sum vầy'))]
     return f'''<section class="band pcband" id="private"><div class="wrap">
-  <div><p class="eyebrow">{T('Private Collection','私享臻藏','Private Collection · Thế giới riêng')}</p><h2>{T('What would your room say about you?','有些时光，值得用<wbr>一整个房间<wbr>来安放。','Nếu một căn phòng có thể kể chuyện, bạn muốn nó kể điều gì về mình?')}</h2>
+  <div><p class="eyebrow">{T('Private Collection','私享臻藏','Thế giới riêng')}</p><h2>{T('What would your room say about you?','有些时光，值得用<wbr>一整个房间<wbr>来安放。','Nếu một căn phòng có thể kể chuyện, bạn muốn nó kể điều gì về mình?')}</h2>
     <p class="lead">{T('Twelve rooms and one signature piece. Each is a starting point for something of your own.','十二方天地，一件孤品。总有一处，恰好安放您的心之所爱。','Mười hai không gian. Một món nội thất độc bản. Và vô vàn cách để chúng trở thành một phần trong thế giới của riêng bạn.')}</p>
     <div class="btns"><a class="btn g" href="{to}">{T('Explore the collection','走进一方天地','Bước vào thế giới riêng')} →</a></div></div>
   <div class="pcrow">{''.join(f'<a href="{to}#{i}"><img src="{r}rooms/{i}.jpg" width="1200" height="800" loading="lazy" alt=""><span>{n}</span></a>' for i,n in rooms)}</div>
@@ -347,8 +347,8 @@ def private(l):
     see=T([('Cases for your bags','Every bag size, and room to grow.'),('Beautiful light','Lighting chosen to help limit fading.'),('A watch cabinet','How often you wear each watch and how you prefer to secure it.'),('A dressing room','Your height, reach and daily routine.')],
       [('包袋展示柜','每个展格的尺寸，并预留增加空间'),('动人的灯光','有助减缓褪色的灯光选型'),('腕表柜','佩戴习惯与安防方案'),('衣帽间','身高尺度、动线与日常习惯')],
       [('Tủ kính trưng bày túi','Kích thước từng khoang, chừa chỗ cho những chiếc sau này'),('Ánh sáng đẹp','Nguồn sáng được chọn để hạn chế phai màu'),('Tủ đồng hồ','Thói quen đeo và phương án an ninh'),('Phòng thay đồ','Chiều cao, tầm với và công năng sử dụng mỗi ngày')])
-    more=[(T('The Signature Piece','孤品家具','The Signature Piece · Độc bản'),T('Start with one piece','从一件家具开始','Bắt đầu từ một món đồ của riêng bạn'),T('A reading chair, a writing desk, a cabinet for a growing collection. Tell us what you’d like to make your own.','一人，一物，一生所爱。一把阅读椅，一张书桌，或一座安放珍藏的柜子，从您的故事开始设计。','Một chiếc ghế đọc sách, một bàn viết, hay chiếc tủ cho bộ sưu tập đang lớn dần. Hãy kể chúng tôi nghe món đồ bạn muốn đặt làm riêng.'),T('Signature piece','孤品家具','Món nội thất độc bản'),T('Design a piece','设计一件家具','Thiết kế một món đồ'),2),
-      (T('Bring it home','带回家','Bring it home'),T('A place that stayed with you','把念念不忘的地方，带回家','Mang một miền thương nhớ về nhà'),T('Perhaps it was the light in a hotel library or the view from a window seat. What would you bring home?','也许是远行时推窗见园的那间房，老酒店窗边的那把椅子，或是儿时家中的一抹斜阳。有些地方只去过一次，那份感觉却陪了我们许多年。','Căn phòng nhìn ra khu vườn trong một chuyến đi xa. Chiếc ghế bên cửa sổ của một khách sạn cũ. Nắng chiều trong ngôi nhà thuở nhỏ. Có những nơi ta chỉ ghé qua một lần, nhưng cảm giác khi ở đó lại theo ta suốt nhiều năm.'),T('Bring it home','带回家','Mang về nhà'),T('Tell us about that place','说说那个地方','Kể chúng tôi nghe về nơi ấy'),1)]
+    more=[(T('The Signature Piece','孤品家具','Món đồ độc bản'),T('Start with one piece','从一件家具开始','Bắt đầu từ một món đồ của riêng bạn'),T('A reading chair, a writing desk, a cabinet for a growing collection. Tell us what you’d like to make your own.','一人，一物，一生所爱。一把阅读椅，一张书桌，或一座安放珍藏的柜子，从您的故事开始设计。','Một chiếc ghế đọc sách, một bàn viết, hay chiếc tủ cho bộ sưu tập đang lớn dần. Hãy kể chúng tôi nghe món đồ bạn muốn đặt làm riêng.'),T('Signature piece','孤品家具','Món nội thất độc bản'),T('Design a piece','设计一件家具','Thiết kế một món đồ'),2),
+      (T('Bring it home','带回家','Mang về nhà'),T('A place that stayed with you','把念念不忘的地方，带回家','Mang một miền thương nhớ về nhà'),T('Perhaps it was the light in a hotel library or the view from a window seat. What would you bring home?','也许是远行时推窗见园的那间房，老酒店窗边的那把椅子，或是儿时家中的一抹斜阳。有些地方只去过一次，那份感觉却陪了我们许多年。','Căn phòng nhìn ra khu vườn trong một chuyến đi xa. Chiếc ghế bên cửa sổ của một khách sạn cũ. Nắng chiều trong ngôi nhà thuở nhỏ. Có những nơi ta chỉ ghé qua một lần, nhưng cảm giác khi ở đó lại theo ta suốt nhiều năm.'),T('Bring it home','带回家','Mang về nhà'),T('Tell us about that place','说说那个地方','Kể chúng tôi nghe về nơi ấy'),1)]
     gift=(T('What do you give someone who has everything?','当一个人什么都不缺，我们还能送他什么？','Tặng gì cho một người dường như đã có tất cả?'),
       T('Perhaps a place for the one thing they never have enough time for.','送他一间书房，安放未读完的书。送她一座花园，收藏喜欢的四季。送父母一方安宁，送孩子一整个童话。或许，最珍贵的礼物，是你记得他曾经随口说过的一个愿望。','Có lẽ là một nơi để người ấy được làm điều mình yêu thích. Một thư phòng cho người vẫn thường đọc sách đến khuya. Một góc nhỏ ngập nắng cho mẹ. Một căn phòng để cha thong thả thưởng trà. Hay một thế giới cổ tích dành cho con.'),
       T('Some gifts are opened once.<br>Others are opened every morning.','有些礼物，拆开是一瞬间。<br>有些礼物，住进去是一辈子。','Có những món quà được mở ra trong một khoảnh khắc.<br>Có những món quà được trở về mỗi ngày.'))
@@ -356,11 +356,11 @@ def private(l):
       [('您的故事','走进您的世界','您的故事、您的家人、您的重要时刻。'),('我们的想象','概念方案','将故事转化为概念方案与设计任务书。'),('您的设计','深化设计','三维效果图、施工图，以及可亲手触摸的材料样板。'),('付诸实现','甄选工厂','按材料与工艺选择工厂，可前往佛山参观。'),('付诸实现','生产与落地','我们全程监造，从结构到收口细节逐一把关。')],
       [('Câu chuyện của bạn','Tìm hiểu thế giới của bạn','Câu chuyện, người thân và dịp đặc biệt.'),('Trí tưởng tượng của chúng tôi','Lên phương án ý tưởng','Câu chuyện thành phương án ý tưởng và nhiệm vụ thiết kế.'),('Thiết kế của bạn','Triển khai chi tiết','Phối cảnh 3D, bản vẽ kỹ thuật và mẫu vật liệu để bạn xem, chạm tận tay.'),('Thành hình','Chọn xưởng chế tác','Chọn xưởng theo vật liệu và kỹ thuật gia công. Bạn có thể đến thăm tại Phật Sơn.'),('Thành hình','Sản xuất và hoàn thiện','Chúng tôi giám sát gia công, từ kết cấu đến chi tiết hoàn thiện cuối cùng.')])
     body=f'''<section class="band pc-hero" id="top"><div class="wrap">
-  <div><p class="eyebrow">{T('The art of living well','私享臻藏 · 把心之所爱，安放于一方天地','Thế giới riêng · Nghệ thuật sống theo cách của mình')}</p>
+  <div><p class="eyebrow">{T('The art of living well','私享臻藏 · 把心之所爱，安放于一方天地','Nghệ thuật sống theo cách của mình')}</p>
     <h1>{T('What would your room<br><em>say about you?</em>','一方天地，<br><em>独属于你。</em>','Nếu căn phòng có thể kể chuyện,<br><em>bạn muốn nó kể gì về mình?</em>')}</h1>
     <p class="lead">{T('The books you keep returning to. The records you play on Sundays. The little rituals that make a place yours. That’s where we begin.','有些热爱，不必向世界解释。有些珍藏，只为取悦自己。有些时光，值得用一整个房间来安放。','Một niềm đam mê đã theo bạn nhiều năm. Một ký ức vẫn còn nguyên vẹn. Hay đơn giản là một thú vui nho nhỏ mà bạn chưa từng muốn giải thích với ai. Chúng tôi dành cho những điều ấy một không gian xứng đáng.')}</p>
     <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','探索空间','Khám phá các không gian')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
-  <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Hội quán riêng với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Hội quán riêng')} · {concept}</figcaption></figure>
+  <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Phòng hội ngộ với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Phòng hội ngộ')} · {concept}</figcaption></figure>
 </div></section>
 
 <section class="band" id="wish"><div class="wrap">
@@ -386,7 +386,7 @@ def private(l):
   <div><p class="motive">{T('The thinking behind the design','设计背后的思考','Suy nghĩ đằng sau thiết kế')}</p>
     <h2>{T('Before we draw a line, we listen.','落笔之前，先了解您的生活。','Tìm hiểu cách bạn sống rồi mới đặt bút vẽ.')}</h2>
     <p class="lead">{T('Tell us what you love about your space and what gets in the way. We’ll turn those details into a design brief.','您喜爱什么，哪里还能更好。然后，为您的空间拟定设计任务书。','Điều bạn yêu thích, điều còn có thể tốt hơn. Từ đó chúng tôi lập nhiệm vụ thiết kế xứng với không gian của bạn.')}</p></div>
-  <div class="tbl"><p class="cap">{T('Inside the Collector’s Vault','示例：藏珍阁','Ví dụ: Phòng trân tàng')}</p>
+  <div class="tbl"><p class="cap">{T('Inside the Collector’s Vault','示例：藏珍阁','Ví dụ: Phòng sưu tầm')}</p>
     <table><thead><tr><th>{T('What you see','您看到的','Điều bạn thấy')}</th><th>{T('What we study and design','我们研究与设计的','Điều chúng tôi nghiên cứu và thiết kế')}</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in see)}</tbody></table></div>
 </div></div></section>
 
@@ -434,7 +434,7 @@ def private(l):
     # The order of the hidden service list is MEDIUM in collection.js
     form=('',T('Where is the project? City or province','项目所在城市或省份','Công trình ở đâu? Tỉnh hoặc thành phố'),T('e.g. Singapore','例如：上海','Ví dụ: Thủ Đức, TP. Hồ Chí Minh'),T('Service','服务','Dịch vụ'),
       T(['Talk to a designer','Private space','Signature piece','Bespoke gift','Foshan workshop visit'],['咨询设计师','私人空间','孤品家具','定制礼物','佛山工厂参观'],['Trò chuyện cùng nhà thiết kế','Không gian riêng','Món nội thất độc bản','Quà tặng đặt riêng','Tham quan xưởng Phật Sơn']),T('Tell us about the room, the piece or the place you have in mind, and your date.','说说您心中的房间、家具或地方，以及期望的时间。','Kể về căn phòng, món đồ hoặc nơi bạn đang nghĩ tới, và thời gian mong muốn.'))
-    page(l,'private',T('Private Collection | LEAP APEX','私享臻藏：专属定制的房间与家具 | LEAP APEX 越极','Private Collection, thế giới riêng: phòng và nội thất đặt riêng | LEAP APEX'),T('LEAP APEX Private Collection: rooms created around who you are, fully designed, then brought to life with trusted makers.','LEAP APEX 私享臻藏：以您为灵感的房间与家具，从设计到制作，由可信赖的工坊完成。','Private Collection của LEAP APEX: những căn phòng, món đồ và quà tặng thiết kế theo câu chuyện của bạn, do các xưởng uy tín chế tác.'),'rooms/hero.jpg',(1536,1024),nav,body,form,fields,dialogs,scripts)
+    page(l,'private',T('Private Collection | LEAP APEX','私享臻藏：专属定制的房间与家具 | LEAP APEX 越极','Thế giới riêng: phòng và nội thất thiết kế theo yêu cầu | LEAP APEX'),T('LEAP APEX Private Collection: rooms created around who you are, fully designed, then brought to life with trusted makers.','LEAP APEX 私享臻藏：以您为灵感的房间与家具，从设计到制作，由可信赖的工坊完成。','Thế giới riêng của LEAP APEX: những căn phòng, món đồ và quà tặng thiết kế theo câu chuyện của bạn, do các xưởng uy tín chế tác.'),'rooms/hero.jpg',(1536,1024),nav,body,form,fields,dialogs,scripts)
 
 def entry(l):
     T=tr(l);r=root(l)
