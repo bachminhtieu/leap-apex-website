@@ -8,7 +8,7 @@ const ROOMS=[
 {id:'cinema',name:'The Private Cinema',hook:'Lights down. The best seat in the house, every night.',deep:'#0d0d14'},
 {id:'sunday',name:'The Sunday House',hook:'A table with room for everyone, and always one more.',deep:'#5a3e26'},
 {id:'garage',name:'The Gentleman’s Garage',hook:'Some cars are worth admiring even when they’re standing still.',deep:'#1b1d20'},
-{id:'grand',name:'The Grandparents’ Suite',hook:'A chair at just the right height. A light within easy reach.',deep:'#4e5a52'},
+{id:'grand',name:'The Parents’ Retreat',hook:'A chair at just the right height. A light within easy reach.',deep:'#4e5a52'},
 {id:'little',name:'The Little World',hook:'A room small enough for a child, big enough for a whole childhood.',deep:'#3f6f8f'},
 {id:'signature',name:'The Signature Piece',hook:'Designed around you, down to the last detail.',deep:'#4a3626'},
 {id:'library',name:'The Private Library',hook:'A thousand worlds. One room of your own.',deep:'#121c2e'}]

@@ -144,3 +144,10 @@ p:not(.eyebrow,.motive),.gift .lead,dd,figcaption{text-align:justify;text-wrap:p
 @media(min-width:961px){.why.n3{grid-template-columns:repeat(3,1fr)}}
 .cv span{top:auto;bottom:0;height:32%;line-height:1.12;letter-spacing:-.01em}
 @media(min-width:1181px){.cv span,:lang(vi) .cv span,:lang(zh-Hans) .cv span{font-size:clamp(16px,1.42vw,21px)}}
+/* Short captions under the covers stay left-aligned; titles balance under a small number */
+.cols p{text-align:left;text-wrap:pretty;hyphens:manual}
+.cv span{height:35%;left:8%;right:4%;text-wrap:balance}
+.cv small{display:block;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#ead5a0;margin-bottom:8px}
+@media(min-width:1181px){:lang(vi) .cv span{font-size:clamp(14px,1.2vw,18px)}}
+.pc-trio article p+p:not(.motive){margin-top:8px}
+.eyebrow.ey-lines{display:flex;align-items:center;line-height:1.7;text-wrap:balance}.eyebrow.ey-lines:before{flex:none;margin-bottom:0}

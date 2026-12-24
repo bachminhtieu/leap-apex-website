@@ -6,12 +6,14 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'))
 nav.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
 
+let picked=0
 // Email links with a subject open the enquiry form. Without dialog support they stay plain email links.
 document.querySelectorAll('a[href^="mailto:"][href*="subject="]').forEach(a=>a.onclick=e=>{
   if(!dialog.showModal)return
   e.preventDefault()
   const s=new URL(a.href).searchParams.get('subject')
-  if(sub.textContent!==s){form.reset();form.medium.selectedIndex=+a.dataset.pick||0}
+  const pick=+a.dataset.pick||0
+  if(sub.textContent!==s||picked!==pick){form.reset();form.medium.selectedIndex=picked=pick}
   sub.textContent=form.subject.value=s;notice.textContent=hint;send.disabled=false
   if(s.includes(' — '))form.elements.namedItem('title').value=s.split(' — ')[0]
   dialog.showModal()
