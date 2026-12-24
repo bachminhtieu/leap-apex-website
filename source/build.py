@@ -332,7 +332,7 @@ def fit(l):
 def private_band(l):
     """The way into the Private Collection from the shared home page and the interiors page."""
     T=tr(l);r=root(l);to=r+path(l,'private')
-    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T('The Collector’s Vault','藏珍阁','Phòng sưu tầm')),('sunday',T('The Sunday House','团圆里','Gian bếp sum vầy'))]
+    rooms=[('library',T('The Private Library','阅山河','Thư phòng')),('vault',T('The Collector’s Vault','藏珍阁','Phòng sưu tầm')),('sunday',T('The Sunday House','团圆里','Nhà mình ngày Chủ nhật'))]
     return f'''<section class="band pcband" id="private"><div class="wrap">
   <div><p class="eyebrow">{T('Private Collection','私享臻藏','Thế giới riêng')}</p><h2>{T('What would your room say about you?','有些时光，值得用<wbr>一整个房间<wbr>来安放。','Nếu một căn phòng có thể kể chuyện, bạn muốn nó kể điều gì về mình?')}</h2>
     <p class="lead">{T('Twelve rooms and one signature piece. Each is a starting point for something of your own.','十二方天地，一件孤品。总有一处，恰好安放您的心之所爱。','Mười hai không gian. Một món nội thất độc bản. Và vô vàn cách để chúng trở thành một phần trong thế giới của riêng bạn.')}</p>
@@ -360,7 +360,7 @@ def private(l):
     <h1>{T('What would your room<br><em>say about you?</em>','一方天地，<br><em>独属于你。</em>','Nếu căn phòng có thể kể chuyện,<br><em>bạn muốn nó kể gì về mình?</em>')}</h1>
     <p class="lead">{T('The books you keep returning to. The records you play on Sundays. The little rituals that make a place yours. That’s where we begin.','有些热爱，不必向世界解释。有些珍藏，只为取悦自己。有些时光，值得用一整个房间来安放。','Một niềm đam mê đã theo bạn nhiều năm. Một ký ức vẫn còn nguyên vẹn. Hay đơn giản là một thú vui nho nhỏ mà bạn chưa từng muốn giải thích với ai. Chúng tôi dành cho những điều ấy một không gian xứng đáng.')}</p>
     <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','探索空间','Khám phá các không gian')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
-  <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Phòng hội ngộ với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Phòng hội ngộ')} · {concept}</figcaption></figure>
+  <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Hội quán riêng với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Hội quán riêng')} · {concept}</figcaption></figure>
 </div></section>
 
 <section class="band" id="wish"><div class="wrap">
