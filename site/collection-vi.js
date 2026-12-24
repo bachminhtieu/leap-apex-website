@@ -149,7 +149,7 @@ text:{
 "one piece": "món nội thất",
 "concept": "phương án ý tưởng",
 "Concept": "Phương án",
-"Save to my collection": "Lưu vào bộ sưu tập",
+"Save to my collection": "Lưu vào mục yêu thích",
 "Make it mine": "Làm riêng cho tôi",
 "Step": "Bước",
 "Your private design": "Thiết kế riêng của bạn",
@@ -163,13 +163,13 @@ text:{
 "Design saved": "Đã lưu thiết kế",
 "Save my design": "Lưu thiết kế",
 "Design": "Thiết kế",
-"Also in my collection": "Cũng trong bộ sưu tập của tôi",
+"Also in my collection": "Tôi cũng thích",
 "Not personalised yet": "Chưa chọn chi tiết",
 "Edit design": "Sửa thiết kế",
 "Remove": "Bỏ",
 "Tap ♡ on any room to add it here.": "Chạm ♡ ở căn phòng bạn thích để lưu vào đây.",
-"My LEAP APEX private collection": "Bộ sưu tập LEAP APEX của tôi",
-"My private collection": "Bộ sưu tập của tôi",
+"My LEAP APEX private collection": "Không gian tôi thích ở LEAP APEX",
+"My private collection": "Không gian tôi thích",
 "Link copied. Send it to anyone you like.": "Đã sao chép liên kết. Bạn có thể gửi cho bất kỳ ai.",
-"Hello LEAP APEX, I would like to talk about a private collection.": "Xin chào LEAP APEX, tôi muốn trao đổi về Private Collection."
+"Hello LEAP APEX, I would like to talk about a private collection.": "Xin chào LEAP APEX, tôi muốn tư vấn về Không gian độc bản."
 }}

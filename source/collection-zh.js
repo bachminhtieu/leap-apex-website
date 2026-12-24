@@ -168,8 +168,8 @@ text:{
 "Edit design": "修改设计",
 "Remove": "移除",
 "Tap ♡ on any room to add it here.": "点击房间上的 ♡ 即可加入收藏。",
-"My LEAP APEX private collection": "我的 LEAP APEX 私藏",
-"My private collection": "我的私藏",
+"My LEAP APEX private collection": "我在 LEAP APEX 收藏的空间",
+"My private collection": "我的收藏",
 "Link copied. Send it to anyone you like.": "链接已复制，可发送给任何人。",
-"Hello LEAP APEX, I would like to talk about a private collection.": "您好 LEAP APEX，我想咨询私藏系列。"
+"Hello LEAP APEX, I would like to talk about a private collection.": "您好 LEAP APEX，我想咨询私享空间。"
 }}

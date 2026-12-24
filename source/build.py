@@ -33,7 +33,7 @@ TITLES,MARKETS=STATS['titles'],STATS['markets']
 CHAT={'whatsapp':('WhatsApp','https://wa.me/84981158990'),'wechat':('WeChat','https://u.wechat.com/kNdC2KcULecSabegz2mopZc?s=4'),'zalo':('Zalo','https://zalo.me/0981158990')}
 CHAT_ORDER={'en':('whatsapp','wechat','zalo'),'zh':('wechat','whatsapp','zalo'),'vi':('zalo','whatsapp','wechat')}
 
-PRIVATE=lambda T:T('Private Collection','私藏系列','Private Collection')
+PRIVATE=lambda T:T('Private Collection','私享空间','Không gian độc bản')
 def page(l,kind,title,desc,img,wh,nav,body,form,fields='',dialogs='',scripts=''):
     T=tr(l);r=root(l);F=form;name='private-collection' if kind=='private' else 'enquiry'
     link=lambda k,lang=l:r+path(lang,k)
@@ -333,9 +333,9 @@ def private_band(l):
     T=tr(l);r=root(l);to=r+path(l,'private')
     rooms=[('library',T('The Private Library','私人书房','Thư phòng')),('vault',T("The Collector's Vault",'珍藏室','Phòng sưu tầm')),('sunday',T('The Sunday House','周日之家','Ngôi nhà ngày Chủ nhật'))]
     return f'''<section class="band pcband" id="private"><div class="wrap">
-  <div><p class="eyebrow">{T('Private Collection','私藏系列','Private Collection')}</p><h2>{T('What if a room could tell your story?','如果房间会讲述您的故事？','Nếu căn phòng kể được câu chuyện của bạn?')}</h2>
+  <div><p class="eyebrow">{T('Private Collection','私享空间','Không gian độc bản')}</p><h2>{T('What if a room could tell your story?','如果房间会讲述您的故事？','Nếu căn phòng kể được câu chuyện của bạn?')}</h2>
     <p class="lead">{T('Twelve rooms and one signature piece, each made personal to you.','十二个房间，一件孤品家具，皆可为您专属定制。','Mười hai căn phòng và một món nội thất độc bản, tất cả đều có thể làm riêng cho bạn.')}</p>
-    <div class="btns"><a class="btn g" href="{to}">{T('Explore the collection','浏览私藏系列','Khám phá bộ sưu tập')} →</a></div></div>
+    <div class="btns"><a class="btn g" href="{to}">{T('Explore the collection','探索私享空间','Khám phá không gian độc bản')} →</a></div></div>
   <div class="pcrow">{''.join(f'<a href="{to}#{i}"><img src="{r}rooms/{i}.jpg" width="1200" height="800" loading="lazy" alt=""><span>{n}</span></a>' for i,n in rooms)}</div>
 </div></section>'''
 
@@ -356,25 +356,25 @@ def private(l):
   <div><p class="eyebrow">{T('The Art of Personal Living','私享生活的艺术','Nghệ thuật sống riêng')}</p>
     <h1>{T('What if a room<br><em>could tell your story?</em>','如果房间<br><em>会讲述您的故事？</em>','Nếu căn phòng<br><em>kể được câu chuyện của bạn?</em>')}</h1>
     <p class="lead">{T('Your passions. Your memories. Your little indulgences. We turn them into spaces and pieces that could only belong to you.','您的热爱，您的回忆，您的小小嗜好。我们将其化为只属于您的空间与家具。','Đam mê, ký ức và những sở thích nho nhỏ. Chúng tôi biến tất cả thành không gian và nội thất chỉ có thể là của bạn.')}</p>
-    <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','浏览系列','Khám phá bộ sưu tập')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
+    <div class="btns"><a class="btn g" href="#wish">{T('Explore the collection','探索空间','Khám phá các không gian')} ↓</a>{ask(talk,talk,'btn o')}</div></div>
   <figure><img src="{r}rooms/hero.jpg" width="1536" height="1024" alt="{T('A private club room with dark green walls, a brass bar and leather sofas','深绿墙面的私人会所，配黄铜吧台与皮沙发','Câu lạc bộ riêng với tường xanh thẫm, quầy bar đồng và sofa da')}"><figcaption>{T('The Private Club','私人会所','Câu lạc bộ riêng')} · {concept}</figcaption></figure>
 </div></section>
 
 <section class="band" id="wish"><div class="wrap">
   <h2>{T('What would you love to have more of?','您希望生活中多一些什么？','Bạn muốn có thêm điều gì?')}</h2>
-  <p class="lead">{T('Pick one or more. We will put together a collection for you.','选择一项或多项，我们为您搭配专属系列。','Chọn một hoặc nhiều mục, chúng tôi gợi ý bộ sưu tập hợp với bạn.')}</p>
+  <p class="lead">{T('Pick one or more. We will put together a collection for you.','选择一项或多项，我们为您推荐相配的空间。','Chọn một hoặc nhiều mục, chúng tôi gợi ý những không gian hợp với bạn.')}</p>
   <div class="wishes" id="wishes" role="group" aria-label="{T('What you would love to have more of','您希望多一些什么','Điều bạn muốn có thêm')}"></div>
   <div class="foryou" id="foryou" hidden aria-live="polite">
-    <h2>{T('Your private collection','您的私藏系列','Bộ sưu tập gợi ý cho bạn')}</h2>
+    <h2>{T('Your private collection','为您推荐的空间','Những không gian dành cho bạn')}</h2>
     <p class="lead"><em>{T('Inspired by the moments you want more of.','灵感来自您向往的时刻。','Lấy cảm hứng từ những khoảnh khắc bạn mong có thêm.')}</em></p>
     <div class="gal" id="picks"></div>
-    <p><a href="#gallery" class="more">{T('Explore all thirteen collections','浏览全部十三个系列','Xem cả mười ba bộ sưu tập')} ↓</a></p>
+    <p><a href="#gallery" class="more">{T('Explore all thirteen collections','浏览全部空间','Xem tất cả không gian')} ↓</a></p>
   </div>
 </div></section>
 
 <section class="band" id="gallery" style="padding-top:0"><div class="wrap">
   <h2>{T('A room you never knew you wanted. <em class="until">Until now.</em>','从未想过的房间，<em class="until">直到此刻。</em>','Căn phòng bạn chưa từng nghĩ mình muốn. <em class="until">Cho đến lúc này.</em>')}</h2>
-  <p class="lead">{T('Thirteen collections, each with its own mood. Fall for one, and we create your version.','十三个系列，各有情调。看中哪一个，我们便为您打造专属版本。','Mười ba bộ sưu tập, mỗi bộ một sắc thái. Bạn phải lòng căn nào, chúng tôi làm phiên bản của riêng bạn.')}</p>
+  <p class="lead">{T('Thirteen collections, each with its own mood. Fall for one, and we create your version.','十二个房间，一件孤品家具，各有情调。看中哪一个，我们便为您打造专属版本。','Mười hai căn phòng, một món nội thất, mỗi nơi một sắc thái. Bạn phải lòng nơi nào, chúng tôi làm phiên bản của riêng bạn.')}</p>
   <div class="gal" id="gal"></div>
   <p class="note">{T('All room images are design concepts, not completed projects.','所有房间图片均为概念方案，并非已竣工项目。','Hình ảnh các căn phòng là phương án ý tưởng, không phải công trình đã thi công.')}</p>
 </div></section>
@@ -416,9 +416,9 @@ def private(l):
 <a id="minego" hidden href="{m(T('Make it mine','为我定制','Làm riêng cho tôi'))}" data-pick="1">→</a>
 </form></div></dialog>
 <dialog class="lb" id="lb" aria-label="{concept}"><button type="button" class="close" aria-label="{close}">×</button><img id="lbimg" alt=""><p id="lbcap"></p><button type="button" class="lbn" id="lbprev" aria-label="{T('Previous image','上一张','Ảnh trước')}">‹</button><button type="button" class="lbn" id="lbnext" aria-label="{T('Next image','下一张','Ảnh sau')}">›</button></dialog>
-<button type="button" class="mybar" id="mybar" hidden>♡ {T('My collection','我的私藏','Bộ sưu tập của tôi')} <b id="mycount">0</b></button>
+<button type="button" class="mybar" id="mybar" hidden>♡ {T('My collection','我的收藏','Không gian tôi thích')} <b id="mycount">0</b></button>
 <dialog class="sheet" id="my" aria-labelledby="myh"><button type="button" class="close" aria-label="{close}">×</button>
-<p class="eyebrow">{PRIVATE(T)}</p><h2 id="myh">{T('Your collection','您的私藏','Bộ sưu tập của bạn')}</h2><div id="mylist" class="mylist"></div>
+<p class="eyebrow">{PRIVATE(T)}</p><h2 id="myh">{T('Your collection','您的收藏','Không gian bạn yêu thích')}</h2><div id="mylist" class="mylist"></div>
 <p class="mine-sub" id="mytag"></p>
 <p class="cta-row"><button type="button" id="myshare" class="ghost">{T('Share with someone','分享给他人','Chia sẻ')}</button><button type="button" id="myask">{T('Request a private consultation','预约私人咨询','Đặt lịch tư vấn riêng')}</button></p><small id="mystatus" role="status"></small>
 </dialog>'''
@@ -428,7 +428,7 @@ def private(l):
     # The order of the hidden service list is MEDIUM in collection.js
     form=('',T('Where is the project? City or province','项目所在城市或省份','Công trình ở đâu? Tỉnh hoặc thành phố'),T('e.g. Singapore','例如：上海','Ví dụ: Thủ Đức, TP. Hồ Chí Minh'),T('Service','服务','Dịch vụ'),
       T(['Talk to a designer','Private space','Signature piece','Bespoke gift','Foshan workshop visit'],['咨询设计师','私人空间','孤品家具','定制礼物','佛山工厂参观'],['Trò chuyện với nhà thiết kế','Không gian riêng','Món nội thất độc bản','Quà tặng đặt riêng','Tham quan xưởng Phật Sơn']),T('Tell us about the room, the piece or the place you have in mind, and your date.','说说您心中的房间、家具或地方，以及期望的时间。','Kể về căn phòng, món đồ hoặc nơi bạn đang nghĩ tới, và thời gian mong muốn.'))
-    page(l,'private',T('Private Collection | LEAP APEX','私藏系列 | LEAP APEX 越极','Private Collection: không gian và nội thất đặt riêng | LEAP APEX'),T('LEAP APEX Private Collection: rooms created around who you are, fully designed, then brought to life with trusted makers.','LEAP APEX 私藏系列：以您为灵感的房间与家具，从设计到制作，由可信赖的工坊完成。','Private Collection của LEAP APEX: những căn phòng, món đồ và quà tặng thiết kế theo câu chuyện của bạn, do các xưởng uy tín chế tác.'),'rooms/hero.jpg',(1536,1024),nav,body,form,fields,dialogs,scripts)
+    page(l,'private',T('Private Collection | LEAP APEX','私享空间：专属定制的房间与家具 | LEAP APEX 越极','Không gian độc bản: phòng và nội thất thiết kế riêng | LEAP APEX'),T('LEAP APEX Private Collection: rooms created around who you are, fully designed, then brought to life with trusted makers.','LEAP APEX 私享空间：以您为灵感的房间与家具，从设计到制作，由可信赖的工坊完成。','Không gian độc bản của LEAP APEX: những căn phòng, món đồ và quà tặng thiết kế theo câu chuyện của bạn, do các xưởng uy tín chế tác.'),'rooms/hero.jpg',(1536,1024),nav,body,form,fields,dialogs,scripts)
 
 def entry(l):
     T=tr(l);r=root(l)
