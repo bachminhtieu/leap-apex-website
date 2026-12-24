@@ -26,7 +26,7 @@ text:{
 "The Little World": "Xứ sở của con",
 "A room small enough for a child, big enough for a whole childhood.": "Một căn phòng bé thôi, đủ rộng cho cả tuổi thơ.",
 "The Signature Piece": "Độc bản",
-"Designed around you, down to the last detail.": "Có những điều đẹp đẽ chỉ cần tồn tại một lần.",
+"Designed around you, down to the last detail.": "Thiết kế quanh bạn, đến từng chi tiết nhỏ nhất.",
 "The Private Library": "Thư phòng",
 "A thousand worlds. One room of your own.": "Ngàn thế giới sau những gáy sách.\nMột khoảng trời chỉ thuộc về mình.",
 "A reading chair made for my body": "Ghế đọc đóng theo số đo cơ thể",

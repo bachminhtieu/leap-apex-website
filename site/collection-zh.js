@@ -26,7 +26,7 @@ text:{
 "The Little World": "星梦岛 · 儿童天地",
 "A room small enough for a child, big enough for a whole childhood.": "小小一方天地，装得下整个童年。",
 "The Signature Piece": "孤品家具",
-"Designed around you, down to the last detail.": "为你而作，止此一件。",
+"Designed around you, down to the last detail.": "为您而作，细节皆见心意。",
 "The Private Library": "阅山河 · 私人书房",
 "A thousand worlds. One room of your own.": "闭门即是深山，读书便是远行。",
 "A reading chair made for my body": "按人体尺寸定制的阅读椅",
